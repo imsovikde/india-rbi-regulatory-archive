@@ -7,7 +7,7 @@ This index organizes all Master Directions issued by the Reserve Bank of India i
 - [All-India Financial Institutions & Miscellaneous](#all-india-financial-institutions-miscellaneous) (52 directions)
 - [Commercial Banks (SCBs, SFBs, PBs, RRBs)](#commercial-banks-scbs-sfbs-pbs-rrbs) (148 directions)
 - [Cross-Sectoral, Governance & Consumer Protection](#cross-sectoral-governance-consumer-protection) (30 directions)
-- [Financial Markets, Money Market & Derivatives](#financial-markets-money-market-derivatives) (27 directions)
+- [Financial Markets, Money Market & Derivatives](#financial-markets-money-market-derivatives) (28 directions)
 - [Foreign Exchange Management (FEMA) & Cross-Border](#foreign-exchange-management-fema-cross-border) (16 directions)
 - [Housing Finance Companies (HFCs)](#housing-finance-companies-hfcs) (1 directions)
 - [Non-Banking Financial Companies (NBFCs & ARCs)](#non-banking-financial-companies-nbfcs-arcs) (50 directions)
@@ -267,7 +267,7 @@ Total: 30 Master Directions.
 
 ## Financial Markets, Money Market & Derivatives
 
-Total: 27 Master Directions.
+Total: 28 Master Directions.
 
 | Year | Master Direction Title | Document ID | Markdown | Source PDF |
 | ---: | --- | --- | --- | --- |
@@ -298,6 +298,7 @@ Total: 27 Master Directions.
 | 2026 | Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances ( Updated as on May 27, 2026 ) | 13360 | [Markdown](../../data/Master-Directions/2026/2026-04-01_Master-Direction_13360_Master%20Direction%20on%20Incentives%20for%20Currency%20Distribution%20and%20Exchange%20and%20Penalties%20-%20Penal%20Provisions%20for%20Bank%20Branches%20and%20Currency%20Chests%20for%20Deficiency%20in%20Ren.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-04-01_Master-Direction_13360_Master%20Direction%20on%20Incentives%20for%20Currency%20Distribution%20and%20Exchange%20and%20Penalties%20-%20Penal%20Provisions%20for%20Bank%20Branches%20and%20Currency%20Chests%20for%20Deficiency%20in%20Ren.pdf) |
 | 2026 | Master Direction - Reserve Bank of India (Credit Derivatives) Directions, 2026 ( Updated as on September 22, 2026 ) | 13552 | [Markdown](../../data/Master-Directions/2026/2026-06-25_Master-Direction_13552_Master%20Direction%20%E2%80%93%20Reserve%20Bank%20of%20India%20%28Credit%20Derivatives%29%20Directions%2C%202026%20%28%20Updated%20as%20on%20September%2022%2C%202026%20%29.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-06-25_Master-Direction_13552_Master%20Direction%20%E2%80%93%20Reserve%20Bank%20of%20India%20%28Credit%20Derivatives%29%20Directions%2C%202026%20%28%20Updated%20as%20on%20September%2022%2C%202026%20%29.pdf) |
 | 2026 | Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026 | 13769 | [Markdown](../../data/Master-Directions/2026/2026-11-30_Master-Direction_13769_Reserve%20Bank%20of%20India%20%28Call%2C%20Notice%20and%20Term%20Money%20Markets%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-30_Master-Direction_13769_Reserve%20Bank%20of%20India%20%28Call%2C%20Notice%20and%20Term%20Money%20Markets%29%20Directions%2C%202026.pdf) |
+| 2026 | Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 | 13794 | [Markdown](../../data/Master-Directions/2026/2026-12-21_Master-Direction_13794_Reserve%20Bank%20of%20India%20%28Secondary%20Market%20Transactions%20in%20Government%20Securities%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-21_Master-Direction_13794_Reserve%20Bank%20of%20India%20%28Secondary%20Market%20Transactions%20in%20Government%20Securities%29%20Directions%2C%202026.pdf) |
 
 ## Foreign Exchange Management (FEMA) & Cross-Border
 

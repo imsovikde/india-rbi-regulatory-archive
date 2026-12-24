@@ -61,6 +61,13 @@
       "category": "Notifications"
     },
     {
+      "id": "13804",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-22_Notification_13804_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%29%20Amendment%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+      "date_published": "Dec 22, 2026",
+      "category": "Notifications"
+    },
+    {
       "id": "63521",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-09-04_Press-Release_63521_RBI%20imposes%20monetary%20penalty%20on%20CRIF%20High%20Mark%20Credit%20Information%20Services%20Private%20Limited.pdf",
       "title": "RBI imposes monetary penalty on CRIF High Mark Credit Information Services Private Limited",
@@ -696,13 +703,6 @@
       "title": "Grant of ‘Certificate of Registration’ – For carrying on the business of credit information – Experian Credit Information Company of India Private Limited (ECICI)",
       "date_published": "20.10.2016",
       "category": "Circulars"
-    },
-    {
-      "id": "10227",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2016/2016-01-14_Notification_10227_Credit%20information%20reporting%20in%20respect%20of%20Self%20Help%20Group%20%28SHG%29%20members.pdf",
-      "title": "Credit information reporting in respect of Self Help Group (SHG) members",
-      "date_published": "Jan 14, 2016",
-      "category": "Notifications"
     }
   ]
 }

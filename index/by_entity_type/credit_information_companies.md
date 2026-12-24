@@ -1,6 +1,6 @@
 # Regulated Entity Index: Credit Information Companies (CICs)
 
-This index lists regulatory documents controlling Credit Information Companies (CICs) (263 documents).
+This index lists regulatory documents controlling Credit Information Companies (CICs) (264 documents).
 
 | Year | Category | Headline | Document ID | Markdown |
 | ---: | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ This index lists regulatory documents controlling Credit Information Companies (
 | 2026 | Notifications | Reserve Bank of India (Credit Information Companies - Miscellaneous) Supervisory Directions, 2026 | 13582 | [Markdown](../../data/Notifications/2026/2026-07-31_Notification_13582_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20-%20Miscellaneous%29%20Supervisory%20Directions%2C%202026.md) |
 | 2026 | Master-Directions | Reserve Bank of India (Credit Information Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 | 13583 | [Markdown](../../data/Master-Directions/2026/2026-07-31_Master-Direction_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.md) |
 | 2026 | Notifications | Reserve Bank of India (Credit Information Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 | 13583 | [Markdown](../../data/Notifications/2026/2026-07-31_Notification_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.md) |
+| 2026 | Notifications | Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026 | 13804 | [Markdown](../../data/Notifications/2026/2026-12-22_Notification_13804_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%29%20Amendment%20Directions%2C%202026.md) |
 | 2025 | Circulars | Master Direction - Reserve Bank of India (Credit Information Reporting) Directions, 2025 | DoR.FIN.REC.No.55/20.16.056/2024-25 | [Markdown](../../data/Circulars/2025/2025-01-06_Circular_DoR.FIN.REC.No.55-20.16.056-2024-25_Master%20Direction%20-%20Reserve%20Bank%20of%20India%20%28Credit%20Information%20Reporting%29%20Directions%2C%202025.md) |
 | 2025 | Press-Releases | Master Direction on Credit Information Reporting | 59459 | [Markdown](../../data/Press-Releases/2025/2025-01-06_Press-Release_59459_Master%20Direction%20on%20Credit%20Information%20Reporting.md) |
 | 2025 | Press-Releases | RBI imposes monetary penalty on Experian Credit Information Company of India Private Limited | 59973 | [Markdown](../../data/Press-Releases/2025/2025-03-13_Press-Release_59973_RBI%20imposes%20monetary%20penalty%20on%20Experian%20Credit%20Information%20Company%20of%20India%20Private%20Limited.md) |

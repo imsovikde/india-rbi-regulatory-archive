@@ -1,6 +1,6 @@
 # Statutory Index: Credit Information Companies (Regulation) Act, 2005
 
-This index maps regulations issued under or referencing Credit Information Companies (Regulation) Act, 2005 (103 documents).
+This index maps regulations issued under or referencing Credit Information Companies (Regulation) Act, 2005 (104 documents).
 
 | Year | Category | Headline | Document ID | Markdown |
 | ---: | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ This index maps regulations issued under or referencing Credit Information Compa
 | 2026 | Notifications | Reserve Bank of India (Credit Information Companies - Miscellaneous) Supervisory Directions, 2026 | 13582 | [Markdown](../../data/Notifications/2026/2026-07-31_Notification_13582_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20-%20Miscellaneous%29%20Supervisory%20Directions%2C%202026.md) |
 | 2026 | Master-Directions | Reserve Bank of India (Credit Information Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 | 13583 | [Markdown](../../data/Master-Directions/2026/2026-07-31_Master-Direction_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.md) |
 | 2026 | Notifications | Reserve Bank of India (Credit Information Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 | 13583 | [Markdown](../../data/Notifications/2026/2026-07-31_Notification_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.md) |
+| 2026 | Notifications | Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026 | 13804 | [Markdown](../../data/Notifications/2026/2026-12-22_Notification_13804_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%29%20Amendment%20Directions%2C%202026.md) |
 | 2025 | Draft-Notifications-Guidelines | Reserve Bank of India (Credit Information Companies - Managing Risks in Outsourcing) Directions, 2025 | 214 | [Markdown](../../data/Draft-Notifications-Guidelines/2025/2025-10-10_Draft-Notification_214_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Managing%20Risks%20in%20Outsourcing%29%20Directions%2C%202025.md) |
 | 2025 | Master-Directions | Reserve Bank of India (Credit Information Companies - Managing Risks in Outsourcing) Directions, 2025 | 12925 | [Markdown](../../data/Master-Directions/2025/2025-11-28_Master-Direction_12925_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Managing%20Risks%20in%20Outsourcing%29%20Directions%2C%202025.md) |
 | 2025 | Notifications | Reserve Bank of India (Credit Information Companies - Managing Risks in Outsourcing) Directions, 2025 | 12925 | [Markdown](../../data/Notifications/2025/2025-11-28_Notification_12925_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Managing%20Risks%20in%20Outsourcing%29%20Directions%2C%202025.md) |
