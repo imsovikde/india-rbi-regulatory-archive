@@ -82,6 +82,20 @@
       "category": "Master-Directions"
     },
     {
+      "id": "13806",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13806_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Operational%20Governance%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026",
+      "date_published": "Dec 24, 2026",
+      "category": "Master-Directions"
+    },
+    {
+      "id": "13808",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13808_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Miscellaneous%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+      "date_published": "Dec 24, 2026",
+      "category": "Master-Directions"
+    },
+    {
       "id": "13246",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-01-01_Notification_13246_Returns%20%E2%80%93%20Department%20of%20Payment%20and%20Settlement%20Systems%20%E2%80%93%20Submission%20in%20CIMS.pdf",
       "title": "Returns – Department of Payment and Settlement Systems – Submission in CIMS",
@@ -688,20 +702,6 @@
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2023/2023-02-21_Press-Release_55260_Honorable%20Prime%20Ministers%20of%20India%20and%20Singapore%20Launch%20Real-time%20Payment%20Systems%20Linkage%20between%20the%20Two%20Countries.pdf",
       "title": "Honorable Prime Ministers of India and Singapore Launch Real-time Payment Systems Linkage between the Two Countries",
       "date_published": "Feb 21, 2023",
-      "category": "Press-Releases"
-    },
-    {
-      "id": "55263",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2023/2023-02-21_Press-Release_55263_Extending%20UPI%20for%20Inbound%20Travellers%20to%20India.pdf",
-      "title": "Extending UPI for Inbound Travellers to India",
-      "date_published": "Feb 21, 2023",
-      "category": "Press-Releases"
-    },
-    {
-      "id": "55778",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2023/2023-06-02_Press-Release_55778_RBI%20invites%20comments%20on%20draft%20Master%20Directions%20on%20Cyber%20Resilience%20and%20Digital%20Payment%20Security%20Controls%20for%20Payment%20System%20Operators.pdf",
-      "title": "RBI invites comments on draft Master Directions on Cyber Resilience and Digital Payment Security Controls for Payment System Operators",
-      "date_published": "Jun 02, 2023",
       "category": "Press-Releases"
     }
   ]

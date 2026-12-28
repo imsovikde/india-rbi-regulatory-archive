@@ -2,19 +2,19 @@
 
 ## Conversion progress
 
-- **Total PDFs:** 88573
-- **Converted to Markdown:** 88573
+- **Total PDFs:** 88588
+- **Converted to Markdown:** 88588
 - **Remaining:** 0
 - **Progress:** [########################################] 100.0000%
 
 | Category | Total | Converted | Progress |
 | --- | ---: | ---: | ---: |
-| Master-Directions | 403 | 403 | 100.0000% |
+| Master-Directions | 406 | 406 | 100.0000% |
 | Notifications | 10574 | 10574 | 100.0000% |
 | Master-Circulars | 1013 | 1013 | 100.0000% |
 | Draft-Notifications-Guidelines | 553 | 553 | 100.0000% |
 | Circulars | 11690 | 11690 | 100.0000% |
-| Press-Releases | 64340 | 64340 | 100.0000% |
+| Press-Releases | 64352 | 64352 | 100.0000% |
 
 ## Agent Navigation & Triage
 
@@ -77,22 +77,22 @@
 | 2023 | 2510 | 2510 | [index](index/by_year/2023.md) |
 | 2024 | 2880 | 2880 | [index](index/by_year/2024.md) |
 | 2025 | 3913 | 3913 | [index](index/by_year/2025.md) |
-| 2026 | 3565 | 3565 | [index](index/by_year/2026.md) |
+| 2026 | 3580 | 3580 | [index](index/by_year/2026.md) |
 
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics
 
-- **Total Regulatory Documents:** 88,573
-- **Converted Regulatory Documents:** 88,573
+- **Total Regulatory Documents:** 88,588
+- **Converted Regulatory Documents:** 88,588
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 
 | Category | Document Count | Format |
 | --- | ---: | --- |
-| Press-Releases | 64,340 | GitHub-Flavored Markdown |
+| Press-Releases | 64,352 | GitHub-Flavored Markdown |
 | Circulars | 11,690 | GitHub-Flavored Markdown |
 | Notifications | 10,574 | GitHub-Flavored Markdown |
 | Master-Circulars | 1,013 | GitHub-Flavored Markdown |
 | Draft-Notifications-Guidelines | 553 | GitHub-Flavored Markdown |
-| Master-Directions | 403 | GitHub-Flavored Markdown |
+| Master-Directions | 406 | GitHub-Flavored Markdown |
 <!-- DYNAMIC_STATS_END -->

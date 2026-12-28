@@ -29387,24 +29387,24 @@
   },
   "13806": {
     "document_id": "13806",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-31_Press-Release_13806_Liquidity%20Adjustment%20Facility-%20Auction%20Results.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-31_Press-Release_13806_Liquidity Adjustment Facility- Auction Results.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66976.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13806_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Operational%20Governance%29%20Directions%2C%202026.pdf",
+    "md_path": "data/Master-Directions/2026/2026-12-24_Master-Direction_13806_Reserve Bank of India (Payment Systems \u2013 Operational Governance) Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/483MD234CE71310B5406C882267FD20999F9A.PDF",
+    "year": 2026
   },
   "13807": {
     "document_id": "13807",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-31_Press-Release_13807_RBI%20Reference%20Rate%20for%20US%20%24%20and%20Euro.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-31_Press-Release_13807_RBI Reference Rate for US $ and Euro.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66977.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13807_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Customer%20Protection%29%20Directions%2C%202026.pdf",
+    "md_path": "data/Master-Directions/2026/2026-12-24_Master-Direction_13807_Reserve Bank of India (Digital Payments \u2013 Customer Protection) Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/484MD241220269420711B02724BCAA0968EF562A3B5BD.PDF",
+    "year": 2026
   },
   "13808": {
     "document_id": "13808",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-31_Press-Release_13808_Reserve%20Bank%20of%20India%20Occasional%20Papers-%20Summer%2C%20Monsoon%20and%20Winter%202004%20Issue.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-31_Press-Release_13808_Reserve Bank of India Occasional Papers- Summer, Monsoon and Winter 2004 Issue.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66978.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13808_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Miscellaneous%29%20Directions%2C%202026.pdf",
+    "md_path": "data/Master-Directions/2026/2026-12-24_Master-Direction_13808_Reserve Bank of India (Payment Systems \u2013 Miscellaneous) Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/485MD188CA09AFA434EBF9CBB47A64AF8AD38.PDF",
+    "year": 2026
   },
   "13809": {
     "document_id": "13809",
@@ -417206,12 +417206,96 @@
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/A67F200511F.pdf",
     "year": 2011
   },
+  "64250": {
+    "document_id": "64250",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64250_Government%20Stock%20-%20Full%20Auction%20Results.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64250_Government Stock - Full Auction Results.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17726B69A53299E74662AEFA014438626EAE.PDF",
+    "year": 2026
+  },
+  "64251": {
+    "document_id": "64251",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64251_Scheme%20for%20writing%20books%20originally%20in%20Hindi%20on%20Economics-Banking-Financial%20subjects%20-%20Year%202025-26%20-%20Declaration%20of%20Result.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64251_Scheme for writing books originally in Hindi on Economics-Banking-Financial subjects - Year 2025-26 - Declaration of Result.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1773AAE91FDCE81649EE8DBA944C9D7D899D.PDF",
+    "year": 2026
+  },
+  "64252": {
+    "document_id": "64252",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64252_Reserve%20Money%20and%20Money%20Supply%20for%20the%20fortnight%20ended%20on%20December%2015%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64252_Reserve Money and Money Supply for the fortnight ended on December 15, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17746DF5A706C8B44218861BCA88D3E50208.PDF",
+    "year": 2026
+  },
+  "64253": {
+    "document_id": "64253",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64253_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64253_Auction of 91-Day, 182-Day and 364-Day Treasury Bills.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1775D1BAC16DE5E54633AA69625474FD0C74.PDF",
+    "year": 2026
+  },
+  "64254": {
+    "document_id": "64254",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64254_RBI%20Bulletin%20%E2%80%93%20December%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64254_RBI Bulletin \u2013 December 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR177669038FF8F3F64519A7547AB64FD6269C.PDF",
+    "year": 2026
+  },
+  "64255": {
+    "document_id": "64255",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-24_Press-Release_64255_Auction%20of%20State%20Government%20Securities.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-24_Press-Release_64255_Auction of State Government Securities.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1777F134EAE6FF1C40A2A37EC4B1D17BB576.PDF",
+    "year": 2026
+  },
+  "64256": {
+    "document_id": "64256",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-25_Press-Release_64256_Reserve%20Bank%20of%20India%20%E2%80%93%20Bulletin%20Weekly%20Statistical%20Supplement%20%E2%80%93%20Extract.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-25_Press-Release_64256_Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1778WSS68A708233A454F9391729E02A8919E55.PDF",
+    "year": 2026
+  },
+  "64257": {
+    "document_id": "64257",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-28_Press-Release_64257_Money%20Market%20Operations%20as%20on%20December%2024%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-28_Press-Release_64257_Money Market Operations as on December 24, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1779MMO0163D073617C47D2B0999FA9E1581C05.PDF",
+    "year": 2026
+  },
+  "64258": {
+    "document_id": "64258",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-28_Press-Release_64258_Overseas%20Direct%20Investment%20for%20October%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-28_Press-Release_64258_Overseas Direct Investment for October 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1780D85D441823E9405EB6113D02CC605108.PDF",
+    "year": 2026
+  },
+  "64259": {
+    "document_id": "64259",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-28_Press-Release_64259_Money%20Market%20Operations%20as%20on%20December%2025%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-28_Press-Release_64259_Money Market Operations as on December 25, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1781MMO59878866796748758FE44871D9ADEA25.PDF",
+    "year": 2026
+  },
   "6426": {
     "document_id": "6426",
     "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2011/2011-05-20_Notification_6426_Hedging%20IPO%20flows%20by%20Foreign%20Institutional%20Investors%20%28FIIs%29%20under%20the%20ASBA%20mechanism.pdf",
     "md_path": "data/Notifications/2011/2011-05-20_Notification_6426_Hedging IPO flows by Foreign Institutional Investors (FIIs) under the ASBA mechanism.md",
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/A68H200511F.pdf",
     "year": 2011
+  },
+  "64260": {
+    "document_id": "64260",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-28_Press-Release_64260_Money%20Market%20Operations%20as%20on%20December%2026%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-28_Press-Release_64260_Money Market Operations as on December 26, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1782MMO3DB7877212224D2AAF4A9A930273BC0C.PDF",
+    "year": 2026
+  },
+  "64261": {
+    "document_id": "64261",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-28_Press-Release_64261_Money%20Market%20Operations%20as%20on%20December%2027%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-28_Press-Release_64261_Money Market Operations as on December 27, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1783MMOEDD238F00C6243E8B8FADA4D91FD3519.PDF",
+    "year": 2026
   },
   "6427": {
     "document_id": "RBI/2010-2011/541 DBOD. No.BC.No. 95 /29.39.001/2010-11",

@@ -4,19 +4,19 @@ This index organizes all Master Directions issued by the Reserve Bank of India i
 
 ## Table of Contents
 
-- [All-India Financial Institutions & Miscellaneous](#all-india-financial-institutions-miscellaneous) (52 directions)
+- [All-India Financial Institutions & Miscellaneous](#all-india-financial-institutions-miscellaneous) (53 directions)
 - [Commercial Banks (SCBs, SFBs, PBs, RRBs)](#commercial-banks-scbs-sfbs-pbs-rrbs) (148 directions)
 - [Cross-Sectoral, Governance & Consumer Protection](#cross-sectoral-governance-consumer-protection) (30 directions)
 - [Financial Markets, Money Market & Derivatives](#financial-markets-money-market-derivatives) (28 directions)
 - [Foreign Exchange Management (FEMA) & Cross-Border](#foreign-exchange-management-fema-cross-border) (16 directions)
 - [Housing Finance Companies (HFCs)](#housing-finance-companies-hfcs) (1 directions)
 - [Non-Banking Financial Companies (NBFCs & ARCs)](#non-banking-financial-companies-nbfcs-arcs) (50 directions)
-- [Payment System Operators (PSOs) & Authorized Payment Entities](#payment-system-operators-psos-authorized-payment-entities) (12 directions)
+- [Payment System Operators (PSOs) & Authorized Payment Entities](#payment-system-operators-psos-authorized-payment-entities) (14 directions)
 - [Primary (Urban) Co-operative Banks (UCBs)](#primary-urban-co-operative-banks-ucbs) (66 directions)
 
 ## All-India Financial Institutions & Miscellaneous
 
-Total: 52 Master Directions.
+Total: 53 Master Directions.
 
 | Year | Master Direction Title | Document ID | Markdown | Source PDF |
 | ---: | --- | --- | --- | --- |
@@ -70,6 +70,7 @@ Total: 52 Master Directions.
 | 2026 | Reserve Bank of India (Credit Information Companies - Miscellaneous) Supervisory Directions, 2026 | 13582 | [Markdown](../../data/Master-Directions/2026/2026-07-31_Master-Direction_13582_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20-%20Miscellaneous%29%20Supervisory%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-07-31_Master-Direction_13582_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20-%20Miscellaneous%29%20Supervisory%20Directions%2C%202026.pdf) |
 | 2026 | Reserve Bank of India (Credit Information Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 | 13583 | [Markdown](../../data/Master-Directions/2026/2026-07-31_Master-Direction_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-07-31_Master-Direction_13583_Reserve%20Bank%20of%20India%20%28Credit%20Information%20Companies%20%E2%80%93%20Cybersecurity%2C%20Technology-%20Risk%2C%20Resilience%20and%20Assurance%20Framework%29%20Directions%2C%202026.pdf) |
 | 2026 | Reserve Bank of India (Digital Payments - Card-based transaction) Directions, 2026 | 13760 | [Markdown](../../data/Master-Directions/2026/2026-11-27_Master-Direction_13760_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Card-based%20transaction%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13760_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Card-based%20transaction%29%20Directions%2C%202026.pdf) |
+| 2026 | Reserve Bank of India (Digital Payments - Customer Protection) Directions, 2026 | 13807 | [Markdown](../../data/Master-Directions/2026/2026-12-24_Master-Direction_13807_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Customer%20Protection%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13807_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Customer%20Protection%29%20Directions%2C%202026.pdf) |
 | 2026 | Reserve Bank of India (Domestic Money Transfer) Directions, 2026 | 13752 | [Markdown](../../data/Master-Directions/2026/2026-11-11_Master-Direction_13752_Reserve%20Bank%20of%20India%20%28Domestic%20Money%20Transfer%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-11_Master-Direction_13752_Reserve%20Bank%20of%20India%20%28Domestic%20Money%20Transfer%29%20Directions%2C%202026.pdf) |
 | 2026 | Reserve Bank of India (Trade Receivables Discounting System) Directions, 2026 | 13526 | [Markdown](../../data/Master-Directions/2026/2026-06-23_Master-Direction_13526_Reserve%20Bank%20of%20India%20%28Trade%20Receivables%20Discounting%20System%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-06-23_Master-Direction_13526_Reserve%20Bank%20of%20India%20%28Trade%20Receivables%20Discounting%20System%29%20Directions%2C%202026.pdf) |
 
@@ -390,7 +391,7 @@ Total: 50 Master Directions.
 
 ## Payment System Operators (PSOs) & Authorized Payment Entities
 
-Total: 12 Master Directions.
+Total: 14 Master Directions.
 
 | Year | Master Direction Title | Document ID | Markdown | Source PDF |
 | ---: | --- | --- | --- | --- |
@@ -405,6 +406,8 @@ Total: 12 Master Directions.
 | 2026 | Master Directions on Authorisation to operate a Payment System | 13502 | [Markdown](../../data/Master-Directions/2026/2026-06-15_Master-Direction_13502_Master%20Directions%20on%20Authorisation%20to%20operate%20a%20Payment%20System.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-06-15_Master-Direction_13502_Master%20Directions%20on%20Authorisation%20to%20operate%20a%20Payment%20System.pdf) |
 | 2026 | Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators | 13751 | [Markdown](../../data/Master-Directions/2026/2026-11-05_Master-Direction_13751_Master%20Directions%20on%20Cyber%20Resilience%20and%20Digital%20Payment%20Security%20Controls%20for%20non-bank%20Payment%20System%20Operators.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-05_Master-Direction_13751_Master%20Directions%20on%20Cyber%20Resilience%20and%20Digital%20Payment%20Security%20Controls%20for%20non-bank%20Payment%20System%20Operators.pdf) |
 | 2026 | Reserve Bank of India (Non-Bank Prepaid Payment Instruments Issuers - Internal Ombudsman) Directions, 2026 | 13275 | [Markdown](../../data/Master-Directions/2026/2026-01-14_Master-Direction_13275_Reserve%20Bank%20of%20India%20%28Non-Bank%20Prepaid%20Payment%20Instruments%20Issuers%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-01-14_Master-Direction_13275_Reserve%20Bank%20of%20India%20%28Non-Bank%20Prepaid%20Payment%20Instruments%20Issuers%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.pdf) |
+| 2026 | Reserve Bank of India (Payment Systems - Miscellaneous) Directions, 2026 | 13808 | [Markdown](../../data/Master-Directions/2026/2026-12-24_Master-Direction_13808_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Miscellaneous%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13808_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Miscellaneous%29%20Directions%2C%202026.pdf) |
+| 2026 | Reserve Bank of India (Payment Systems - Operational Governance) Directions, 2026 | 13806 | [Markdown](../../data/Master-Directions/2026/2026-12-24_Master-Direction_13806_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Operational%20Governance%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-24_Master-Direction_13806_Reserve%20Bank%20of%20India%20%28Payment%20Systems%20%E2%80%93%20Operational%20Governance%29%20Directions%2C%202026.pdf) |
 | 2026 | Reserve Bank of India (White Label ATM Operators) Directions, 2026 | 13762 | [Markdown](../../data/Master-Directions/2026/2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.pdf) |
 
 ## Primary (Urban) Co-operative Banks (UCBs)

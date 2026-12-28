@@ -1,6 +1,6 @@
 # Statutory Index: Banking Regulation Act, 1949
 
-This index maps regulations issued under or referencing Banking Regulation Act, 1949 (87,169 documents).
+This index maps regulations issued under or referencing Banking Regulation Act, 1949 (87,184 documents).
 
 | Year | Category | Headline | Document ID | Markdown |
 | ---: | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ This index maps regulations issued under or referencing Banking Regulation Act, 
 | 2026 | Press-Releases | Auction of 91-Day, 182-Day and 364-Day Treasury Bills | 64125 | [Markdown](../../data/Press-Releases/2026/2026-12-04_Press-Release_64125_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.md) |
 | 2026 | Press-Releases | Auction of 91-Day, 182-Day and 364-Day Treasury Bills | 64182 | [Markdown](../../data/Press-Releases/2026/2026-12-11_Press-Release_64182_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.md) |
 | 2026 | Press-Releases | Auction of 91-Day, 182-Day and 364-Day Treasury Bills | 64222 | [Markdown](../../data/Press-Releases/2026/2026-12-18_Press-Release_64222_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.md) |
+| 2026 | Press-Releases | Auction of 91-Day, 182-Day and 364-Day Treasury Bills | 64253 | [Markdown](../../data/Press-Releases/2026/2026-12-24_Press-Release_64253_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.md) |
 | 2026 | Press-Releases | Auction of Government of India Dated Securities | 61971 | [Markdown](../../data/Press-Releases/2026/2026-01-05_Press-Release_61971_Auction%20of%20Government%20of%20India%20Dated%20Securities.md) |
 | 2026 | Press-Releases | Auction of Government of India Dated Securities | 62022 | [Markdown](../../data/Press-Releases/2026/2026-01-12_Press-Release_62022_Auction%20of%20Government%20of%20India%20Dated%20Securities.md) |
 | 2026 | Press-Releases | Auction of Government of India Dated Securities | 62065 | [Markdown](../../data/Press-Releases/2026/2026-01-19_Press-Release_62065_Auction%20of%20Government%20of%20India%20Dated%20Securities.md) |
@@ -239,6 +240,7 @@ This index maps regulations issued under or referencing Banking Regulation Act, 
 | 2026 | Press-Releases | Auction of State Government Securities | 64131 | [Markdown](../../data/Press-Releases/2026/2026-12-04_Press-Release_64131_Auction%20of%20State%20Government%20Securities.md) |
 | 2026 | Press-Releases | Auction of State Government Securities | 64188 | [Markdown](../../data/Press-Releases/2026/2026-12-11_Press-Release_64188_Auction%20of%20State%20Government%20Securities.md) |
 | 2026 | Press-Releases | Auction of State Government Securities | 64223 | [Markdown](../../data/Press-Releases/2026/2026-12-18_Press-Release_64223_Auction%20of%20State%20Government%20Securities.md) |
+| 2026 | Press-Releases | Auction of State Government Securities | 64255 | [Markdown](../../data/Press-Releases/2026/2026-12-24_Press-Release_64255_Auction%20of%20State%20Government%20Securities.md) |
 | 2026 | Press-Releases | Auction of State Government Securities (Revised) | 62416 | [Markdown](../../data/Press-Releases/2026/2026-03-21_Press-Release_62416_Auction%20of%20State%20Government%20Securities%20%28Revised%29.md) |
 | 2026 | Press-Releases | Auction of State Government Securities (Revised) | 62443 | [Markdown](../../data/Press-Releases/2026/2026-03-25_Press-Release_62443_Auction%20of%20State%20Government%20Securities%20%28Revised%29.md) |
 | 2026 | Press-Releases | Auction of State Government Securities (Revised) | 62581 | [Markdown](../../data/Press-Releases/2026/2026-04-18_Press-Release_62581_Auction%20of%20State%20Government%20Securities%20%28Revised%29.md) |
@@ -502,5 +504,3 @@ This index maps regulations issued under or referencing Banking Regulation Act, 
 | 2026 | Notifications | Formation of new district in the State of Assam - Assignment of Lead Bank Responsibility | 13463 | [Markdown](../../data/Notifications/2026/2026-06-03_Notification_13463_Formation%20of%20new%20district%20in%20the%20State%20of%20Assam%20%E2%80%93%20Assignment%20of%20Lead%20Bank%20Responsibility.md) |
 | 2026 | Circulars | Formation of new district in the State of Goa - Assignment of Lead Bank Responsibility | RBI/2025-2026/264 FIDD.CO.LBS.BC.No.14/02.08.001/2025-26 | [Markdown](../../data/Circulars/2026/2026-03-31_Circular_RBI-2025-2026-264%20FIDD.CO.LBS.BC.No.14-02.08.001-2025-26_Formation%20of%20new%20district%20in%20the%20State%20of%20Goa%20%E2%80%93%20Assignment%20of%20Lead%20Bank%20Responsibility.md) |
 | 2026 | Notifications | Formation of new district in the State of Goa - Assignment of Lead Bank Responsibility | 13356 | [Markdown](../../data/Notifications/2026/2026-03-31_Notification_13356_Formation%20of%20new%20district%20in%20the%20State%20of%20Goa%20%E2%80%93%20Assignment%20of%20Lead%20Bank%20Responsibility.md) |
-| 2026 | Circulars | Formation of new district in the State of Haryana - Assignment of Lead Bank Responsibility | RBI/2025-2026/220 FIDD.CO.LBS.BC.No.13/02.08.001/2025-26 | [Markdown](../../data/Circulars/2026/2026-02-16_Circular_RBI-2025-2026-220%20FIDD.CO.LBS.BC.No.13-02.08.001-2025-26_Formation%20of%20new%20district%20in%20the%20State%20of%20Haryana%20%E2%80%93%20Assignment%20of%20Lead%20Bank%20Responsibility.md) |
-| 2026 | Notifications | Formation of new district in the State of Haryana - Assignment of Lead Bank Responsibility | 13304 | [Markdown](../../data/Notifications/2026/2026-02-16_Notification_13304_Formation%20of%20new%20district%20in%20the%20State%20of%20Haryana%20%E2%80%93%20Assignment%20of%20Lead%20Bank%20Responsibility.md) |
