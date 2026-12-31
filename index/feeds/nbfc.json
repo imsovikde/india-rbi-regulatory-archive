@@ -362,6 +362,13 @@
       "category": "Draft-Notifications-Guidelines"
     },
     {
+      "id": "64278",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-29_Draft-Notification_64278_RBI%20invites%20public%20comments%20on%20the%20Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20%E2%80%93%20Branch%20Authorisation%29%20Second%20Amendment%20Direction.pdf",
+      "title": "RBI invites public comments on the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions",
+      "date_published": "Dec 29, 2026",
+      "category": "Draft-Notifications-Guidelines"
+    },
+    {
       "id": "13274",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-01-14_Master-Direction_13274_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.pdf",
       "title": "Reserve Bank of India (Non-Banking Financial Companies - Internal Ombudsman) Directions, 2026",
@@ -694,13 +701,6 @@
       "id": "13588",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-07-31_Notification_13588_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20-%20Statutory%20Audit%29%20Directions%2C%202026.pdf",
       "title": "Reserve Bank of India (Non-Banking Financial Companies - Statutory Audit) Directions, 2026",
-      "date_published": "Jul 31, 2026",
-      "category": "Notifications"
-    },
-    {
-      "id": "13589",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-07-31_Notification_13589_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20-%20Internal%20Audit%20Function%29%20Directions%2C%202026.pdf",
-      "title": "Reserve Bank of India (Non-Banking Financial Companies - Internal Audit Function) Directions, 2026",
       "date_published": "Jul 31, 2026",
       "category": "Notifications"
     }

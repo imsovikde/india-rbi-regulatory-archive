@@ -1,6 +1,6 @@
 # Circulars: Yearly Index
 
-This category contains 11,690 regulatory documents spanning 1992 through 2026.
+This category contains 11,695 regulatory documents spanning 1992 through 2026.
 
 Each year is partitioned into sub-200KB Markdown shards for efficient AI agent ingestion:
 
@@ -39,4 +39,4 @@ Each year is partitioned into sub-200KB Markdown shards for efficient AI agent i
 | 2023 | 187 | [Circulars 2023](Circulars/2023.md) |
 | 2024 | 211 | [Circulars 2024](Circulars/2024.md) |
 | 2025 | 281 | [Part 1](Circulars/2025-part1.md), [Part 2](Circulars/2025-part2.md) |
-| 2026 | 413 | [Part 1](Circulars/2026-part1.md), [Part 2](Circulars/2026-part2.md) |
+| 2026 | 418 | [Part 1](Circulars/2026-part1.md), [Part 2](Circulars/2026-part2.md) |
