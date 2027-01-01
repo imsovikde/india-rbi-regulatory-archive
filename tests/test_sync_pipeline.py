@@ -148,6 +148,8 @@ class TestSyncPipeline(unittest.TestCase):
         )
 
     def test_gate_c_verifies_gpg_under_empty_gnupghome(self):
+        if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+            self.skipTest("PR checkout HEAD is GitHub's synthetic merge commit signed by web-flow")
         with tempfile.TemporaryDirectory() as empty_gnupg:
             old = os.environ.get("GNUPGHOME")
             os.environ["GNUPGHOME"] = empty_gnupg
