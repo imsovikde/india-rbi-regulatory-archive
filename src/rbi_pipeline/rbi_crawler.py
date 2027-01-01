@@ -46,7 +46,10 @@ __all__ = [
     "sync_new_to_hf",
 ]
 
-DATASET_REPO = "imsovikde/rbi-regulatory-archive-1991-2026"
+from .constants import GITHUB_REPO_URL, HF_DATASET_REPO
+from .manifest_io import iter_inventory_rows, iter_ledger_rows, manifest_exists
+
+DATASET_REPO = HF_DATASET_REPO
 
 RBI_INDEX_ENDPOINTS = {
     "Master-Directions": (
@@ -70,7 +73,7 @@ RBI_INDEX_ENDPOINTS = {
 
 USER_AGENT = (
     "RBI-Regulatory-Archive-Sync/1.0 "
-    "(+https://github.com/imsovikde/rbi-regulatory-archive-1991-2026; "
+    f"(+{GITHUB_REPO_URL}; "
     "contact imsovikde@gmail.com)"
 )
 
@@ -503,6 +506,11 @@ def crawl_index_records(
         response = _http_get(url, timeout=timeout)
         telemetry["http_status"] = getattr(response, "status_code", 200)
     except CrawlError as exc:
+        if endpoint_name == "Document-Host" and exc.status == 403:
+            telemetry["status"] = "NO_DIRECTORY_LISTING"
+            telemetry["http_status"] = 403
+            telemetry["error"] = "HTTP 403 on bare /rdocs/ root (directory listing disabled)"
+            return [], telemetry
         telemetry["status"] = "WARN_DEGRADED" if endpoint_name == "Document-Host" else "ERROR"
         telemetry["http_status"] = exc.status
         telemetry["error"] = str(exc)
@@ -622,6 +630,16 @@ def crawl_index_records(
     telemetry["new_count"] = len(records)
     if endpoint_name == "Document-Host" and telemetry["total_found"] == 0:
         telemetry["status"] = "NO_DIRECTORY_LISTING"
+    elif endpoint_name != "Document-Host" and telemetry["total_found"] == 0:
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", response.text, re.IGNORECASE | re.DOTALL)
+        page_title = " ".join(title_match.group(1).split()) if title_match else ""
+        telemetry["status"] = "WARN_EMPTY"
+        telemetry["error"] = (
+            f"0 links extracted (html_bytes={len(response.text)}"
+            + (f", title={page_title[:60]}" if page_title else "")
+            + ")"
+        )
+        print(f"[rbi_crawler] WARNING: {endpoint_name} returned 0 links: {telemetry['error']}")
     return records, telemetry
 
 
@@ -653,12 +671,11 @@ def _read_known_urls(pdf_urls_file):
 def _read_ledger_urls(ledger_path):
     """Return (pdf_url -> status) for every row in the conversion ledger."""
     mapping = {}
-    if ledger_path and os.path.exists(ledger_path):
-        with open(ledger_path, newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                url = (row.get("pdf_url") or "").strip()
-                if url:
-                    mapping[url] = (row.get("status") or "").strip()
+    if ledger_path and manifest_exists(ledger_path):
+        for row in iter_ledger_rows(ledger_path):
+            url = (row.get("pdf_url") or "").strip()
+            if url:
+                mapping[url] = (row.get("status") or "").strip()
     return mapping
 
 
@@ -666,23 +683,15 @@ def _read_known_listing_keys(inventory_path):
     """Return set of '<script>:<id|prid>=<num>' keys and normalized PDF URLs."""
     listing_keys = set()
     inv_pdf_urls = set()
-    if inventory_path and os.path.exists(inventory_path):
-        with open(inventory_path, encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    row = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                lu = (row.get("listing_url") or "").strip()
-                lk = _listing_key(lu)
-                if lk:
-                    listing_keys.add(lk)
-                pu = (row.get("pdf_url") or "").strip()
-                if pu:
-                    inv_pdf_urls.add(normalize_url(pu))
+    if inventory_path and manifest_exists(inventory_path):
+        for row in iter_inventory_rows(inventory_path):
+            lu = (row.get("listing_url") or "").strip()
+            lk = _listing_key(lu)
+            if lk:
+                listing_keys.add(lk)
+            pu = (row.get("pdf_url") or "").strip()
+            if pu:
+                inv_pdf_urls.add(normalize_url(pu))
     return listing_keys, inv_pdf_urls
 
 
@@ -707,9 +716,11 @@ def discover_new(
         if st == "DONE":
             known_norm.add(normalize_url(u))
     if inventory_path is None:
-        default_inv = os.path.join(os.path.dirname(pdf_urls_file or "."), "hf_88236_inventory.jsonl")
-        if os.path.exists(default_inv):
-            inventory_path = default_inv
+        base_dir = os.path.dirname(pdf_urls_file or ".")
+        for cand in (os.path.join(base_dir, "inventory"), os.path.join(base_dir, "hf_88236_inventory.jsonl")):
+            if manifest_exists(cand):
+                inventory_path = cand
+                break
     known_listing_keys, inv_pdf_norm = _read_known_listing_keys(inventory_path)
     known_norm.update(inv_pdf_norm)
 
@@ -964,22 +975,32 @@ def sync_new_to_hf(new_pdfs, repo_id=DATASET_REPO, token=None):
             operations.append(CommitOperationAdd(
                 path_in_repo=hf_path, path_or_fileobj=item["local_path"],
             ))
-        try:
-            api.create_commit(
-                repo_id,
-                operations=operations,
-                commit_message=(
-                    f"Add {len(chunk)} new RBI PDFs discovered by automated sync"
-                ),
-                repo_type="dataset",
-            )
-            for item in chunk:
-                item["hf_uploaded"] = True
-                item["hf_path"] = (
-                    f"{item['category']}/{item['file_name'][:4]}/{item['file_name']}"
+        last_exc = None
+        for attempt in range(2):
+            try:
+                api.create_commit(
+                    repo_id,
+                    operations=operations,
+                    commit_message=(
+                        f"Add {len(chunk)} new RBI PDFs discovered by automated sync"
+                    ),
+                    repo_type="dataset",
                 )
-        except Exception as exc:
-            warnings.append(f"HF backfill batch failed ({exc}); continuing with RBI-direct conversion")
+                for item in chunk:
+                    item["hf_uploaded"] = True
+                    item["hf_path"] = (
+                        f"{item['category']}/{item['file_name'][:4]}/{item['file_name']}"
+                    )
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0:
+                    time.sleep(2.0)
+        if last_exc is not None:
+            warnings.append(
+                f"HF backfill batch ({len(chunk)} file(s)) failed after retry ({last_exc}); continuing with RBI-direct conversion"
+            )
     return out, ("; ".join(warnings) if warnings else None)
 
 
@@ -990,10 +1011,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--urls", default="manifest/pdf_final_direct_urls.txt",
                         help="path to pdf_final_direct_urls.txt")
-    parser.add_argument("--ledger", default="manifest/sha256_conversion_ledger.csv",
-                        help="path to sha256_conversion_ledger.csv")
-    parser.add_argument("--inventory", default="manifest/hf_88236_inventory.jsonl",
-                        help="path to hf_88236_inventory.jsonl")
+    parser.add_argument("--ledger", default="manifest/ledger",
+                        help="path to manifest/ledger shard dir or single CSV")
+    parser.add_argument("--inventory", default="manifest/inventory",
+                        help="path to manifest/inventory shard dir or single JSONL")
     parser.add_argument("--out", default="new_pdfs.json",
                         help="output JSON file for discovered PDFs")
     parser.add_argument("--report-out", default="",
