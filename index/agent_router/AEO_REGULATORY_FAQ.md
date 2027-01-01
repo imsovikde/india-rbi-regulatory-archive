@@ -4,7 +4,7 @@ This document provides direct, zero-hallucination answers to statutory regulator
 
 ## Table of Contents
 
-1. [What are the active Reserve Bank of India Master Directions for Commercial Banks in 2026?](#faq-1)
+1. [What are the active Reserve Bank of India Master Directions for Commercial Banks?](#faq-1)
 2. [Which Reserve Bank of India Master Direction governs Internal Ombudsman timelines and compensation?](#faq-2)
 3. [Which Reserve Bank of India directions govern Credit Information Companies under CICRA 2005?](#faq-3)
 4. [What directions govern Know Your Customer (KYC) and Anti-Money Laundering (AML) for Regulated Entities?](#faq-4)
@@ -17,7 +17,7 @@ This document provides direct, zero-hallucination answers to statutory regulator
 11. [Which Master Direction governs Fraud Risk Management for Commercial Banks and NBFCs?](#faq-11)
 12. [What is the statutory framework under Foreign Exchange Management Act (FEMA) 1999 for Overseas Direct Investment (ODI)?](#faq-12)
 
-### <a id="faq-1"></a>1. What are the active Reserve Bank of India Master Directions for Commercial Banks in 2026?
+### <a id="faq-1"></a>1. What are the active Reserve Bank of India Master Directions for Commercial Banks?
 - **Topic Domain:** Commercial Banks Controlling Framework
 - **Statutory Authority:** Section 35A of Banking Regulation Act 1949
 - **Controlling Document:** [2026-01-14_Master-Direction_13271_Reserve Bank of India (Commercial Banks - Internal Ombudsman) Directions, 2026.md](../../data/Master-Directions/2026/2026-01-14_Master-Direction_13271_Reserve%20Bank%20of%20India%20%28Commercial%20Banks%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.md)

@@ -64,7 +64,7 @@ jobs:
 
       - name: Download Pipeline Bundle from Hugging Face
         env:
-          HF_DATASET: "imsovikde/rbi-regulatory-archive-1991-2026"
+          HF_DATASET: "imsovikde/india-rbi-regulatory-archive"
         run: |
           set -euo pipefail
           HF_BASE="https://huggingface.co/datasets/${HF_DATASET}/resolve/main/_pipeline/bootstrap"
@@ -92,7 +92,7 @@ jobs:
             DONE_NOW=$(python3 -c "import json; print(json.load(open('STATE.json')).get('done_count', 0))")
             if [ "${DONE_NOW}" -gt "0" ]; then
               echo "Repo already has ${DONE_NOW} converted files; preserving live progress files."
-              git checkout -- STATE.json PROGRESS.md manifest/sha256_conversion_ledger.csv manifest/catalog/ index/ 2>/dev/null || true
+              git checkout -- STATE.json PROGRESS.md manifest/ledger/ manifest/inventory/ manifest/catalog/ manifest/SHARD_INDEX.json index/ 2>/dev/null || true
             fi
           fi
 

@@ -1,0 +1,70 @@
+name: "04 - Daily Lifetime Traffic Snapshot (imsovikde Verified)"
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: rbi-traffic-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.GH_PAT }}
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure Verified Commit Signing for Souvik Dey (imsovikde)
+        uses: crazy-max/ghaction-import-gpg@v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+          git_user_signingkey: true
+          git_commit_gpgsign: true
+          git_committer_name: "Souvik Dey"
+          git_committer_email: "imsovikde@gmail.com"
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Snapshot GitHub Traffic and Hugging Face Downloads
+        env:
+          ANALYTICS_PAT: ${{ secrets.ANALYTICS_PAT }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          python3 scripts/snapshot_traffic.py \
+            --history metrics/traffic_history.json \
+            --md metrics/TRAFFIC.md
+
+      - name: Commit Updated Lifetime Traffic Ledger
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          git add -- metrics/traffic_history.json metrics/TRAFFIC.md
+          if git diff --cached --quiet; then
+            echo "No traffic delta recorded."
+            exit 0
+          fi
+          TODAY="$(date -u +%Y-%m-%d)"
+          git commit -S -m "chore(metrics): daily lifetime traffic snapshot ${TODAY}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Push failed after 3 attempts." >&2
+          exit 1

@@ -104,8 +104,8 @@ jobs:
         run: |
           mkdir -p .cache/sync sync
           python3 scripts/hf_scheduled_sync.py \
-            --inventory manifest/hf_88236_inventory.jsonl \
-            --ledger manifest/sha256_conversion_ledger.csv \
+            --inventory manifest/inventory \
+            --ledger manifest/ledger \
             --out .cache/sync/new_hf_documents.json \
             --report-out .cache/sync/hf_sync_report.json
 
@@ -114,8 +114,8 @@ jobs:
           mkdir -p .cache/sync sync
           python3 -m src.rbi_pipeline.rbi_crawler \
             --urls manifest/pdf_final_direct_urls.txt \
-            --ledger manifest/sha256_conversion_ledger.csv \
-            --inventory manifest/hf_88236_inventory.jsonl \
+            --ledger manifest/ledger \
+            --inventory manifest/inventory \
             --out .cache/sync/new_rbi_documents.json \
             --report-out .cache/sync/crawl_report.json
 
@@ -151,14 +151,24 @@ jobs:
         run: |
           python3 scripts/register_new_documents.py \
             --new-documents .cache/sync/new_documents.json \
-            --inventory manifest/hf_88236_inventory.jsonl \
-            --ledger manifest/sha256_conversion_ledger.csv \
+            --inventory manifest/inventory \
+            --ledger manifest/ledger \
             --urls-file manifest/pdf_final_direct_urls.txt \
             --out sync/registered.json \
             --work-dir .cache/sync \
             --pdf-cache-dir .cache/sync/pdfs \
             --report-out .cache/sync/register_report.json \
             --fail-on-all-skipped
+          python3 - << 'PY'
+          import json, os
+          p = ".cache/sync/register_report.json"
+          if os.path.exists(p):
+              r = json.load(open(p, encoding="utf-8"))
+              reg = r.get("registered_count", 0)
+              up = r.get("hf_uploaded_count", 0)
+              if reg > 0 and up < reg:
+                  print(f"::warning::Hugging Face backfill shortfall: {up}/{reg} uploaded ({r.get('hf_warning', '')})")
+          PY
 
       - name: Convert New Documents to Markdown (No Commit Mode)
         env:
@@ -192,6 +202,7 @@ jobs:
           fi
           python3 scripts/build_advanced_indexes.py
           python3 -m src.rbi_pipeline.metadata_sync
+          python3 -c "from src.rbi_pipeline.manifest_io import write_shard_index; write_shard_index('.')"
           python3 -m src.rbi_pipeline.math_kernel.mphf_arena
           python3 -m src.rbi_pipeline.math_kernel.elias_fano
           python3 -m src.rbi_pipeline.math_kernel.jacobian_dag
@@ -245,7 +256,14 @@ jobs:
               ["git", "-c", "core.quotepath=false", "diff", "--cached", "--name-only"],
               text=True,
           ).splitlines()
+          warn_limit = 50 * 1024 * 1024
           limit = 95 * 1024 * 1024
+          for f in files:
+              if not os.path.exists(f):
+                  continue
+              sz = os.path.getsize(f)
+              if sz > warn_limit and sz <= limit:
+                  print(f"::warning::staged file {f} is {sz / 1024 / 1024:.2f} MiB (> 50 MiB warning)")
           oversized = [(f, os.path.getsize(f)) for f in files if os.path.exists(f) and os.path.getsize(f) > limit]
           if oversized:
               for f, sz in oversized:

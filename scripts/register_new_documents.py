@@ -24,12 +24,17 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-LEDGER_FIELDS = [
-    "file_path", "md_path", "category", "year", "listing_date",
-    "headline", "document_id", "pdf_url", "hf_url", "pdf_sha256",
-    "md_sha256", "status", "verification_status", "engine", "total_pages",
-    "native_pages", "ocr_pages", "source", "converted_at_utc", "error",
-]
+from src.rbi_pipeline.manifest_io import (
+    LEDGER_FIELDS as _SHARED_LEDGER_FIELDS,
+    append_inventory_rows,
+    append_ledger_rows,
+    iter_inventory_rows,
+    iter_ledger_rows,
+    manifest_exists,
+    write_shard_index,
+)
+
+LEDGER_FIELDS = list(_SHARED_LEDGER_FIELDS)
 
 _SKIP_LINES = {"press release", "reserve bank of india"}
 
@@ -104,28 +109,22 @@ def _known_state(inventory_path, ledger_path, urls_path):
     known_urls = set()
     existing_paths = set()
     existing_sha256 = set()
-    if inventory_path and os.path.exists(inventory_path):
-        with open(inventory_path, encoding="utf-8") as handle:
-            for line in handle:
-                try:
-                    row = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if row.get("pdf_url"):
-                    known_urls.add(normalize_url(row["pdf_url"]))
-                if row.get("file_path"):
-                    existing_paths.add(row["file_path"])
-                if row.get("sha256"):
-                    existing_sha256.add(row["sha256"].strip().lower())
-    if ledger_path and os.path.exists(ledger_path):
-        with open(ledger_path, newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                if row.get("pdf_url"):
-                    known_urls.add(normalize_url(row["pdf_url"]))
-                if row.get("file_path"):
-                    existing_paths.add(row["file_path"])
-                if row.get("pdf_sha256"):
-                    existing_sha256.add(row["pdf_sha256"].strip().lower())
+    if inventory_path and manifest_exists(inventory_path):
+        for row in iter_inventory_rows(inventory_path):
+            if row.get("pdf_url"):
+                known_urls.add(normalize_url(row["pdf_url"]))
+            if row.get("file_path"):
+                existing_paths.add(row["file_path"])
+            if row.get("sha256"):
+                existing_sha256.add(row["sha256"].strip().lower())
+    if ledger_path and manifest_exists(ledger_path):
+        for row in iter_ledger_rows(ledger_path):
+            if row.get("pdf_url"):
+                known_urls.add(normalize_url(row["pdf_url"]))
+            if row.get("file_path"):
+                existing_paths.add(row["file_path"])
+            if row.get("pdf_sha256"):
+                existing_sha256.add(row["pdf_sha256"].strip().lower())
     if urls_path and os.path.exists(urls_path):
         with open(urls_path, encoding="utf-8") as handle:
             for line in handle:
@@ -167,9 +166,9 @@ def main(argv=None):
     parser.add_argument("--new-documents", required=True,
                         help="JSON list from the crawler discover step")
     parser.add_argument("--inventory", required=True,
-                        help="manifest/hf_88236_inventory.jsonl")
+                        help="manifest/inventory shard dir or JSONL file")
     parser.add_argument("--ledger", required=True,
-                        help="manifest/sha256_conversion_ledger.csv")
+                        help="manifest/ledger shard dir or CSV file")
     parser.add_argument("--urls-file", required=True,
                         help="manifest/pdf_final_direct_urls.txt")
     parser.add_argument("--out", required=True,
@@ -342,46 +341,49 @@ def main(argv=None):
                     rec["hf_uploaded"] = bool(item.get("hf_uploaded"))
 
     if registered:
-        with open(args.inventory, "a", encoding="utf-8") as handle:
-            for rec in registered:
-                handle.write(json.dumps({
-                    "bytes": rec["bytes"],
-                    "category": rec["category"],
-                    "document_id": rec["document_id"],
-                    "file_name": rec["file_name"],
-                    "file_path": rec["file_path"],
-                    "headline": rec["headline"],
-                    "listing_date": rec["listing_date"],
-                    "listing_url": rec["listing_url"],
-                    "pdf_url": rec["pdf_url"],
-                    "sha256": rec["sha256"],
-                    "year": rec["year"],
-                }, ensure_ascii=False) + "\n")
-        with open(args.ledger, "a", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=LEDGER_FIELDS)
-            for rec in registered:
-                writer.writerow({
-                    "file_path": rec["file_path"],
-                    "md_path": "data/" + rec["file_path"][:-4] + ".md",
-                    "category": rec["category"],
-                    "year": str(rec["year"]),
-                    "listing_date": rec["listing_date"],
-                    "headline": rec["headline"],
-                    "document_id": rec["document_id"],
-                    "pdf_url": rec["pdf_url"],
-                    "hf_url": rec["hf_url"],
-                    "pdf_sha256": rec["sha256"],
-                    "md_sha256": "",
-                    "status": "PENDING",
-                    "verification_status": "",
-                    "engine": "",
-                    "total_pages": "",
-                    "native_pages": "",
-                    "ocr_pages": "",
-                    "source": "",
-                    "converted_at_utc": "",
-                    "error": "",
-                })
+        append_inventory_rows(args.inventory, [
+            {
+                "bytes": rec["bytes"],
+                "category": rec["category"],
+                "document_id": rec["document_id"],
+                "file_name": rec["file_name"],
+                "file_path": rec["file_path"],
+                "headline": rec["headline"],
+                "listing_date": rec["listing_date"],
+                "listing_url": rec["listing_url"],
+                "pdf_url": rec["pdf_url"],
+                "sha256": rec["sha256"],
+                "year": rec["year"],
+            }
+            for rec in registered
+        ])
+        append_ledger_rows(args.ledger, [
+            {
+                "file_path": rec["file_path"],
+                "md_path": "data/" + rec["file_path"][:-4] + ".md",
+                "category": rec["category"],
+                "year": str(rec["year"]),
+                "listing_date": rec["listing_date"],
+                "headline": rec["headline"],
+                "document_id": rec["document_id"],
+                "pdf_url": rec["pdf_url"],
+                "hf_url": rec["hf_url"],
+                "pdf_sha256": rec["sha256"],
+                "md_sha256": "",
+                "status": "PENDING",
+                "verification_status": "",
+                "engine": "",
+                "total_pages": "",
+                "native_pages": "",
+                "ocr_pages": "",
+                "source": "",
+                "converted_at_utc": "",
+                "error": "",
+            }
+            for rec in registered
+        ])
+        if os.path.isdir(args.inventory) and os.path.basename(os.path.dirname(os.path.abspath(args.inventory))) == "manifest":
+            write_shard_index(os.path.dirname(os.path.dirname(os.path.abspath(args.inventory))))
         with open(args.urls_file, "a", encoding="utf-8") as handle:
             for rec in registered:
                 handle.write(rec["pdf_url"] + "\n")

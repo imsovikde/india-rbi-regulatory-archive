@@ -15,6 +15,17 @@ import sys
 from collections import Counter
 from datetime import datetime, timezone
 
+from .constants import (
+    DISPLAY_NAME,
+    GITHUB_RAW_BASE_URL,
+    GITHUB_REPO_SLUG,
+    GITHUB_REPO_URL,
+    HF_DATASET_URL,
+    PORTAL_URL,
+    current_utc_year,
+)
+from .manifest_io import iter_inventory_rows, iter_ledger_rows, manifest_exists
+
 HF_FOLDERS = [
     "Master-Directions",
     "Notifications",
@@ -33,11 +44,23 @@ def _utcnow_iso() -> str:
 
 def resolve_inventory_path(repo_root: str) -> str:
     candidates = [
+        os.path.join(repo_root, "manifest", "inventory"),
         os.path.join(repo_root, "manifest", "hf_inventory.jsonl"),
         os.path.join(repo_root, "manifest", "hf_88236_inventory.jsonl"),
     ]
     for p in candidates:
-        if os.path.exists(p):
+        if manifest_exists(p):
+            return p
+    return candidates[0]
+
+
+def resolve_ledger_path(repo_root: str) -> str:
+    candidates = [
+        os.path.join(repo_root, "manifest", "ledger"),
+        os.path.join(repo_root, "manifest", "sha256_conversion_ledger.csv"),
+    ]
+    for p in candidates:
+        if manifest_exists(p):
             return p
     return candidates[0]
 
@@ -45,7 +68,7 @@ def resolve_inventory_path(repo_root: str) -> str:
 def get_archive_metrics(repo_root: str) -> dict:
     """Read inventory, ledger, and URL manifests to compute live counts."""
     inventory_path = resolve_inventory_path(repo_root)
-    ledger_path = os.path.join(repo_root, "manifest", "sha256_conversion_ledger.csv")
+    ledger_path = resolve_ledger_path(repo_root)
     urls_path = os.path.join(repo_root, "manifest", "pdf_final_direct_urls.txt")
 
     inventory_count = 0
@@ -53,50 +76,44 @@ def get_archive_metrics(repo_root: str) -> dict:
     by_year = Counter()
     years = set()
 
-    if os.path.exists(inventory_path):
-        with open(inventory_path, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                inventory_count += 1
-                try:
-                    row = json.loads(line)
-                    folder = row.get("category") or (row.get("file_path", "").split("/")[0] if "/" in row.get("file_path", "") else "Unknown")
-                    by_folder[folder] += 1
-                    y = int(row.get("year", 0))
-                    if y > 0:
-                        by_year[y] += 1
-                        years.add(y)
-                except Exception:
-                    pass
+    if manifest_exists(inventory_path):
+        for row in iter_inventory_rows(inventory_path):
+            inventory_count += 1
+            folder = row.get("category") or (row.get("file_path", "").split("/")[0] if "/" in row.get("file_path", "") else "Unknown")
+            by_folder[folder] += 1
+            try:
+                y = int(row.get("year", 0))
+                if y > 0:
+                    by_year[y] += 1
+                    years.add(y)
+            except Exception:
+                pass
 
     done_count = 0
     by_folder_done = Counter()
     by_year_done = Counter()
 
-    if os.path.exists(ledger_path):
-        with open(ledger_path, "r", newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                if (row.get("status") or "").strip() == "DONE":
-                    done_count += 1
-                    folder = row.get("category") or (row.get("file_path", "").split("/")[0] if "/" in row.get("file_path", "") else "Unknown")
-                    by_folder_done[folder] += 1
-                    try:
-                        y = int(row.get("year", 0))
-                        if y > 0:
-                            by_year_done[y] += 1
-                            years.add(y)
-                    except Exception:
-                        pass
+    if manifest_exists(ledger_path):
+        for row in iter_ledger_rows(ledger_path):
+            if (row.get("status") or "").strip() == "DONE":
+                done_count += 1
+                folder = row.get("category") or (row.get("file_path", "").split("/")[0] if "/" in row.get("file_path", "") else "Unknown")
+                by_folder_done[folder] += 1
+                try:
+                    y = int(row.get("year", 0))
+                    if y > 0:
+                        by_year_done[y] += 1
+                        years.add(y)
+                except Exception:
+                    pass
 
     direct_urls_count = 0
     if os.path.exists(urls_path):
         with open(urls_path, "r", encoding="utf-8") as f:
             direct_urls_count = sum(1 for line in f if line.strip())
 
-    year_min = min(years) if years else 1991
-    year_max = max(years) if years else 2026
+    year_min = min(years) if years else 1992
+    year_max = max(years) if years else current_utc_year()
     total_count = inventory_count if inventory_count > 0 else done_count
     remaining_count = max(0, total_count - done_count)
     pct = (done_count / total_count * 100.0) if total_count else 100.0
@@ -125,42 +142,63 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
     os.makedirs(seo_dir, exist_ok=True)
     out_path = os.path.join(seo_dir, "schema_org_dataset.jsonld")
 
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     dataset_jsonld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": f"Reserve Bank of India (RBI) Regulatory Archive 1991-{metrics['year_max']}",
-        "alternateName": "RBI Regulatory Markdown Archive",
-        "description": (
-            f"Agent-first Markdown archive of {metrics['total_done']:,} inventoried RBI regulatory PDFs "
-            f"({metrics['year_min']}-{metrics['year_max']} within the 1991-{metrics['year_max']} timeline) "
-            f"with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API."
-        ),
-        "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-        "sameAs": [
-            "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-            "https://rbi-archive.pages.dev/",
+        "@id": f"{GITHUB_REPO_URL}#dataset",
+        "identifier": GITHUB_REPO_URL,
+        "name": DISPLAY_NAME,
+        "alternateName": [
+            "RBI Regulatory Archive",
+            "RBI Regulatory Markdown Archive",
+            "Reserve Bank of India Regulatory Archive",
         ],
+        "description": (
+            f"Agent-first Markdown archive of {metrics['total_done']:,} inventoried Reserve Bank of India regulatory PDFs "
+            f"({metrics['year_min']}-{metrics['year_max']}) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API."
+        ),
+        "url": GITHUB_REPO_URL,
+        "sameAs": [
+            HF_DATASET_URL,
+            f"{PORTAL_URL}/",
+            f"{GITHUB_REPO_URL}/wiki",
+            "https://www.npmjs.com/package/rbi-doc-mcp",
+            "https://gist.github.com/imsovikde/02ddfa13fc1e20d2701d909b35893398",
+            "https://gist.github.com/imsovikde/941086d5423be658a98407aa6a526732",
+        ],
+        "isBasedOn": "https://www.rbi.org.in/",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": True,
+        "dateModified": today,
+        "measurementTechnique": (
+            "5-stage deterministic PDF-to-Markdown conversion (Ghostscript repair, PyMuPDF inspection, "
+            "Firecrawl AnyDoc native extraction, RapidOCR and Tesseract OCR fallback, and SHA-256 verification)."
+        ),
+        "citation": f"{GITHUB_REPO_URL}/blob/main/CITATION.cff",
         "keywords": [
             "Reserve Bank of India",
             "RBI circulars",
-            "Master Directions",
+            "RBI Master Directions",
+            "RBI Notifications",
             "Indian banking law",
+            "FEMA",
+            "KYC",
+            "NBFC regulation",
+            "Banking Regulation Act 1949",
             "llms.txt",
             "Model Context Protocol",
             "RAG dataset",
         ],
         "creator": {
             "@type": "Person",
+            "@id": "https://github.com/imsovikde#person",
             "name": "Souvik Dey",
             "email": "imsovikde@gmail.com",
             "url": "https://github.com/imsovikde",
         },
         "publisher": {
-            "@type": "Person",
-            "name": "Souvik Dey",
-            "url": "https://github.com/imsovikde",
+            "@id": "https://github.com/imsovikde#person",
         },
         "temporalCoverage": f"{metrics['year_min']}-01-01/{metrics['year_max']}-12-31",
         "spatialCoverage": {"@type": "Place", "name": "India"},
@@ -190,23 +228,64 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
         "distribution": [
             {
                 "@type": "DataDownload",
+                "name": "Agent Entry Map (llms.txt)",
+                "encodingFormat": "text/plain",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/llms.txt",
+            },
+            {
+                "@type": "DataDownload",
                 "name": "Master Repository Index (Markdown)",
                 "encodingFormat": "text/markdown",
-                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/INDEX.md",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/INDEX.md",
             },
             {
                 "@type": "DataDownload",
                 "name": "Full Directory Map for LLMs (llms-full.txt)",
                 "encodingFormat": "text/plain",
-                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/llms-full.txt",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/llms-full.txt",
             },
             {
                 "@type": "DataDownload",
-                "name": "SHA-256 Conversion Ledger (CSV)",
-                "encodingFormat": "text/csv",
-                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/manifest/sha256_conversion_ledger.csv",
+                "name": "Sharded Manifest Index (SHARD_INDEX.json)",
+                "encodingFormat": "application/json",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/manifest/SHARD_INDEX.json",
+            },
+            {
+                "@type": "DataDownload",
+                "name": "Circular Reference Map (circular_ref_to_path.json)",
+                "encodingFormat": "application/json",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/index/agent_router/circular_ref_to_path.json",
             },
         ],
+        "subjectOf": {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How do I find a specific RBI circular by reference number?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Look up the official circular reference (for example RBI/2024-25/123) in index/agent_router/circular_ref_to_path.json or call resolve_rbi_doc via https://rbi-archive.pages.dev/mcp or npx rbi-doc-mcp --resolve.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I check if an RBI circular is active, amended, or superseded?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Inspect index/agent_router/citation_and_consequence_graph.jsonl for SUPERSEDES, AMENDS, and REPEALS edges, or query verify_circular_validity through the MCP endpoint or CLI.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I verify that a Markdown document matches the original RBI PDF?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Each file under data/ stores pdf_sha256, md_sha256, source_rbi_url, and source_hf_url in YAML frontmatter, matching the yearly ledger shards listed in manifest/SHARD_INDEX.json.",
+                    },
+                },
+            ],
+        },
     }
 
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
@@ -223,18 +302,30 @@ def build_sitemap_index(repo_root: str, metrics: dict | None = None) -> str:
     os.makedirs(seo_dir, exist_ok=True)
     out_path = os.path.join(seo_dir, "sitemap_index.xml")
 
-    base_url = "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/blob/main"
+    base_url = f"{GITHUB_REPO_URL}/blob/main"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     urls = [
         f"{base_url}/README.md",
         f"{base_url}/INDEX.md",
+        f"{base_url}/ARCHITECTURE.md",
+        f"{base_url}/CITATION.cff",
+        f"{base_url}/mcp-guide.md",
         f"{base_url}/llms.txt",
         f"{base_url}/llms-full.txt",
+        f"{base_url}/manifest/README.md",
+        f"{base_url}/manifest/SHARD_INDEX.json",
+        f"{base_url}/metrics/TRAFFIC.md",
         f"{base_url}/index/agent_router/TRIAGE_GUIDE.md",
         f"{base_url}/index/agent_router/AEO_REGULATORY_FAQ.md",
         f"{base_url}/index/agent_router/active_master_directions_by_entity.md",
+        f"{base_url}/index/agent_router/circular_ref_to_path.json",
+        f"{GITHUB_REPO_URL}/wiki",
     ]
+    for cat in HF_FOLDERS:
+        cat_feed = f"llms-{cat.lower().replace('-', '_')}.txt"
+        if os.path.exists(os.path.join(repo_root, cat_feed)):
+            urls.append(f"{base_url}/{cat_feed}")
 
     for cat in HF_FOLDERS:
         urls.append(f"{base_url}/index/by_category/{cat}.md")
@@ -266,8 +357,8 @@ def build_sitemap_index(repo_root: str, metrics: dict | None = None) -> str:
 def build_repo_metadata_payload(metrics: dict) -> dict:
     """Return canonical GitHub repository description, homepage, and 20 topics."""
     desc = (
-        f"Agent-first Markdown archive of {metrics['total_done']:,}+ RBI regulatory PDFs "
-        f"(1991-{metrics['year_max']}) with SHA-256 verification, statutory graph indexes, "
+        f"Agent-first Markdown archive of {metrics['total_done']:,}+ India RBI regulatory PDFs "
+        f"({metrics['year_min']}-{metrics['year_max']}) with SHA-256 verification, statutory graph indexes, "
         f"llms.txt, and MCP API."
     )
     topics = [
@@ -288,7 +379,7 @@ def sync_github_repo_metadata(repo_root: str, metrics: dict | None = None) -> bo
     metrics = metrics or get_archive_metrics(repo_root)
     payload = build_repo_metadata_payload(metrics)
     cmd = [
-        "gh", "repo", "edit", "imsovikde/rbi-regulatory-archive-1991-2026",
+        "gh", "repo", "edit", GITHUB_REPO_SLUG,
         "--description", payload["description"],
         "--homepage", payload["homepage"],
     ]

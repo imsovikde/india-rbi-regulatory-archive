@@ -234,10 +234,14 @@ def build_agent_router(repo_root: str, inventory_rows: list[dict], ledger_rows: 
         f.write("\n".join(md_doc_lines) + "\n")
 
     # 3. Write TRIAGE_GUIDE.md
+    from .constants import DISPLAY_NAME, REPO_NAME
+    years_seen = [int(r.get("year") or 0) for r in inventory_rows if int(r.get("year") or 0) > 1900]
+    y_min = min(years_seen) if years_seen else 1992
+    y_max = max(years_seen) if years_seen else 1992
     triage_lines = [
-        "# RBI Regulatory Archive: AI Agent Triage and Statutory Hierarchy Guide",
+        f"# {DISPLAY_NAME}: AI Agent Triage and Statutory Hierarchy Guide",
         "",
-        f"Welcome, Agent. This repository contains the complete, authoritative, and lossless archive of all Reserve Bank of India (RBI) regulations from 1991 through 2026 ({len(inventory_rows):,}+ documents) converted to GitHub-Flavored Markdown.",
+        f"Welcome, Agent. This repository contains the complete, authoritative, and lossless archive of all Reserve Bank of India (RBI) regulations from {y_min} through {y_max} ({len(inventory_rows):,}+ documents) converted to GitHub-Flavored Markdown.",
         "",
         "This guide provides a deterministic, zero-hallucination routing protocol for AI agents, RAG engines, and automated legal verification pipelines to locate controlling RBI regulations in $\\le 3$ tool calls.",
         "",
@@ -307,7 +311,7 @@ def build_agent_router(repo_root: str, inventory_rows: list[dict], ledger_rows: 
         "## 3. Directory Structure Summary",
         "",
         "```",
-        "rbi-regulatory-archive-1991-2026/",
+        f"{REPO_NAME}/",
         "├── INDEX.md                                   # Root Master Index",
         "├── llms.txt / llms-full.txt                   # LLM Entry Points",
         "├── STATE.json                                 # High-level conversion census (<500 bytes)",
@@ -320,7 +324,7 @@ def build_agent_router(repo_root: str, inventory_rows: list[dict], ledger_rows: 
         "│   │   ├── circular_ref_to_path.json          # Circular ref -> file path",
         "│   │   └── citation_and_consequence_graph.jsonl # Causal citations & consequences",
         "│   ├── by_category/                           # Category-level indexes (6 folders)",
-        "│   ├── by_year/                               # Yearly indexes (1991-2026)",
+        f"│   ├── by_year/                               # Yearly indexes (1991-{y_max})",
         "│   └── url_shards/                            # 256 compact URL shards (00.json..ff.json)",
         "├── data/",
         "│   ├── Master-Directions/<YYYY>/INDEX.md      # Per-directory index",
@@ -330,8 +334,10 @@ def build_agent_router(repo_root: str, inventory_rows: list[dict], ledger_rows: 
         "│   ├── Circulars/<YYYY>/INDEX.md",
         "│   └── Press-Releases/<YYYY>/INDEX.md",
         "└── manifest/",
+        "    ├── SHARD_INDEX.json                       # Single shard manifest for AI agents",
         "    ├── catalog/<YYYY>.jsonl                   # Yearly sharded JSONL catalog",
-        "    ├── sha256_conversion_ledger.csv           # Source of truth ledger",
+        "    ├── ledger/<YYYY>.csv                      # Yearly sharded SHA-256 verification ledger",
+        "    ├── inventory/<YYYY>.jsonl                 # Yearly sharded PDF inventory",
         "    └── pdf_final_direct_urls.txt              # Direct RBI endpoint catalog",
         "```",
     ]

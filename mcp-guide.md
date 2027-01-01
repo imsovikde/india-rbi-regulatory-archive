@@ -1,10 +1,10 @@
-# RBI Regulatory Archive (1991-2026): Model Context Protocol (MCP), Local CLI & Web Portal Guide
+# India RBI Regulatory Archive: Model Context Protocol (MCP), Local CLI & Web Portal Guide
 
 [![Public Web Portal](https://img.shields.io/badge/Web_Portal-https%3A%2F%2Frbi--archive.pages.dev-blue.svg)](https://rbi-archive.pages.dev)
 [![Official MCP Endpoint](https://img.shields.io/badge/MCP_Endpoint-https%3A%2F%2Frbi--archive.pages.dev%2Fmcp-green.svg)](https://rbi-archive.pages.dev/mcp)
 [![npm CLI Package](https://img.shields.io/npm/v/rbi-doc-mcp.svg?label=npx%20rbi-doc-mcp%20--local)](https://www.npmjs.com/package/rbi-doc-mcp)
 
-This guide explains how to connect AI assistants, code editors, compliance workflows, and local terminals to the **Reserve Bank of India (RBI) Regulatory Archive (1991-2026, 88,236 documents)** over the **Model Context Protocol (MCP)** or via the offline-capable **`npx rbi-doc-mcp --local`** CLI.
+This guide explains how to connect AI assistants, code editors, compliance workflows, and local terminals to the **India RBI Regulatory Archive** over the **Model Context Protocol (MCP)** or via the offline-capable **`npx rbi-doc-mcp --local`** CLI.
 
 ---
 
@@ -12,13 +12,13 @@ This guide explains how to connect AI assistants, code editors, compliance workf
 
 | Surface | Canonical URL / Command | Purpose |
 | :--- | :--- | :--- |
-| Public Web Portal & Interactive Terminal | `https://rbi-archive.pages.dev` | Browser-based BM25F regulatory search, statutory graph explorer, point-in-time validity verifier, and judicial citation formatter |
-| Official Streamable HTTP MCP Endpoint | `https://rbi-archive.pages.dev/mcp` | Remote MCP 2025-06-18 Streamable HTTP and JSON-RPC 2.0 endpoint for Claude, Cursor, VS Code, Windsurf, and custom agents |
+| Public Web Portal & Interactive Terminal | [https://rbi-archive.pages.dev](https://rbi-archive.pages.dev) | Browser-based BM25F regulatory search, statutory graph explorer, point-in-time validity verifier, and judicial citation formatter |
+| Official Streamable HTTP MCP Endpoint | [https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp) | Remote MCP 2025-06-18 Streamable HTTP and JSON-RPC 2.0 endpoint for Claude, Cursor, VS Code, Windsurf, and custom agents |
 | Local Stdio MCP Server & CLI (`npm`) | `npx rbi-doc-mcp --local` | Offline-capable local `stdio` MCP server and CLI backed by static BM25F shards and GitHub Raw / Hugging Face document mirrors |
-| User Account & Usage Dashboard | `https://rbi-archive.pages.dev/account` | Personal usage metrics (24h / 7d / 30d), per-tool breakdown, active OAuth session list, and one-click session revocation |
-| Sign In / Create Free Account | `https://rbi-archive.pages.dev/auth/signin` | Direct browser sign-in, free account registration (`120 req/min`), and instant anonymous session activation (`30 req/min`) |
-| OAuth 2.1 Protected Resource Metadata | `https://rbi-archive.pages.dev/.well-known/oauth-protected-resource` | RFC 9728 protected resource discovery for MCP clients |
-| OAuth 2.1 Authorization Server Metadata | `https://rbi-archive.pages.dev/.well-known/oauth-authorization-server` | RFC 8414 OAuth 2.1 + PKCE (`S256`) and Dynamic Client Registration discovery |
+| User Account & Usage Dashboard | [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account) | Personal usage metrics (24h / 7d / 30d), per-tool breakdown, active OAuth session list, and one-click session revocation |
+| Sign In / Create Free Account | [https://rbi-archive.pages.dev/auth/signin](https://rbi-archive.pages.dev/auth/signin) | Direct browser sign-in, free account registration (`120 req/min`), and instant anonymous session activation (`30 req/min`) |
+| OAuth 2.1 Protected Resource Metadata | [https://rbi-archive.pages.dev/.well-known/oauth-protected-resource](https://rbi-archive.pages.dev/.well-known/oauth-protected-resource) | RFC 9728 protected resource discovery for MCP clients |
+| OAuth 2.1 Authorization Server Metadata | [https://rbi-archive.pages.dev/.well-known/oauth-authorization-server](https://rbi-archive.pages.dev/.well-known/oauth-authorization-server) | RFC 8414 OAuth 2.1 + PKCE (`S256`) and Dynamic Client Registration discovery |
 
 ---
 
@@ -26,14 +26,14 @@ This guide explains how to connect AI assistants, code editors, compliance workf
 
 You can query the 88,236-document archive in two ways:
 
-1. **Remote Streamable HTTP (`https://rbi-archive.pages.dev/mcp`)**:
+1. **Remote Streamable HTTP ([https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp))**:
    - Zero local disk footprint.
    - Exposes all 8 public MCP tools, including clause-level RAG (`rag_query_rbi_provisions`) and multi-hop sandboxed JavaScript execution (`rbi_doc_execute_code`).
-   - Supports browser-based OAuth 2.1 + PKCE (`S256`) with **Sign In**, **Create Account**, or **Continue Anonymously**, plus live usage tracking at `https://rbi-archive.pages.dev/account`.
+   - Supports browser-based OAuth 2.1 + PKCE (`S256`) with **Sign In**, **Create Account**, or **Continue Anonymously**, plus live usage tracking at [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account).
 2. **Local Stdio CLI (`npx rbi-doc-mcp --local`)**:
    - Runs locally on Node.js (`>= 18`) over `stdio` with **zero remote API rate limits**.
-   - Downloads and caches compact static BM25F, metadata, alias, and validity DAG shards from `https://rbi-archive.pages.dev/idx/v2` into `~/.cache/rbi-doc-mcp/idx-v2`.
-   - Fetches full regulatory Markdown directly from `raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026` with automatic fallback to `huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026`.
+   - Downloads and caches compact static BM25F, metadata, alias, and validity DAG shards from [https://rbi-archive.pages.dev/idx/v2](https://rbi-archive.pages.dev/idx/v2) into `~/.cache/rbi-doc-mcp/idx-v2`.
+   - Fetches full regulatory Markdown directly from `raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive` with automatic fallback to `huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive`.
 
 ### Direct Terminal Commands (`npx rbi-doc-mcp`)
 
@@ -83,7 +83,7 @@ claude mcp add rbi-archive-local -- npx -y rbi-doc-mcp --local
    ```text
    https://rbi-archive.pages.dev/mcp
    ```
-4. When the authorization window opens at `https://rbi-archive.pages.dev/oauth/authorize`, pick your access tier:
+4. When the authorization window opens at [https://rbi-archive.pages.dev/oauth/authorize](https://rbi-archive.pages.dev/oauth/authorize), pick your access tier:
    - **Sign In**: Use your registered email and password (`120 req/min` + Code Mode).
    - **Create Account**: Register a free account in one step.
    - **Continue Anonymously**: Authorize an immediate read-only session (`30 req/min`) without creating an account.
@@ -183,7 +183,7 @@ curl -sS -X POST https://rbi-archive.pages.dev/mcp \
 
 ## 4. Account & Access Tiers
 
-All users have access to the complete 1991-2026 regulatory corpus at zero cost.
+All users have access to the complete regulatory corpus at zero cost.
 
 | Capability | Continue Anonymously (`anonymous`) | Free Registered Account (`registered`) | Local Stdio CLI (`npx rbi-doc-mcp --local`) |
 | :--- | :--- | :--- | :--- |
@@ -193,7 +193,7 @@ All users have access to the complete 1991-2026 regulatory corpus at zero cost.
 | Granted OAuth scopes | `rbi:read` | `rbi:read rbi:code_mode` | Local `stdio` read tools |
 | Canonical search, resolution, markdown, validity & citation tools | Enabled | Enabled | Enabled |
 | Multi-step Code Mode (`rbi_doc_execute_code`) | Requires registered account | Enabled | Remote HTTP only |
-| Usage dashboard & session management | Session view at `/account` | Full 7-day chart, top tools, and session revocation at `https://rbi-archive.pages.dev/account` | Local disk cache (`~/.cache/rbi-doc-mcp/idx-v2`) |
+| Usage dashboard & session management | Session view at `/account` | Full 7-day chart, top tools, and session revocation at [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account) | Local disk cache (`~/.cache/rbi-doc-mcp/idx-v2`) |
 
 ---
 
@@ -201,7 +201,7 @@ All users have access to the complete 1991-2026 regulatory corpus at zero cost.
 
 ### 5.1 `search_rbi_regulations`
 
-Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,236 RBI Master Directions, Circulars, Notifications, Draft Guidelines, and Press Releases (1991-2026) with validity-prior modulation.
+Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all archived RBI Master Directions, Circulars, Notifications, Draft Guidelines, and Press Releases with validity-prior modulation.
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
@@ -316,16 +316,16 @@ return enriched;
 ## 6. Frequently Asked Questions (AEO & Compliance Reference)
 
 ### How do I query Reserve Bank of India (RBI) circulars in Claude, Cursor, or VS Code without downloading the entire 88,236-file repository?
-Connect your MCP client to `https://rbi-archive.pages.dev/mcp` over Streamable HTTP (`claude mcp add --transport http rbi-archive https://rbi-archive.pages.dev/mcp`), or run the local stdio server via `npx rbi-doc-mcp --local`. Both give instant access to BM25F search, circular reference resolution, point-in-time validity verification, and full Markdown retrieval.
+Connect your MCP client to [https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp) over Streamable HTTP (`claude mcp add --transport http rbi-archive https://rbi-archive.pages.dev/mcp`), or run the local stdio server via `npx rbi-doc-mcp --local`. Both give instant access to BM25F search, circular reference resolution, point-in-time validity verification, and full Markdown retrieval.
 
 ### How does `npx rbi-doc-mcp --local` work offline or without hitting rate limits?
-When you run `npx rbi-doc-mcp --local`, the CLI downloads only the compact static index shards needed for your query from `https://rbi-archive.pages.dev/idx/v2` and caches them on disk under `~/.cache/rbi-doc-mcp/idx-v2`. Full Markdown documents are fetched directly from the public GitHub Raw (`raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026`) and Hugging Face dataset mirrors.
+When you run `npx rbi-doc-mcp --local`, the CLI downloads only the compact static index shards needed for your query from [https://rbi-archive.pages.dev/idx/v2](https://rbi-archive.pages.dev/idx/v2) and caches them on disk under `~/.cache/rbi-doc-mcp/idx-v2`. Full Markdown documents are fetched directly from the public GitHub Raw (`raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive`) and Hugging Face dataset mirrors.
 
 ### What should I do if I receive HTTP `429 Too Many Requests`?
-Wait for the number of seconds indicated in the `Retry-After` response header, sign in with a free account at `https://rbi-archive.pages.dev/account` to quadruple your allowance from 30 to 120 requests/minute, batch multi-hop lookups into a single call using `rbi_doc_execute_code`, or switch to `npx rbi-doc-mcp --local` for unlimited local execution.
+Wait for the number of seconds indicated in the `Retry-After` response header, sign in with a free account at [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account) to quadruple your allowance from 30 to 120 requests/minute, batch multi-hop lookups into a single call using `rbi_doc_execute_code`, or switch to `npx rbi-doc-mcp --local` for unlimited local execution.
 
 ### How do I revoke an active MCP client session?
-Sign in at `https://rbi-archive.pages.dev/account`, locate the connected client under **Active Sessions**, and click **Revoke** (or **Sign Out Everywhere** to invalidate all active tokens immediately).
+Sign in at [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account), locate the connected client under **Active Sessions**, and click **Revoke** (or **Sign Out Everywhere** to invalidate all active tokens immediately).
 
 ---
 
@@ -335,4 +335,4 @@ The RBI Regulatory Archive processes only the minimum telemetry required for rat
 - Client IP addresses are never stored in raw form; rate-limit buckets use a daily-rotated SHA-256 salted hash that cannot be reversed.
 - Account passwords are derived using PBKDF2-HMAC-SHA256 (600,000 iterations) plus an HMAC pepper before storage.
 - Search query strings and OAuth authorization codes are stripped from operational logs.
-- You can inspect and revoke all active sessions at any time from `https://rbi-archive.pages.dev/account`.
+- You can inspect and revoke all active sessions at any time from [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account).

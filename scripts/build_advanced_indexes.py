@@ -316,19 +316,28 @@ def build_advanced_indexes(repo_root: str):
         f.write("\n".join(lines) + "\n")
 
     # 8. F18: index/seo_schema_dataset.json
+    from src.rbi_pipeline.constants import (
+        DISPLAY_NAME,
+        GITHUB_RAW_BASE_URL,
+        GITHUB_REPO_URL,
+        HF_DATASET_URL,
+        PORTAL_URL,
+        current_utc_year,
+    )
     years_all = [int(r.get("year") or 0) for r in records if int(r.get("year") or 0) > 1900]
-    year_max = max(years_all) if years_all else 2026
+    year_min = min(years_all) if years_all else 1992
+    year_max = max(years_all) if years_all else current_utc_year()
     done_count = sum(1 for r in records if (r.get("status") or "").upper() == "DONE") or len(records)
     schema_dataset = {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": f"Reserve Bank of India (RBI) Regulatory Archive 1991-{year_max}",
+        "name": DISPLAY_NAME,
         "alternateName": "RBI Regulatory Markdown Archive",
-        "description": f"Agent-first Markdown index for Reserve Bank of India regulations (1991-{year_max}) with SHA-256 verification, statutory graph routing, and llms.txt.",
-        "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
+        "description": f"Agent-first Markdown index for Reserve Bank of India regulations ({year_min}-{year_max}) with SHA-256 verification, statutory graph routing, and llms.txt.",
+        "url": GITHUB_REPO_URL,
         "sameAs": [
-            "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-            "https://rbi-archive.pages.dev/",
+            HF_DATASET_URL,
+            f"{PORTAL_URL}/",
         ],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": True,
@@ -361,6 +370,8 @@ def build_advanced_indexes(repo_root: str):
         "Allow: /\n\n"
         "User-agent: OAI-SearchBot\n"
         "Allow: /\n\n"
+        "User-agent: ChatGPT-User\n"
+        "Allow: /\n\n"
         "User-agent: ClaudeBot\n"
         "Allow: /\n\n"
         "User-agent: PerplexityBot\n"
@@ -369,7 +380,7 @@ def build_advanced_indexes(repo_root: str):
         "Allow: /\n\n"
         "User-agent: Applebot-Extended\n"
         "Allow: /\n\n"
-        "Sitemap: https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/seo/sitemap_index.xml\n"
+        f"Sitemap: {GITHUB_RAW_BASE_URL}/seo/sitemap_index.xml\n"
     )
     with open(os.path.join(repo_root, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(robots_txt)
@@ -416,8 +427,8 @@ def build_advanced_indexes(repo_root: str):
         feed_payload = {
             "version": "https://jsonfeed.org/version/1.1",
             "title": f"RBI Regulatory Feed: {feed_name[:-5]}",
-            "home_page_url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-            "feed_url": f"https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/index/feeds/{feed_name}",
+            "home_page_url": GITHUB_REPO_URL,
+            "feed_url": f"{GITHUB_RAW_BASE_URL}/index/feeds/{feed_name}",
             "items": [
                 {
                     "id": item.get("document_id") or item.get("file_path"),

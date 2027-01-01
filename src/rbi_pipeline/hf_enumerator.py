@@ -41,7 +41,9 @@ __all__ = [
     "list_repo_files",
 ]
 
-DATASET_REPO = "imsovikde/rbi-regulatory-archive-1991-2026"
+from .constants import HF_DATASET_REPO
+
+DATASET_REPO = HF_DATASET_REPO
 HF_BASE = "https://huggingface.co/datasets/" + DATASET_REPO
 
 # Manifest category value -> Hugging Face folder name. The manifest stores

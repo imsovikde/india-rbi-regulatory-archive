@@ -10,9 +10,9 @@ import unittest
 import urllib.parse
 from unittest import mock
 
-from src.rbi_pipeline import human_style_linter, rbi_crawler, seo_aeo_engine
+from src.rbi_pipeline import constants, dynamic_meta, human_style_linter, indexer, manifest_io, metadata_sync, rbi_crawler, seo_aeo_engine
 from src.rbi_pipeline.math_kernel import mphf_arena
-from scripts import audit_parity, generate_sync_commit_message, register_new_documents
+from scripts import audit_parity, generate_sync_commit_message, register_new_documents, snapshot_traffic
 
 
 PRESS_RELEASE_HTML = """
@@ -148,6 +148,8 @@ class TestSyncPipeline(unittest.TestCase):
         )
 
     def test_gate_c_verifies_gpg_under_empty_gnupghome(self):
+        if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+            self.skipTest("PR checkout HEAD is GitHub's synthetic merge commit signed by web-flow")
         with tempfile.TemporaryDirectory() as empty_gnupg:
             old = os.environ.get("GNUPGHOME")
             os.environ["GNUPGHOME"] = empty_gnupg
@@ -228,7 +230,7 @@ class TestSyncPipeline(unittest.TestCase):
                         "year": 2026,
                         "md_path": "data/Press-Releases/2026/test.md",
                         "pdf_url": "https://rbidocs.rbi.org.in/rdocs/test.pdf",
-                        "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/test.pdf",
+                        "hf_url": f"{constants.HF_DATASET_URL}/resolve/main/test.pdf",
                         "listing_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64017",
                         "total_pages": 3,
                         "native_pages": 2,
@@ -255,6 +257,10 @@ class TestSyncPipeline(unittest.TestCase):
         self.assertIn("RapidOCR (PP-OCRv5 ONNX)", msg)
         self.assertIn("0 native + 1 OCR", msg.splitlines()[0])
         self.assertIn("12/12", msg)
+        self.assertNotRegex(msg, r"\[[^\]]+\]\(https?://")
+        self.assertNotRegex(msg, r"`https?://")
+        self.assertNotIn("\u2014", msg)
+        self.assertNotIn("\u2013", msg)
 
     def test_register_fail_on_all_skipped_returns_nonzero(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -315,7 +321,7 @@ class TestSyncPipeline(unittest.TestCase):
             with open(new_docs, "w", encoding="utf-8") as f:
                 json.dump([
                     {
-                        "pdf_url": f"https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/{hf_rel}",
+                        "pdf_url": f"{constants.HF_DATASET_URL}/resolve/main/{hf_rel}",
                         "file_path": hf_rel,
                         "source": "huggingface",
                     },
@@ -382,6 +388,98 @@ class TestSyncPipeline(unittest.TestCase):
             target = os.path.normpath(os.path.join(router_dir, urllib.parse.unquote(url)))
             check_path = f"\\\\?\\{os.path.abspath(target)}" if os.name == "nt" else target
             self.assertTrue(os.path.exists(check_path), f"Missing target: {target}")
+
+    def test_manifest_io_sharded_and_single_file_parity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            led_dir = os.path.join(tmp, "manifest", "ledger")
+            inv_dir = os.path.join(tmp, "manifest", "inventory")
+            cat_dir = os.path.join(tmp, "manifest", "catalog")
+            os.makedirs(cat_dir, exist_ok=True)
+            rows_led = [
+                {"file_path": "Circulars/2026/a.pdf", "md_path": "data/Circulars/2026/a.md", "year": "2026", "status": "DONE", "pdf_sha256": "1" * 64},
+                {"file_path": "Circulars/2027/b.pdf", "md_path": "data/Circulars/2027/b.md", "year": "2027", "status": "PENDING", "pdf_sha256": "2" * 64},
+            ]
+            rows_inv = [
+                {"file_path": "Circulars/2026/a.pdf", "year": 2026, "category": "Circulars", "pdf_url": "https://rbidocs.rbi.org.in/a.pdf"},
+                {"file_path": "Circulars/2027/b.pdf", "year": 2027, "category": "Circulars", "pdf_url": "https://rbidocs.rbi.org.in/b.pdf"},
+            ]
+            manifest_io.write_ledger_rows(led_dir, rows_led)
+            manifest_io.write_inventory_rows(inv_dir, rows_inv)
+            manifest_io.write_inventory_rows(cat_dir, rows_inv)
+            self.assertEqual(len(manifest_io.read_ledger_rows(led_dir)), 2)
+            self.assertEqual(len(manifest_io.read_inventory_rows(inv_dir)), 2)
+            self.assertTrue(os.path.exists(os.path.join(led_dir, "2027.csv")))
+            idx_path = manifest_io.write_shard_index(tmp)
+            with open(idx_path, encoding="utf-8") as fh:
+                sidx = json.load(fh)
+            self.assertEqual(sidx["ledger"]["total_rows"], 2)
+            self.assertEqual(sidx["inventory"]["total_rows"], 2)
+            single_led = os.path.join(tmp, "legacy.csv")
+            single_inv = os.path.join(tmp, "legacy.jsonl")
+            manifest_io.write_ledger_rows(single_led, rows_led)
+            manifest_io.write_inventory_rows(single_inv, rows_inv)
+            parity = manifest_io.verify_migration(single_led, led_dir, single_inv, inv_dir)
+            self.assertEqual(parity["ledger_rows"], 2)
+            self.assertEqual(parity["inventory_rows"], 2)
+
+    def test_constants_and_dynamic_year_rollover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cat_dir = os.path.join(tmp, "manifest", "catalog")
+            os.makedirs(cat_dir, exist_ok=True)
+            with open(os.path.join(cat_dir, "2027.jsonl"), "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({"category": "Circulars", "year": 2027, "status": "DONE"}) + "\n")
+            from collections import Counter
+            indexer._build_llms_txt(tmp, 1, 1, Counter({"Circulars": 1}), Counter({"Circulars": 1}))
+            indexer._build_llms_full_txt(tmp, Counter({2027: 1}), Counter({2027: 1}))
+            meta = metadata_sync.compute_live_metadata(tmp)
+            self.assertEqual(meta["year_max"], 2027)
+            for fn in ("llms.txt", "llms-full.txt"):
+                with open(os.path.join(tmp, fn), encoding="utf-8") as fh:
+                    txt = fh.read()
+                self.assertIn("2027.jsonl", txt)
+                self.assertIn(constants.DISPLAY_NAME, txt)
+                self.assertNotIn("1991-2026", txt)
+
+    def test_crawler_classifies_document_host_403_and_logs_waf_title(self):
+        with mock.patch.object(rbi_crawler, "_http_get", side_effect=rbi_crawler.CrawlError("HTTP 403", status=403)):
+            recs, tel = rbi_crawler.crawl_index_records("Document-Host", rbi_crawler.RBI_INDEX_ENDPOINTS["Document-Host"])
+        self.assertEqual(recs, [])
+        self.assertEqual(tel["status"], "NO_DIRECTORY_LISTING")
+        self.assertEqual(tel["http_status"], 403)
+
+        waf_resp = mock.Mock(status_code=200, text="<html><head><title>Request Rejected</title></head><body>blocked</body></html>", headers={})
+        with mock.patch.object(rbi_crawler, "_http_get", return_value=waf_resp):
+            recs2, tel2 = rbi_crawler.crawl_index_records("Master-Circulars", rbi_crawler.RBI_INDEX_ENDPOINTS["Master-Circulars"])
+        self.assertEqual(recs2, [])
+        self.assertEqual(tel2["status"], "WARN_EMPTY")
+        self.assertIn("Request Rejected", tel2["error"])
+
+    def test_snapshot_traffic_merges_days_idempotently_and_handles_403(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hist_p = os.path.join(tmp, "traffic.json")
+            md_p = os.path.join(tmp, "TRAFFIC.md")
+            hist = snapshot_traffic.load_history(hist_p)
+            snapshot_traffic.merge_traffic_data(
+                hist,
+                clones_payload={"clones": [{"timestamp": "2026-12-30T00:00:00Z", "count": 20, "uniques": 15}]},
+                views_payload={"views": [{"timestamp": "2026-12-30T00:00:00Z", "count": 4, "uniques": 2}]},
+                hf_payload={"downloads": 58938, "likes": 2, "pdf_count": 88638, "gated": "auto", "lastModified": "2026-12-31T09:54:58Z"},
+                snapshot_day="2026-12-31",
+                github_status="OK",
+                hf_status="OK",
+            )
+            # Re-merging same day with lower count must not shrink or double-count.
+            snapshot_traffic.merge_traffic_data(
+                hist,
+                clones_payload={"clones": [{"timestamp": "2026-12-30T00:00:00Z", "count": 10, "uniques": 8}, {"timestamp": "2026-12-31T00:00:00Z", "count": 131, "uniques": 34}]},
+                views_payload={"views": [{"timestamp": "2026-12-31T00:00:00Z", "count": 9, "uniques": 2}]},
+                github_status="FORBIDDEN_NEEDS_ADMIN_READ",
+            )
+            self.assertEqual(hist["lifetime_totals"]["total_clones"], 151)
+            self.assertEqual(hist["lifetime_totals"]["total_views"], 13)
+            self.assertEqual(hist["lifetime_totals"]["hf_latest_downloads_30d"], 58938)
+            snapshot_traffic.write_outputs(hist, hist_p, md_p)
+            self.assertEqual(human_style_linter.lint_file(md_p), [])
 
 
 if __name__ == "__main__":

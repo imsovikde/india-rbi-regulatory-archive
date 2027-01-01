@@ -1,8 +1,8 @@
-# RBI Regulatory Archive 1991-2026
+# India RBI Regulatory Archive
 
-> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of 88,638 of 88,638 Reserve Bank of India (RBI) regulatory PDFs (1991-2026, 100.0000% converted).
+> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of 88,638 of 88,638 Reserve Bank of India (RBI) regulatory PDFs (1992-2026, 100.0000% converted).
 
-Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Year>/<exact-stem>.md` with SHA-256 checksums in YAML frontmatter. For hosted and local query tooling, connect to `https://rbi-archive.pages.dev/mcp` or run `npx rbi-doc-mcp --local`.
+Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Year>/<exact-stem>.md` with SHA-256 checksums in YAML frontmatter. For hosted and local query tooling, connect to https://rbi-archive.pages.dev/mcp or run `npx rbi-doc-mcp --local`.
 
 ## Agent Navigation and Triage
 
@@ -16,10 +16,10 @@ Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Ye
 ## Indexes and Machine Catalogs
 
 - [Master Table of Contents](INDEX.md): Category and per-year conversion counts with index links.
+- [Manifest Shard Index (`SHARD_INDEX.json`)](manifest/SHARD_INDEX.json): Single entry point listing every yearly shard across `manifest/ledger/`, `manifest/inventory/`, and `manifest/catalog/`.
 - [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): First of 256 shards (`00.json` to `ff.json`) keyed by `sha256(url.lower())[:2]` for O(1) lookup.
 - [URL Lookup Master Map](index/url_to_path_map.json): Combined map from RBI direct URLs and Hugging Face URLs to `data/` Markdown paths.
-- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master verification ledger mapping every source PDF hash to its Markdown hash.
-- [Sample Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Yearly JSONL metadata shards (`manifest/catalog/<YYYY>.jsonl`, `1992` through `2026`).
+- [Latest Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Yearly JSONL metadata shards (`manifest/catalog/<YYYY>.jsonl`, `1992` through `2026`).
 - [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Structured Dataset metadata for search and answer engines.
 
 ## Regulatory Categories
@@ -34,8 +34,8 @@ Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Ye
 ## Optional
 
 - [Full Directory Map](llms-full.txt): Complete list of agent routers, category indexes, per-category `llms-*.txt` maps, and yearly indexes (1991-2026).
-- [MCP Connection and Tool Guide](mcp-guide.md): Setup instructions for Claude, Cursor, VS Code, Windsurf, `https://rbi-archive.pages.dev/mcp`, and `npx rbi-doc-mcp --local`.
+- [MCP Connection and Tool Guide](mcp-guide.md): Setup instructions for Claude, Cursor, VS Code, Windsurf, https://rbi-archive.pages.dev/mcp, and `npx rbi-doc-mcp --local`.
 - [Architecture Specification](ARCHITECTURE.md): 5-stage PDF-to-Markdown conversion pipeline, self-chaining workflow design, and failure recovery.
 - [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, Neumann DAG, Gear CDC, and BM25F kernels.
 - [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic record for software and dataset citation.
-- [Upstream Hugging Face PDF Dataset](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026): Byte-identical source PDFs mirrored from Reserve Bank of India publications.
+- [Upstream Hugging Face PDF Dataset](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive): Byte-identical source PDFs mirrored from Reserve Bank of India publications.

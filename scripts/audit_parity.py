@@ -37,7 +37,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-LEDGER = os.path.join(ROOT, "manifest", "sha256_conversion_ledger.csv")
+from src.rbi_pipeline.manifest_io import _sha256_file, iter_ledger_rows, manifest_exists
+
+LEDGER = os.path.join(ROOT, "manifest", "ledger")
 STATE = os.path.join(ROOT, "STATE.json")
 URL_MAP = os.path.join(ROOT, "index", "url_to_path_map.json")
 URLS_FILE = os.path.join(ROOT, "manifest", "pdf_final_direct_urls.txt")
@@ -86,37 +88,37 @@ def check_a():
     failures = []
     total = 0
     passed = 0
-    with open(LEDGER, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for idx, row in enumerate(reader):
-            if row["status"] != "DONE":
+    if not manifest_exists(LEDGER):
+        return 0, 1, [f"missing ledger: {LEDGER}"]
+    for idx, row in enumerate(iter_ledger_rows(LEDGER)):
+        if row["status"] != "DONE":
+            continue
+        total += 1
+        md_path = os.path.join(ROOT, row["md_path"])
+        full_path = _win_path(md_path)
+        if not os.path.exists(full_path):
+            failures.append(f"missing .md file: {row['md_path']}")
+            continue
+        # Thorough spot check every 25th file to keep audit fast while rigorous
+        if idx % 25 == 0 or idx < 50 or idx > 88200:
+            with open(full_path, "rb") as fh:
+                raw = fh.read()
+            text = raw.decode("utf-8", errors="replace")
+            fm, body = split_frontmatter(text)
+            if fm is None:
+                failures.append(f"invalid frontmatter: {row['md_path']}")
                 continue
-            total += 1
-            md_path = os.path.join(ROOT, row["md_path"])
-            full_path = _win_path(md_path)
-            if not os.path.exists(full_path):
-                failures.append(f"missing .md file: {row['md_path']}")
+            missing = [k for k in REQUIRED_FRONTMATTER if k not in fm]
+            if missing:
+                failures.append(f"frontmatter missing keys {missing}: {row['md_path']}")
                 continue
-            # Thorough spot check every 25th file to keep audit fast while rigorous
-            if idx % 25 == 0 or idx < 50 or idx > 88200:
-                with open(full_path, "rb") as fh:
-                    raw = fh.read()
-                text = raw.decode("utf-8", errors="replace")
-                fm, body = split_frontmatter(text)
-                if fm is None:
-                    failures.append(f"invalid frontmatter: {row['md_path']}")
-                    continue
-                missing = [k for k in REQUIRED_FRONTMATTER if k not in fm]
-                if missing:
-                    failures.append(f"frontmatter missing keys {missing}: {row['md_path']}")
-                    continue
-                if fm.get("pdf_sha256") != row["pdf_sha256"]:
-                    failures.append(f"pdf_sha256 mismatch: {row['md_path']}")
-                    continue
-                if fm.get("md_sha256") != sha256_bytes(body.encode("utf-8")):
-                    failures.append(f"md_sha256 mismatch: {row['md_path']}")
-                    continue
-            passed += 1
+            if fm.get("pdf_sha256") != row["pdf_sha256"]:
+                failures.append(f"pdf_sha256 mismatch: {row['md_path']}")
+                continue
+            if fm.get("md_sha256") != sha256_bytes(body.encode("utf-8")):
+                failures.append(f"md_sha256 mismatch: {row['md_path']}")
+                continue
+        passed += 1
     if total < 88236:
         failures.append(f"expected >= 88236 DONE files, got {total}")
     return passed, total, failures
@@ -136,11 +138,10 @@ def check_b():
         failures.append("STATE.json must not store done_paths array (must derive in-memory)")
     done = 0
     total = 0
-    with open(LEDGER, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            total += 1
-            if row["status"] == "DONE":
-                done += 1
+    for row in iter_ledger_rows(LEDGER):
+        total += 1
+        if row["status"] == "DONE":
+            done += 1
     if state.get("total_count") != total:
         failures.append(f"STATE total_count {state.get('total_count')} != ledger rows {total}")
     if state.get("done_count") != done:
@@ -322,13 +323,38 @@ def check_g():
 
 
 def check_h():
-    """Gate H: Catalog Shards & Zero Dead master_catalog.jsonl links."""
+    """Gate H: Sharded manifests (catalog, ledger, inventory), SHARD_INDEX.json, and zero monoliths."""
     failures = []
-    if os.path.exists(os.path.join(ROOT, "manifest", "master_catalog.jsonl")):
-        failures.append("manifest/master_catalog.jsonl must not exist on disk (>100MB limit)")
+    for mono in ("master_catalog.jsonl", "sha256_conversion_ledger.csv", "hf_88236_inventory.jsonl"):
+        if os.path.exists(os.path.join(ROOT, "manifest", mono)):
+            failures.append(f"manifest/{mono} must not exist on disk (use yearly shards)")
     shards = glob.glob(os.path.join(ROOT, "manifest", "catalog", "*.jsonl"))
     if len(shards) < 30:
         failures.append(f"expected >= 30 catalog shards, found {len(shards)}")
+    shard_idx_path = os.path.join(ROOT, "manifest", "SHARD_INDEX.json")
+    if not os.path.exists(shard_idx_path):
+        failures.append("manifest/SHARD_INDEX.json missing")
+    else:
+        try:
+            with open(shard_idx_path, encoding="utf-8") as sf:
+                sidx = json.load(sf)
+            for group in ("ledger", "inventory", "catalog"):
+                info = sidx.get(group) or {}
+                items = info.get("shards") or []
+                if len(items) < 30:
+                    failures.append(f"SHARD_INDEX {group} has {len(items)} shards (< 30)")
+                for item in items:
+                    abs_p = os.path.join(ROOT, item["path"])
+                    if not os.path.exists(abs_p):
+                        failures.append(f"SHARD_INDEX missing file: {item['path']}")
+                        continue
+                    sz = os.path.getsize(abs_p)
+                    if sz > 50 * 1024 * 1024:
+                        failures.append(f"shard exceeds 50 MiB limit: {item['path']} ({sz} bytes)")
+                    if _sha256_file(abs_p) != item.get("sha256"):
+                        failures.append(f"SHARD_INDEX sha256 mismatch: {item['path']}")
+        except Exception as exc:
+            failures.append(f"invalid SHARD_INDEX.json: {exc}")
 
     # Check root docs for dead link
     docs = ["README.md", "INDEX.md", "llms.txt", "llms-full.txt", "ARCHITECTURE.md"]

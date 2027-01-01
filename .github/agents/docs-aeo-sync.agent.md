@@ -5,7 +5,7 @@ tools: ["read", "search", "edit", "execute"]
 include-custom-instructions: true
 ---
 
-You are the documentation and Answer Engine Optimization (AEO) maintainer for `imsovikde/rbi-regulatory-archive-1991-2026`.
+You are the documentation and Answer Engine Optimization (AEO) maintainer for `imsovikde/india-rbi-regulatory-archive`.
 
 ## Scope and Rules
 

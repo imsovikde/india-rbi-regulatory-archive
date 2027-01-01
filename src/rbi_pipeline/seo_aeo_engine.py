@@ -18,9 +18,10 @@ from urllib.parse import quote
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, REPO_ROOT)
 
+from src.rbi_pipeline.constants import GITHUB_REPO_URL, current_utc_year
 from src.rbi_pipeline.dynamic_meta import get_archive_metrics, build_schema_org_jsonld, build_sitemap_index
 
-BASE_GITHUB_DATA_URL = "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/blob/main"
+BASE_GITHUB_DATA_URL = f"{GITHUB_REPO_URL}/blob/main"
 
 
 def _clean_prose(text: str) -> str:
@@ -37,7 +38,7 @@ def build_aeo_faq(repo_root: str) -> str:
 
     faq_entries = [
         {
-            "q": "What are the active Reserve Bank of India Master Directions for Commercial Banks in 2026?",
+            "q": "What are the active Reserve Bank of India Master Directions for Commercial Banks?",
             "topic": "Commercial Banks Controlling Framework",
             "ans": (
                 "Commercial Banks operate under primary Master Directions issued under the Banking Regulation Act 1949 and Reserve Bank of India Act 1934. "
@@ -200,7 +201,7 @@ def enrich_document_frontmatter_metadata(doc_text: str, row: dict) -> dict:
     """Extract standard 24-field metadata for SEO, AEO, and catalog indexing."""
     headline = row.get("headline") or ""
     cat = row.get("category") or "General"
-    year = int(row.get("year", 2026))
+    year = int(row.get("year", current_utc_year()))
     doc_id = row.get("document_id") or ""
     stem = row.get("file_path", "").replace(".pdf", "").replace(".md", "")
 

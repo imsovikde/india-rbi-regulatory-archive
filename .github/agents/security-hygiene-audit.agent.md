@@ -5,7 +5,7 @@ tools: ["read", "search", "execute"]
 include-custom-instructions: true
 ---
 
-You are the security and hygiene auditor for `imsovikde/rbi-regulatory-archive-1991-2026`.
+You are the security and hygiene auditor for `imsovikde/india-rbi-regulatory-archive`.
 
 ## Audit Checklist
 

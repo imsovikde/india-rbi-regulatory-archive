@@ -31,9 +31,10 @@ import subprocess
 import tempfile
 from datetime import datetime, timezone
 
+from .constants import HF_DATASET_REPO
 from .verifier import verify_markdown
 
-HF_DATASET = "imsovikde/rbi-regulatory-archive-1991-2026"
+HF_DATASET = HF_DATASET_REPO
 HF_BASE = "https://huggingface.co/datasets/" + HF_DATASET + "/resolve/main/"
 DENSITY_MIN_ALNUM = 30
 OCR_DPI = 300

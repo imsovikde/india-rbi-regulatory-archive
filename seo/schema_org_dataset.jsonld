@@ -1,35 +1,53 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Reserve Bank of India (RBI) Regulatory Archive 1991-2026",
-  "alternateName": "RBI Regulatory Markdown Archive",
-  "description": "Agent-first Markdown archive of 88,638 inventoried RBI regulatory PDFs (1992-2026 within the 1991-2026 timeline) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
-  "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-  "sameAs": [
-    "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-    "https://rbi-archive.pages.dev/"
+  "@id": "https://github.com/imsovikde/india-rbi-regulatory-archive#dataset",
+  "identifier": "https://github.com/imsovikde/india-rbi-regulatory-archive",
+  "name": "India RBI Regulatory Archive",
+  "alternateName": [
+    "RBI Regulatory Archive",
+    "RBI Regulatory Markdown Archive",
+    "Reserve Bank of India Regulatory Archive"
   ],
+  "description": "Agent-first Markdown archive of 88,638 inventoried Reserve Bank of India regulatory PDFs (1992-2026) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
+  "url": "https://github.com/imsovikde/india-rbi-regulatory-archive",
+  "sameAs": [
+    "https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive",
+    "https://rbi-archive.pages.dev/",
+    "https://github.com/imsovikde/india-rbi-regulatory-archive/wiki",
+    "https://www.npmjs.com/package/rbi-doc-mcp",
+    "https://gist.github.com/imsovikde/02ddfa13fc1e20d2701d909b35893398",
+    "https://gist.github.com/imsovikde/941086d5423be658a98407aa6a526732"
+  ],
+  "isBasedOn": "https://www.rbi.org.in/",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "isAccessibleForFree": true,
+  "dateModified": "2027-01-01",
+  "measurementTechnique": "5-stage deterministic PDF-to-Markdown conversion (Ghostscript repair, PyMuPDF inspection, Firecrawl AnyDoc native extraction, RapidOCR and Tesseract OCR fallback, and SHA-256 verification).",
+  "citation": "https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/CITATION.cff",
   "keywords": [
     "Reserve Bank of India",
     "RBI circulars",
-    "Master Directions",
+    "RBI Master Directions",
+    "RBI Notifications",
     "Indian banking law",
+    "FEMA",
+    "KYC",
+    "NBFC regulation",
+    "Banking Regulation Act 1949",
     "llms.txt",
     "Model Context Protocol",
     "RAG dataset"
   ],
   "creator": {
     "@type": "Person",
+    "@id": "https://github.com/imsovikde#person",
     "name": "Souvik Dey",
     "email": "imsovikde@gmail.com",
     "url": "https://github.com/imsovikde"
   },
   "publisher": {
-    "@type": "Person",
-    "name": "Souvik Dey",
-    "url": "https://github.com/imsovikde"
+    "@id": "https://github.com/imsovikde#person"
   },
   "temporalCoverage": "1992-01-01/2026-12-31",
   "spatialCoverage": {
@@ -65,21 +83,62 @@
   "distribution": [
     {
       "@type": "DataDownload",
+      "name": "Agent Entry Map (llms.txt)",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/llms.txt"
+    },
+    {
+      "@type": "DataDownload",
       "name": "Master Repository Index (Markdown)",
       "encodingFormat": "text/markdown",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/INDEX.md"
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/INDEX.md"
     },
     {
       "@type": "DataDownload",
       "name": "Full Directory Map for LLMs (llms-full.txt)",
       "encodingFormat": "text/plain",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/llms-full.txt"
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/llms-full.txt"
     },
     {
       "@type": "DataDownload",
-      "name": "SHA-256 Conversion Ledger (CSV)",
-      "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/manifest/sha256_conversion_ledger.csv"
+      "name": "Sharded Manifest Index (SHARD_INDEX.json)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/manifest/SHARD_INDEX.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Circular Reference Map (circular_ref_to_path.json)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/index/agent_router/circular_ref_to_path.json"
     }
-  ]
+  ],
+  "subjectOf": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I find a specific RBI circular by reference number?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Look up the official circular reference (for example RBI/2024-25/123) in index/agent_router/circular_ref_to_path.json or call resolve_rbi_doc via https://rbi-archive.pages.dev/mcp or npx rbi-doc-mcp --resolve."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I check if an RBI circular is active, amended, or superseded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Inspect index/agent_router/citation_and_consequence_graph.jsonl for SUPERSEDES, AMENDS, and REPEALS edges, or query verify_circular_validity through the MCP endpoint or CLI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify that a Markdown document matches the original RBI PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each file under data/ stores pdf_sha256, md_sha256, source_rbi_url, and source_hf_url in YAML frontmatter, matching the yearly ledger shards listed in manifest/SHARD_INDEX.json."
+        }
+      }
+    ]
+  }
 }

@@ -1,5 +1,5 @@
-RBI Regulatory Archive 1991-2026: Agent-First Markdown
-Copyright 2026 Souvik Dey (imsovikde)
+India RBI Regulatory Archive: Agent-First Markdown
+Copyright 2026-2027 Souvik Dey (imsovikde)
 
 Software and Index Licensing Scope:
 The Apache License, Version 2.0 in LICENSE covers the conversion pipeline
@@ -9,7 +9,7 @@ verification scripts (scripts/, tests/), schemas, and generated index metadata.
 Public Regulatory Source Materials:
 The regulatory circulars, notifications, master directions, master circulars,
 draft guidelines, and press releases mirrored under data/ and in the upstream
-Hugging Face PDF archive (imsovikde/rbi-regulatory-archive-1991-2026) are
+Hugging Face PDF archive (imsovikde/india-rbi-regulatory-archive) are
 public publications of the Reserve Bank of India (RBI). No copyright is
 claimed over those source documents.
 

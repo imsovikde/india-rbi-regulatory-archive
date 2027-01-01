@@ -3,7 +3,7 @@
 ## 1. Purpose
 
 Turn 88,236 RBI PDFs (upstream: Hugging Face dataset
-`imsovikde/rbi-regulatory-archive-1991-2026`) into GitHub-Flavored Markdown in this
+`imsovikde/india-rbi-regulatory-archive`) into GitHub-Flavored Markdown in this
 repository, with 1:1 path parity, deterministic indexes for AI agents, SHA-256
 verification on every file, and commits that are always authored by Souvik Dey
 <imsovikde@gmail.com> and GPG-signed (green Verified badge). Then keep the repository
@@ -59,7 +59,7 @@ Supporting scripts: `scripts/audit_parity.py` (weekly read-only audit),
 ## 4. Batch and commit protocol
 
 1. The runner reads `STATE.json` (`done_count`, `done_paths`, `last_batch`) and
-   takes the next `BATCH_SIZE` pending rows from `manifest/sha256_conversion_ledger.csv`
+   takes the next `BATCH_SIZE` pending rows from `manifest/ledger/<YYYY>.csv`
    (default 75, allowed 50-100).
 2. It streams each PDF from Hugging Face (resolve URL), converts it, verifies it,
    and writes `data/<Category>/<Year>/<stem>.md` with YAML frontmatter.
@@ -101,9 +101,9 @@ Indexes are the centerpiece: an agent must resolve any document in milliseconds
 without parsing a PDF.
 
 - `llms.txt`: concise entry map (categories, years, manifest links, lookup rules).
-- `llms-full.txt`: exhaustive link map (every category, every year 1991-2026).
+- `llms-full.txt`: exhaustive link map (every category, every year from 1991 onward).
 - `INDEX.md`: master table of contents with per-category counts.
-- `index/by_year/<YYYY>.md`: one Markdown index per year (1991-2026).
+- `index/by_year/<YYYY>.md`: one Markdown index per year (1991 stub plus 1992 onward).
 - `index/by_category/<Category>.md`: one Markdown index per category.
 - `data/<Category>/<Year>/INDEX.md`: annual index inside every year directory,
   built by the indexer as conversion fills that year.
@@ -112,11 +112,12 @@ without parsing a PDF.
   BLOCKED rows carry the reason and empty PDF fields). This is the filterable
   catalog. Sharded because the single file passed GitHub's 100 MB push limit
   at 60,647 rows (103.40 MB) and killed run 43443272509 (Defect 7).
-- `manifest/sha256_conversion_ledger.csv`: the conversion ground truth. One row
+- `manifest/SHARD_INDEX.json`: single entry point listing every yearly shard across `ledger/`, `inventory/`, and `catalog/` with row counts, byte sizes, and SHA-256 digests.
+- `manifest/ledger/<YYYY>.csv`: the conversion ground truth, sharded by year. One row
   per PDF: pdf_sha256, file_path, md_path, md_sha256, page counts, engine, status
   (PENDING / DONE / FAILED), converted_at_utc.
-- `manifest/hf_88236_inventory.jsonl`: the 88,236-file inventory synced from
-  Hugging Face (clean keys: category, year, listing_date, headline, document_id,
+- `manifest/inventory/<YYYY>.jsonl`: the source PDF inventory synced from
+  Hugging Face, sharded by year (clean keys: category, year, listing_date, headline, document_id,
   listing_url, pdf_url, file_path, file_name, bytes, sha256).
 - `manifest/pdf_final_direct_urls.txt`: the canonical 81,828 direct RBI PDF URLs.
 - `index/url_to_path_map.json`: O(1) lookup. Keys are every RBI direct URL
@@ -135,8 +136,7 @@ sorted, so a rebuild with no new conversions produces no diff.
 Workflow `02_weekly_rbi_hf_github_sync.yml` (Mondays 02:30 UTC):
 
 - Phase A (discover): `python3 -m src.rbi_pipeline.rbi_crawler --urls
-  manifest/pdf_final_direct_urls.txt --ledger
-  manifest/sha256_conversion_ledger.csv --out .cache/sync/new_documents.json`
+  manifest/pdf_final_direct_urls.txt --ledger manifest/ledger --inventory manifest/inventory --out .cache/sync/new_documents.json`
   crawls the live RBI index endpoints (Master Directions, Notifications,
   Master Circulars, Drafts, Circular Index, Press Releases) and reconciles
   against the direct-URL list and the ledger.

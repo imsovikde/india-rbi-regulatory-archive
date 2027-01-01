@@ -1,6 +1,6 @@
-# RBI Regulatory Archive: AI Agent Triage and Statutory Hierarchy Guide
+# India RBI Regulatory Archive: AI Agent Triage and Statutory Hierarchy Guide
 
-Welcome, Agent. This repository contains the complete, authoritative, and lossless archive of all Reserve Bank of India (RBI) regulations from 1991 through 2026 (88,638+ documents) converted to GitHub-Flavored Markdown.
+Welcome, Agent. This repository contains the complete, authoritative, and lossless archive of all Reserve Bank of India (RBI) regulations from 1992 through 2026 (88,638+ documents) converted to GitHub-Flavored Markdown.
 
 This guide provides a deterministic, zero-hallucination routing protocol for AI agents, RAG engines, and automated legal verification pipelines to locate controlling RBI regulations in $\le 3$ tool calls.
 
@@ -70,7 +70,7 @@ Follow these exact routes to retrieve regulations deterministically:
 ## 3. Directory Structure Summary
 
 ```
-rbi-regulatory-archive-1991-2026/
+india-rbi-regulatory-archive/
 ├── INDEX.md                                   # Root Master Index
 ├── llms.txt / llms-full.txt                   # LLM Entry Points
 ├── STATE.json                                 # High-level conversion census (<500 bytes)
@@ -93,7 +93,9 @@ rbi-regulatory-archive-1991-2026/
 │   ├── Circulars/<YYYY>/INDEX.md
 │   └── Press-Releases/<YYYY>/INDEX.md
 └── manifest/
+    ├── SHARD_INDEX.json                       # Single shard manifest for AI agents
     ├── catalog/<YYYY>.jsonl                   # Yearly sharded JSONL catalog
-    ├── sha256_conversion_ledger.csv           # Source of truth ledger
+    ├── ledger/<YYYY>.csv                      # Yearly sharded SHA-256 verification ledger
+    ├── inventory/<YYYY>.jsonl                 # Yearly sharded PDF inventory
     └── pdf_final_direct_urls.txt              # Direct RBI endpoint catalog
 ```

@@ -1,4 +1,4 @@
-# RBI Regulatory Archive 1991-2026 - Index
+# India RBI Regulatory Archive - Index
 
 ## Conversion progress
 

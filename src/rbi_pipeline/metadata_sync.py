@@ -15,6 +15,8 @@ import sys
 
 import yaml
 
+from .constants import DISPLAY_NAME, current_utc_year
+
 START_MARKER = "<!-- DYNAMIC_STATS_START -->"
 END_MARKER = "<!-- DYNAMIC_STATS_END -->"
 
@@ -46,8 +48,8 @@ def compute_live_metadata(repo_root: str) -> dict:
                 if yr > 1900:
                     years.append(yr)
 
-    min_year = min(years) if years else 1991
-    max_year = max(years) if years else 2026
+    min_year = min(years) if years else 1992
+    max_year = max(years) if years else current_utc_year()
     pct = (converted_docs / total_docs * 100.0) if total_docs else 100.0
 
     return {
@@ -112,11 +114,11 @@ def _update_citation_cff(repo_root: str, meta: dict) -> None:
     with open(cff_path, "r", encoding="utf-8") as f:
         existing = yaml.safe_load(f) or {}
 
-    new_title = f"RBI Regulatory Archive 1991-{meta['year_max']}: Agent-First Markdown and Statutory Index"
+    new_title = f"{DISPLAY_NAME}: Agent-First Markdown and Statutory Index"
     new_abstract = (
         f"Agent-first Markdown archive and SHA-256-verified statutory index of "
         f"{meta['converted_documents']:,} publicly available Reserve Bank of India (RBI) "
-        f"regulatory PDFs (1992-{meta['year_max']} inventoried inside the 1991-{meta['year_max']} timeline), "
+        f"regulatory PDFs ({meta['year_min']}-{meta['year_max']}), "
         f"paired with deterministic URL shards, causal citation graphs, llms.txt navigation, "
         f"and Model Context Protocol (MCP) endpoints."
     )
@@ -156,7 +158,7 @@ def sync_all_metadata(repo_root: str):
 
     _update_citation_cff(repo_root, meta)
 
-    print(f"Dynamic metadata synchronized across {len(targets)} files ({meta['converted_documents']:,} docs, 1991-{meta['year_max']}).")
+    print(f"Dynamic metadata synchronized across {len(targets)} files ({meta['converted_documents']:,} docs, {meta['year_min']}-{meta['year_max']}).")
 
 
 def main(argv: list[str] | None = None) -> int:

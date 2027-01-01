@@ -1,8 +1,8 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "RBI Regulatory Feed: credit-bureaus-cic",
-  "home_page_url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-  "feed_url": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/index/feeds/credit-bureaus-cic.json",
+  "home_page_url": "https://github.com/imsovikde/india-rbi-regulatory-archive",
+  "feed_url": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/index/feeds/credit-bureaus-cic.json",
   "items": [
     {
       "id": "308",

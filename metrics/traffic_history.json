@@ -1,0 +1,145 @@
+{
+  "github_daily_clones": {
+    "2026-12-18": {
+      "count": 15,
+      "uniques": 10
+    },
+    "2026-12-19": {
+      "count": 22,
+      "uniques": 12
+    },
+    "2026-12-20": {
+      "count": 55,
+      "uniques": 25
+    },
+    "2026-12-21": {
+      "count": 83,
+      "uniques": 20
+    },
+    "2026-12-22": {
+      "count": 37,
+      "uniques": 25
+    },
+    "2026-12-23": {
+      "count": 68,
+      "uniques": 12
+    },
+    "2026-12-24": {
+      "count": 3519,
+      "uniques": 81
+    },
+    "2026-12-25": {
+      "count": 101,
+      "uniques": 14
+    },
+    "2026-12-26": {
+      "count": 398,
+      "uniques": 24
+    },
+    "2026-12-27": {
+      "count": 221,
+      "uniques": 27
+    },
+    "2026-12-28": {
+      "count": 67,
+      "uniques": 27
+    },
+    "2026-12-29": {
+      "count": 28,
+      "uniques": 18
+    },
+    "2026-12-30": {
+      "count": 20,
+      "uniques": 15
+    },
+    "2026-12-31": {
+      "count": 131,
+      "uniques": 34
+    }
+  },
+  "github_daily_views": {
+    "2026-12-18": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-19": {
+      "count": 14,
+      "uniques": 2
+    },
+    "2026-12-20": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-21": {
+      "count": 1,
+      "uniques": 1
+    },
+    "2026-12-22": {
+      "count": 1,
+      "uniques": 1
+    },
+    "2026-12-23": {
+      "count": 2,
+      "uniques": 2
+    },
+    "2026-12-24": {
+      "count": 2,
+      "uniques": 2
+    },
+    "2026-12-25": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-26": {
+      "count": 7,
+      "uniques": 2
+    },
+    "2026-12-27": {
+      "count": 4,
+      "uniques": 1
+    },
+    "2026-12-28": {
+      "count": 1,
+      "uniques": 1
+    },
+    "2026-12-29": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-30": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-31": {
+      "count": 9,
+      "uniques": 2
+    }
+  },
+  "github_repo": "imsovikde/india-rbi-regulatory-archive",
+  "hf_dataset": "imsovikde/india-rbi-regulatory-archive",
+  "hf_snapshots": {
+    "2027-01-01": {
+      "downloads_30d": 58938,
+      "gated": "auto",
+      "last_modified": "2026-12-31T09:54:58.000Z",
+      "likes": 2,
+      "pdf_count": 88638
+    }
+  },
+  "last_github_status": "OK_SEEDED",
+  "last_hf_status": "OK_VIA_OLD_SLUG",
+  "lifetime_totals": {
+    "first_date": "2026-12-18",
+    "github_days_recorded": 14,
+    "hf_days_recorded": 1,
+    "hf_latest_downloads_30d": 58938,
+    "hf_peak_downloads_30d": 58938,
+    "last_date": "2027-01-01",
+    "sum_daily_unique_clones": 344,
+    "sum_daily_unique_views": 14,
+    "total_clones": 4765,
+    "total_views": 41
+  },
+  "schema_version": 1,
+  "updated_at_utc": "2027-01-01T12:57:31Z"
+}

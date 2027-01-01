@@ -7,6 +7,9 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
@@ -19,4 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/seo/sitemap_index.xml
+Sitemap: https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/seo/sitemap_index.xml
