@@ -5,9 +5,9 @@ GitHub retains repository traffic for 14 days and Hugging Face reports a rolling
 - **GitHub Repository:** [imsovikde/india-rbi-regulatory-archive](https://github.com/imsovikde/india-rbi-regulatory-archive)
 - **Hugging Face Dataset:** [imsovikde/india-rbi-regulatory-archive](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive)
 - **Tracking Window:** 2026-12-18 to 2027-01-01
-- **Updated (UTC):** 2027-01-01T12:57:31Z
-- **Last GitHub API Status:** `OK_SEEDED`
-- **Last Hugging Face API Status:** `OK_VIA_OLD_SLUG`
+- **Updated (UTC):** 2027-01-01T13:38:47Z
+- **Last GitHub API Status:** `OK`
+- **Last Hugging Face API Status:** `OK`
 
 ## Lifetime totals
 

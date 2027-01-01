@@ -126,8 +126,8 @@
       "pdf_count": 88638
     }
   },
-  "last_github_status": "OK_SEEDED",
-  "last_hf_status": "OK_VIA_OLD_SLUG",
+  "last_github_status": "OK",
+  "last_hf_status": "OK",
   "lifetime_totals": {
     "first_date": "2026-12-18",
     "github_days_recorded": 14,
@@ -141,5 +141,5 @@
     "total_views": 41
   },
   "schema_version": 1,
-  "updated_at_utc": "2027-01-01T12:57:31Z"
+  "updated_at_utc": "2027-01-01T13:38:47Z"
 }
