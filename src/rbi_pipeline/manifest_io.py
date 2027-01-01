@@ -90,7 +90,7 @@ def write_ledger_rows(path: str, rows: list[dict]) -> list[str]:
             shard_path = os.path.join(path, f"{year}.csv")
             tmp_path = shard_path + ".tmp"
             with open(tmp_path, "w", newline="", encoding="utf-8") as fh:
-                writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS)
+                writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS, lineterminator="\n")
                 writer.writeheader()
                 for row in grouped[year]:
                     writer.writerow({k: row.get(k, "") for k in LEDGER_FIELDS})
@@ -100,7 +100,7 @@ def write_ledger_rows(path: str, rows: list[dict]) -> list[str]:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp_path = path + ".tmp"
     with open(tmp_path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS)
+        writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({k: row.get(k, "") for k in LEDGER_FIELDS})
@@ -120,7 +120,7 @@ def append_ledger_rows(path: str, rows: list[dict]) -> None:
             shard_path = os.path.join(path, f"{year}.csv")
             need_header = not os.path.exists(shard_path) or os.path.getsize(shard_path) == 0
             with open(shard_path, "a", newline="", encoding="utf-8") as fh:
-                writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS)
+                writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS, lineterminator="\n")
                 if need_header:
                     writer.writeheader()
                 for row in grouped[year]:
@@ -129,7 +129,7 @@ def append_ledger_rows(path: str, rows: list[dict]) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     need_header = not os.path.exists(path) or os.path.getsize(path) == 0
     with open(path, "a", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS)
+        writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS, lineterminator="\n")
         if need_header:
             writer.writeheader()
         for row in rows:

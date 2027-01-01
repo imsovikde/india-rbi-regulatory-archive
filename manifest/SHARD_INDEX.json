@@ -1,256 +1,256 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2027-01-01T12:53:43Z",
+  "updated_at_utc": "2027-01-01T13:04:02Z",
   "ledger": {
     "directory": "manifest/ledger",
     "shard_count": 35,
     "total_rows": 88638,
-    "total_bytes": 80155243,
+    "total_bytes": 80066570,
     "shards": [
       {
         "year": "1992",
         "path": "manifest/ledger/1992.csv",
         "rows": 100,
-        "bytes": 86835,
-        "sha256": "8044ed0490d2babe1194297ad9cf41816ba5bd26b2e40334fca47d883fb0e74b"
+        "bytes": 86734,
+        "sha256": "7a1cb5f418d712471d97f34eef433e9bedf0dc4d6e039f0a92b65086d28df381"
       },
       {
         "year": "1993",
         "path": "manifest/ledger/1993.csv",
         "rows": 53,
-        "bytes": 45735,
-        "sha256": "1522d32c973b65f84ef5845a056472f2a2c89df119f66cdcf43113937c29f136"
+        "bytes": 45681,
+        "sha256": "01e366ef8d67bc525b92efea319dc16ba7309569187e0abcdd6afb4c1375cae4"
       },
       {
         "year": "1994",
         "path": "manifest/ledger/1994.csv",
         "rows": 36,
-        "bytes": 32476,
-        "sha256": "914fc64ba662d70cf41e94224675333a66a1a5fa5f990c305cac3e174db41094"
+        "bytes": 32439,
+        "sha256": "a65b677e3177bee5f467e9dd308fe2980c0ef88d2d4b028c55f6e8d55ffd68fe"
       },
       {
         "year": "1995",
         "path": "manifest/ledger/1995.csv",
         "rows": 18,
-        "bytes": 15845,
-        "sha256": "141d28ae7c10231e61c2aa780a5cf5e00284c3f846e4d37793c9bee03b9aab2c"
+        "bytes": 15826,
+        "sha256": "a899925c3512f454db4e3fca9e19bef9f1942a6d9d7808ca5abc063887d93ad6"
       },
       {
         "year": "1996",
         "path": "manifest/ledger/1996.csv",
         "rows": 4,
-        "bytes": 3293,
-        "sha256": "cd9619922392cd31914934534caf27582f2b542bdd2e4d12ce14d6c03f1576db"
+        "bytes": 3288,
+        "sha256": "550a0e87eb0151f5f30ede9eae7db280739e194cd3508da669a4ce1cb3b465a8"
       },
       {
         "year": "1997",
         "path": "manifest/ledger/1997.csv",
         "rows": 132,
-        "bytes": 114124,
-        "sha256": "ee1b85cbadc87e02f13375a4452824ccf584c2bc1c1a8cc86fce09d2f772a3d5"
+        "bytes": 113991,
+        "sha256": "6fa0a7b53eb41ce0697e4214b4bf7267937db306dfd7f24a8a1afd367dcdb93d"
       },
       {
         "year": "1998",
         "path": "manifest/ledger/1998.csv",
         "rows": 668,
-        "bytes": 537877,
-        "sha256": "96f9bb8592c99fe6236b83e393c6d7d9aa29333915b8ab6d295664aa532f98c4"
+        "bytes": 537208,
+        "sha256": "72ada34012146d9701378aef449fc278dca92c8b7c3e824dc44c71bd8e75ed88"
       },
       {
         "year": "1999",
         "path": "manifest/ledger/1999.csv",
         "rows": 1772,
-        "bytes": 1376403,
-        "sha256": "82db0ecd077ebee4d4efc51239587aabc3f941951397ae5d1d516c280a57f74f"
+        "bytes": 1374630,
+        "sha256": "cf6e008f4a2025e1c13d6995e97bd9d16b404a19bd7fae34a6a50490ddaee5b8"
       },
       {
         "year": "2000",
         "path": "manifest/ledger/2000.csv",
         "rows": 2360,
-        "bytes": 1916449,
-        "sha256": "9e8cc749eac36a12529a16bc77197d49a5c93e589623baf42e5a9abdf43e0d3b"
+        "bytes": 1914088,
+        "sha256": "776c897cb0ef20929ea3c4d9b1d7ac38f1bf6d540974a19fbf70fdecbc7f2799"
       },
       {
         "year": "2001",
         "path": "manifest/ledger/2001.csv",
         "rows": 2136,
-        "bytes": 1762707,
-        "sha256": "bab79897da03fab4ef3c271d94f8aa79f10009e05dd715ca539a57244d05b6d2"
+        "bytes": 1760570,
+        "sha256": "a9119d797f7e1c9bdb158ef7de698702d5c1a7b1fa3436d98e6dc7e7bb1b4313"
       },
       {
         "year": "2002",
         "path": "manifest/ledger/2002.csv",
         "rows": 2220,
-        "bytes": 1902924,
-        "sha256": "0c602deb890766d2c49135180dd6ac0f7441215b2bc97ab184eff735e90e41c1"
+        "bytes": 1900703,
+        "sha256": "db75189aa23e82c4dd0d7a5edbc0a061acf9851a1c0477bb11a69c87c2d17ebb"
       },
       {
         "year": "2003",
         "path": "manifest/ledger/2003.csv",
         "rows": 2124,
-        "bytes": 1816889,
-        "sha256": "d9ca834b7c1ef39bf0093876f1c43a04d5f68b7f27f9106494ab3ad90509b188"
+        "bytes": 1814764,
+        "sha256": "def09b34607a5c726ccebda4628bc0f76f7739f97ff92154896a67e522792b0a"
       },
       {
         "year": "2004",
         "path": "manifest/ledger/2004.csv",
         "rows": 2154,
-        "bytes": 1821509,
-        "sha256": "3a62b81e634bd9f1e38d9d926a9ef5e1faa4f492cede2f552be222e2666f3bf4"
+        "bytes": 1819354,
+        "sha256": "3964272b76e04087cb9e13a92a84ed4affec82ea26618bd4cf4239c36453ee6f"
       },
       {
         "year": "2005",
         "path": "manifest/ledger/2005.csv",
         "rows": 2463,
-        "bytes": 2102645,
-        "sha256": "874b030d2ad06b0f86847613f19f83d1c031a8d3274ad30571bccc38449fc323"
+        "bytes": 2100181,
+        "sha256": "4ede3402a8a9fa2d1e537b73fb101995e5499faa5b441802be651007c20e7b90"
       },
       {
         "year": "2006",
         "path": "manifest/ledger/2006.csv",
         "rows": 2737,
-        "bytes": 2315377,
-        "sha256": "fe5fdf6edd8b149525b0d74ceee28049325035b5b378f4338cba7b7b85c4c356"
+        "bytes": 2312639,
+        "sha256": "416da3274e7bb1a303cd89e83ddbbe7c7fadd865968182251f54e2e316dfe48e"
       },
       {
         "year": "2007",
         "path": "manifest/ledger/2007.csv",
         "rows": 3081,
-        "bytes": 2641696,
-        "sha256": "af4e59ae42cacfde2210a29176fb456d216c68491d7dccd8d80ad0b226b856c7"
+        "bytes": 2638614,
+        "sha256": "9bd45e7a4ff67ebcebb5d99489f5b76e4861f09580d7d568924becfad13b4699"
       },
       {
         "year": "2008",
         "path": "manifest/ledger/2008.csv",
         "rows": 3158,
-        "bytes": 2796356,
-        "sha256": "064c8a926a4031284d8f23e4a1490b18dc46320fe97de86c084e8cb91e0f5ca3"
+        "bytes": 2793197,
+        "sha256": "ddd1689a20cea536451ee6d5eee74332adb494b9d97cf84b0159ea7ad03b5c92"
       },
       {
         "year": "2009",
         "path": "manifest/ledger/2009.csv",
         "rows": 3295,
-        "bytes": 2953246,
-        "sha256": "9b7bff81e98e3714d10008c188ae8888b4cec2814fcb696ec968cac7a30b3cd8"
+        "bytes": 2949950,
+        "sha256": "c20f1f0f91ec9c38ef601f47a024731f2d230e540c0542258fbc31128a126cc1"
       },
       {
         "year": "2010",
         "path": "manifest/ledger/2010.csv",
         "rows": 3271,
-        "bytes": 3019088,
-        "sha256": "d49316ba0a6cb32009d8546226bd89471bd94c1f931689e3b37e7fb7abcef1d0"
+        "bytes": 3015816,
+        "sha256": "18c9c26cc50b2fd357e2fa61265c8d44cbc3231ded814441cdc4d32ecc6182f2"
       },
       {
         "year": "2011",
         "path": "manifest/ledger/2011.csv",
         "rows": 3423,
-        "bytes": 3093061,
-        "sha256": "ced164ed69ebae5dc41084c6f1af6859b7a6bf23bb2dd683866bd7e2523da129"
+        "bytes": 3089637,
+        "sha256": "59bd3ca3415ff4c312427669aa1bb4f0192db39b8e3de43573b3cd0bb06a41b4"
       },
       {
         "year": "2012",
         "path": "manifest/ledger/2012.csv",
         "rows": 3788,
-        "bytes": 3431327,
-        "sha256": "b932ef8805cdd22334c85d74fbcc3d7cf4d1407897d166845185e047ed825db5"
+        "bytes": 3427538,
+        "sha256": "cd461aa39a381739ce1677153ff76ad2f576b5f882f60e6e410d2f819471b146"
       },
       {
         "year": "2013",
         "path": "manifest/ledger/2013.csv",
         "rows": 4001,
-        "bytes": 3594993,
-        "sha256": "927e4d507a4fda4658288dac49fe89c109495f4d9ee078618093956b6cd10671"
+        "bytes": 3590991,
+        "sha256": "a80467b91003e4adfeae8c722d2f9e28c88c620ff0b32f96c95a82651e71357c"
       },
       {
         "year": "2014",
         "path": "manifest/ledger/2014.csv",
         "rows": 4110,
-        "bytes": 3752133,
-        "sha256": "596fe715d32cd5a6d0950483609f1e00f3c7b4455affb0f8f5b9ca0fb0d360f8"
+        "bytes": 3748022,
+        "sha256": "c1b54bbd0b0abb1599850c070ae85c52ad0ccad54bae5fecca4a890998fc55e9"
       },
       {
         "year": "2015",
         "path": "manifest/ledger/2015.csv",
         "rows": 4405,
-        "bytes": 4100926,
-        "sha256": "0d43e46084c10d13a644f14c52d23223312577c8962184eb1d90fd32a0ff7b26"
+        "bytes": 4096520,
+        "sha256": "bcba062c832432c0d5d24c8d7a009405488d13401439c875c312520c5a9c22fa"
       },
       {
         "year": "2016",
         "path": "manifest/ledger/2016.csv",
         "rows": 4564,
-        "bytes": 4200174,
-        "sha256": "e3c08ea6c94daff5919e65e910782e298fdf8716cbe3c25c5c7f7decb15f0d81"
+        "bytes": 4195609,
+        "sha256": "3980d43fd3f0edeffd1efcdf87761e025468b7e9e5609486683edfcaec0ad6f1"
       },
       {
         "year": "2017",
         "path": "manifest/ledger/2017.csv",
         "rows": 4548,
-        "bytes": 4177936,
-        "sha256": "018baa8a06bf18a598110aa333ec7248129240a21f938d54611ed84374a5215c"
+        "bytes": 4173387,
+        "sha256": "638686ce0b26beb5f9b74e6e07ec4640edc716b04da3f4e242cc365b9e262265"
       },
       {
         "year": "2018",
         "path": "manifest/ledger/2018.csv",
         "rows": 3892,
-        "bytes": 3495120,
-        "sha256": "de5df46641db19eb0f14ecfcb053c4e98cbf01a001a27120bbc5292381373aa3"
+        "bytes": 3491227,
+        "sha256": "a577a497d0b707162c2467879e168a9f9135e91b3eb84bc260bfe41ab8068a73"
       },
       {
         "year": "2019",
         "path": "manifest/ledger/2019.csv",
         "rows": 3971,
-        "bytes": 3660279,
-        "sha256": "37529b5a133a8f613e82065a9efe79a3c9ad157adb1b622cfc5a8bff86137509"
+        "bytes": 3656307,
+        "sha256": "7faef5833a0851e77c096ed5f06cd926354bc7641871798e4313edd96a81c181"
       },
       {
         "year": "2020",
         "path": "manifest/ledger/2020.csv",
         "rows": 2415,
-        "bytes": 2257024,
-        "sha256": "0997b3302a29301d6c7c93a854f8fe5b332db7518d85343280889064e83c4b80"
+        "bytes": 2254608,
+        "sha256": "ec9f133fd73ed0fdb5973254a6e60f7bd21e128f66c8f45bcb5166017d71dd3e"
       },
       {
         "year": "2021",
         "path": "manifest/ledger/2021.csv",
         "rows": 2375,
-        "bytes": 2245165,
-        "sha256": "c60fb207f4b728a8a2a65062ee88bda38386cb83bc5c7d3804d0947b3705d8c1"
+        "bytes": 2242789,
+        "sha256": "3d9ea2abc886a31e6961efc598ff0e028500c8683cf14f49920c0f98857963fd"
       },
       {
         "year": "2022",
         "path": "manifest/ledger/2022.csv",
         "rows": 2431,
-        "bytes": 2298726,
-        "sha256": "5a643546cc0b65310484b012d2e7247bd889f40f45b8aa700ecbbd541ad5eb63"
+        "bytes": 2296294,
+        "sha256": "62984a7398027a80eda44f8bc9e985254100bc5cfe6f1b7c5f16eb0884248984"
       },
       {
         "year": "2023",
         "path": "manifest/ledger/2023.csv",
         "rows": 2510,
-        "bytes": 2390198,
-        "sha256": "27f2950b948bf18cb164a5aa77e376c253f03375c7495bdceda70164ff12fef9"
+        "bytes": 2387687,
+        "sha256": "fd80fa355eb9708f1fa0dd568a6f7c90cca5099894c86a4332522eea440283fc"
       },
       {
         "year": "2024",
         "path": "manifest/ledger/2024.csv",
         "rows": 2880,
-        "bytes": 2747479,
-        "sha256": "a6f2ca9ae52cca72da819868606bd59a43dec7472ce55f773902fc52046a7c9b"
+        "bytes": 2744598,
+        "sha256": "20d7ebfe7cab82731a4b0aae7a2d5277e63fe751d44042082a2c8410045661e9"
       },
       {
         "year": "2025",
         "path": "manifest/ledger/2025.csv",
         "rows": 3913,
-        "bytes": 3839506,
-        "sha256": "9fb4b70986d1984c88b0cb78be8bef1e7fc9acd0f406ec5bd14d40e1c93bb3b3"
+        "bytes": 3835592,
+        "sha256": "ea64358b6a093b2c1b5651dc44c08f9203c867d4d5413979db87caa33765aa83"
       },
       {
         "year": "2026",
         "path": "manifest/ledger/2026.csv",
         "rows": 3630,
-        "bytes": 3609722,
-        "sha256": "06cf23a90bfc06712331fcbfff9fe591079350f59bae70905be97a08aa2cc053"
+        "bytes": 3606091,
+        "sha256": "79b9488ee5acba3d7701fb7294f7a585b7bc0d63b82387c077c82109989997a5"
       }
     ]
   },
