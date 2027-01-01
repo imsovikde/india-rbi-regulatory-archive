@@ -370,6 +370,8 @@ def build_advanced_indexes(repo_root: str):
         "Allow: /\n\n"
         "User-agent: OAI-SearchBot\n"
         "Allow: /\n\n"
+        "User-agent: ChatGPT-User\n"
+        "Allow: /\n\n"
         "User-agent: ClaudeBot\n"
         "Allow: /\n\n"
         "User-agent: PerplexityBot\n"

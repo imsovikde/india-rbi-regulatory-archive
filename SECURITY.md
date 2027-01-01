@@ -15,7 +15,7 @@ Collection scripts restrict RBI fetches to explicit `rbi.org.in` host checks (`_
 
 ## Reporting a vulnerability
 
-Do not open a public GitHub Issue for security vulnerabilities, exposed credentials, workflow permission issues, or XSS and injection defects in generated outputs or the companion portal (`https://rbi-archive.pages.dev`). Automated commit signatures on `main` can be verified against key ID `E3A0ABB6FBEC5840` stored in [.github/allowed_gpg_signers](.github/allowed_gpg_signers).
+Do not open a public GitHub Issue for security vulnerabilities, exposed credentials, workflow permission issues, or XSS and injection defects in generated outputs or the companion portal ([https://rbi-archive.pages.dev](https://rbi-archive.pages.dev)). Automated commit signatures on `main` can be verified against key ID `E3A0ABB6FBEC5840` stored in [.github/allowed_gpg_signers](.github/allowed_gpg_signers).
 
 1. Preferred channel: submit a confidential report using [GitHub Private Vulnerability Reporting](https://github.com/imsovikde/india-rbi-regulatory-archive/security/advisories/new).
 2. Fallback channel: email maintainer Souvik Dey directly at `imsovikde@gmail.com`.

@@ -206,6 +206,14 @@ Query the 88,638-document archive through [https://rbi-archive.pages.dev/mcp](ht
 
 The Reserve Bank of India digital archive inventory contains no downloadable PDFs dated 1991; the earliest inventoried documents start in 1992. An empty 1991 Markdown stub (`index/by_year/1991.md`) exists intentionally so year-range lookups starting at 1991 resolve cleanly, while per-year JSON shards begin at `1992.json`.
 
+### How do I find a specific RBI circular by reference number?
+
+Look up the official circular reference (for example `RBI/2024-25/123`) in [index/agent_router/circular_ref_to_path.json](index/agent_router/circular_ref_to_path.json), or call `resolve_rbi_doc` via [https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp) or `npx rbi-doc-mcp --resolve`. Each entry points directly to the verified Markdown file under `data/`.
+
+### How can I check if an RBI circular is active, amended, or superseded?
+
+Inspect [index/agent_router/citation_and_consequence_graph.jsonl](index/agent_router/citation_and_consequence_graph.jsonl) for `SUPERSEDES`, `AMENDS`, and `REPEALS` edges, or run `npx rbi-doc-mcp --validity <doc_id> YYYY-MM-DD`. For current controlling rules by regulated entity, start with [index/agent_router/active_master_directions_by_entity.md](index/agent_router/active_master_directions_by_entity.md).
+
 ### How does the archive handle duplicate RBI PDF URLs?
 
 Exactly 5,951 direct RBI PDF URLs appear under multiple regulatory categories, such as when the same PDF is cross-posted as both a Master Direction and a Notification. [index/url_to_path_map.json](index/url_to_path_map.json) maps each URL to its first sorted path, while [index/url_collisions.json](index/url_collisions.json) preserves every colliding path.
@@ -236,6 +244,7 @@ Workflows `02_weekly_rbi_hf_github_sync.yml` (Mondays 02:30 UTC) and `02_hf_fall
 | Sponsor | Support maintenance and open legal tooling via [GitHub Sponsors](https://github.com/sponsors/imsovikde) |
 | Security | Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/imsovikde/india-rbi-regulatory-archive/security/advisories/new) or follow [SECURITY.md](SECURITY.md) |
 | License and attribution | Pipeline source code, mathematical kernels, scripts, and generated index schemas are licensed under [Apache-2.0](LICENSE) (see [NOTICE](NOTICE)); regulatory texts under `data/` are public publications of the Reserve Bank of India over which no copyright is claimed |
+| Citation | Machine-readable CFF 1.2.0 metadata lives in [CITATION.cff](CITATION.cff) (or cite [github.com/imsovikde/india-rbi-regulatory-archive](https://github.com/imsovikde/india-rbi-regulatory-archive) and [huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive)) |
 
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics

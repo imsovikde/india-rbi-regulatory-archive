@@ -142,11 +142,18 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
     os.makedirs(seo_dir, exist_ok=True)
     out_path = os.path.join(seo_dir, "schema_org_dataset.jsonld")
 
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     dataset_jsonld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
+        "@id": f"{GITHUB_REPO_URL}#dataset",
+        "identifier": GITHUB_REPO_URL,
         "name": DISPLAY_NAME,
-        "alternateName": "RBI Regulatory Markdown Archive",
+        "alternateName": [
+            "RBI Regulatory Archive",
+            "RBI Regulatory Markdown Archive",
+            "Reserve Bank of India Regulatory Archive",
+        ],
         "description": (
             f"Agent-first Markdown archive of {metrics['total_done']:,} inventoried Reserve Bank of India regulatory PDFs "
             f"({metrics['year_min']}-{metrics['year_max']}) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API."
@@ -155,28 +162,43 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
         "sameAs": [
             HF_DATASET_URL,
             f"{PORTAL_URL}/",
+            f"{GITHUB_REPO_URL}/wiki",
+            "https://www.npmjs.com/package/rbi-doc-mcp",
+            "https://gist.github.com/imsovikde/02ddfa13fc1e20d2701d909b35893398",
+            "https://gist.github.com/imsovikde/941086d5423be658a98407aa6a526732",
         ],
+        "isBasedOn": "https://www.rbi.org.in/",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": True,
+        "dateModified": today,
+        "measurementTechnique": (
+            "5-stage deterministic PDF-to-Markdown conversion (Ghostscript repair, PyMuPDF inspection, "
+            "Firecrawl AnyDoc native extraction, RapidOCR and Tesseract OCR fallback, and SHA-256 verification)."
+        ),
+        "citation": f"{GITHUB_REPO_URL}/blob/main/CITATION.cff",
         "keywords": [
             "Reserve Bank of India",
             "RBI circulars",
-            "Master Directions",
+            "RBI Master Directions",
+            "RBI Notifications",
             "Indian banking law",
+            "FEMA",
+            "KYC",
+            "NBFC regulation",
+            "Banking Regulation Act 1949",
             "llms.txt",
             "Model Context Protocol",
             "RAG dataset",
         ],
         "creator": {
             "@type": "Person",
+            "@id": "https://github.com/imsovikde#person",
             "name": "Souvik Dey",
             "email": "imsovikde@gmail.com",
             "url": "https://github.com/imsovikde",
         },
         "publisher": {
-            "@type": "Person",
-            "name": "Souvik Dey",
-            "url": "https://github.com/imsovikde",
+            "@id": "https://github.com/imsovikde#person",
         },
         "temporalCoverage": f"{metrics['year_min']}-01-01/{metrics['year_max']}-12-31",
         "spatialCoverage": {"@type": "Place", "name": "India"},
@@ -206,6 +228,12 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
         "distribution": [
             {
                 "@type": "DataDownload",
+                "name": "Agent Entry Map (llms.txt)",
+                "encodingFormat": "text/plain",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/llms.txt",
+            },
+            {
+                "@type": "DataDownload",
                 "name": "Master Repository Index (Markdown)",
                 "encodingFormat": "text/markdown",
                 "contentUrl": f"{GITHUB_RAW_BASE_URL}/INDEX.md",
@@ -222,7 +250,42 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
                 "encodingFormat": "application/json",
                 "contentUrl": f"{GITHUB_RAW_BASE_URL}/manifest/SHARD_INDEX.json",
             },
+            {
+                "@type": "DataDownload",
+                "name": "Circular Reference Map (circular_ref_to_path.json)",
+                "encodingFormat": "application/json",
+                "contentUrl": f"{GITHUB_RAW_BASE_URL}/index/agent_router/circular_ref_to_path.json",
+            },
         ],
+        "subjectOf": {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How do I find a specific RBI circular by reference number?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Look up the official circular reference (for example RBI/2024-25/123) in index/agent_router/circular_ref_to_path.json or call resolve_rbi_doc via https://rbi-archive.pages.dev/mcp or npx rbi-doc-mcp --resolve.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I check if an RBI circular is active, amended, or superseded?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Inspect index/agent_router/citation_and_consequence_graph.jsonl for SUPERSEDES, AMENDS, and REPEALS edges, or query verify_circular_validity through the MCP endpoint or CLI.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I verify that a Markdown document matches the original RBI PDF?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Each file under data/ stores pdf_sha256, md_sha256, source_rbi_url, and source_hf_url in YAML frontmatter, matching the yearly ledger shards listed in manifest/SHARD_INDEX.json.",
+                    },
+                },
+            ],
+        },
     }
 
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
@@ -245,12 +308,24 @@ def build_sitemap_index(repo_root: str, metrics: dict | None = None) -> str:
     urls = [
         f"{base_url}/README.md",
         f"{base_url}/INDEX.md",
+        f"{base_url}/ARCHITECTURE.md",
+        f"{base_url}/CITATION.cff",
+        f"{base_url}/mcp-guide.md",
         f"{base_url}/llms.txt",
         f"{base_url}/llms-full.txt",
+        f"{base_url}/manifest/README.md",
+        f"{base_url}/manifest/SHARD_INDEX.json",
+        f"{base_url}/metrics/TRAFFIC.md",
         f"{base_url}/index/agent_router/TRIAGE_GUIDE.md",
         f"{base_url}/index/agent_router/AEO_REGULATORY_FAQ.md",
         f"{base_url}/index/agent_router/active_master_directions_by_entity.md",
+        f"{base_url}/index/agent_router/circular_ref_to_path.json",
+        f"{GITHUB_REPO_URL}/wiki",
     ]
+    for cat in HF_FOLDERS:
+        cat_feed = f"llms-{cat.lower().replace('-', '_')}.txt"
+        if os.path.exists(os.path.join(repo_root, cat_feed)):
+            urls.append(f"{base_url}/{cat_feed}")
 
     for cat in HF_FOLDERS:
         urls.append(f"{base_url}/index/by_category/{cat}.md")

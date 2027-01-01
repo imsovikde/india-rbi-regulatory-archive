@@ -370,7 +370,7 @@ def _build_llms_full_txt(repo_root: str, by_year: Counter, by_year_done: Counter
         "- [README](README.md): Project overview, quickstart, workflows, and verification invariants.",
         "- [Architecture Specification](ARCHITECTURE.md): Conversion pipeline stages and index synchronization layout.",
         "- [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, and DAG kernels.",
-        "- [MCP Connection Guide](mcp-guide.md): Remote HTTP (`https://rbi-archive.pages.dev/mcp`) and local stdio (`npx rbi-doc-mcp --local`) setup.",
+        f"- [MCP Connection Guide](mcp-guide.md): Remote HTTP ([{MCP_ENDPOINT_URL}]({MCP_ENDPOINT_URL})) and local stdio (`npx rbi-doc-mcp --local`) setup.",
         "- [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic citation metadata.",
         "- [Integrity Audit Report](AUDIT.md): Latest 12-gate verification status.",
         "",

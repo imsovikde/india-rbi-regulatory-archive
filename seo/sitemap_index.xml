@@ -11,12 +11,42 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/ARCHITECTURE.md</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/CITATION.cff</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/mcp-guide.md</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms.txt</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-full.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/manifest/README.md</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/manifest/SHARD_INDEX.json</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/metrics/TRAFFIC.md</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
   </url>
@@ -32,6 +62,46 @@
   </url>
   <url>
     <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/index/agent_router/active_master_directions_by_entity.md</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/index/agent_router/circular_ref_to_path.json</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/wiki</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-master_directions.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-notifications.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-master_circulars.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-draft_notifications_guidelines.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-circulars.txt</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/llms-press_releases.txt</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
   </url>

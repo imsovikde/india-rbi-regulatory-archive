@@ -72,6 +72,7 @@ __all__ = ["main"]
 
 from .manifest_io import (
     LEDGER_FIELDS as _SHARED_LEDGER_FIELDS,
+    _extract_year,
     manifest_exists,
     read_inventory_rows,
     read_ledger_rows,
@@ -168,20 +169,16 @@ def upsert_ledger_rows(ledger_path, all_rows, batch_rows):
     for batch_row in batch_rows:
         key = (batch_row.get("file_path") or "").strip()
         if key and key in by_path:
-            old_year = str(by_path[key].get("year") or "").strip()
-            if old_year:
-                touched_years.add(old_year)
+            touched_years.add(_extract_year(by_path[key]))
             by_path[key].clear()
             by_path[key].update(batch_row)
         else:
             all_rows.append(batch_row)
             if key:
                 by_path[key] = batch_row
-        new_year = str(batch_row.get("year") or "").strip()
-        if new_year:
-            touched_years.add(new_year)
+        touched_years.add(_extract_year(batch_row))
     if os.path.isdir(ledger_path) or not ledger_path.lower().endswith(".csv"):
-        subset = [r for r in all_rows if str(r.get("year") or "").strip() in touched_years] if touched_years else all_rows
+        subset = [r for r in all_rows if _extract_year(r) in touched_years] if touched_years else all_rows
         write_ledger_rows(ledger_path, subset)
         parent = os.path.dirname(os.path.abspath(ledger_path))
         if os.path.basename(parent) == "manifest":
