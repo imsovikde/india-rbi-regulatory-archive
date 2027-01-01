@@ -1,12 +1,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Reserve Bank of India (RBI) Regulatory Archive 1991-2026",
+  "name": "India RBI Regulatory Archive",
   "alternateName": "RBI Regulatory Markdown Archive",
-  "description": "Agent-first Markdown archive of 88,638 inventoried RBI regulatory PDFs (1992-2026 within the 1991-2026 timeline) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
-  "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
+  "description": "Agent-first Markdown archive of 88,638 inventoried Reserve Bank of India regulatory PDFs (1992-2026) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
+  "url": "https://github.com/imsovikde/india-rbi-regulatory-archive",
   "sameAs": [
-    "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+    "https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive",
     "https://rbi-archive.pages.dev/"
   ],
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -67,19 +67,19 @@
       "@type": "DataDownload",
       "name": "Master Repository Index (Markdown)",
       "encodingFormat": "text/markdown",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/INDEX.md"
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/INDEX.md"
     },
     {
       "@type": "DataDownload",
       "name": "Full Directory Map for LLMs (llms-full.txt)",
       "encodingFormat": "text/plain",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/llms-full.txt"
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/llms-full.txt"
     },
     {
       "@type": "DataDownload",
-      "name": "SHA-256 Conversion Ledger (CSV)",
-      "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/manifest/sha256_conversion_ledger.csv"
+      "name": "Sharded Manifest Index (SHARD_INDEX.json)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive/main/manifest/SHARD_INDEX.json"
     }
   ]
 }

@@ -27,7 +27,7 @@
 # Run it from anywhere. Do NOT pipe secrets into it.
 set -euo pipefail
 
-REPO="imsovikde/rbi-regulatory-archive-1991-2026"
+REPO="imsovikde/india-rbi-regulatory-archive"
 NAME="Souvik Dey"
 EMAIL="imsovikde@gmail.com"
 

@@ -1,4 +1,4 @@
-# RBI Regulatory Archive 1991-2026 (Full Directory)
+# India RBI Regulatory Archive (Full Directory)
 
 > Complete LLM navigation map listing every agent router, category index, per-category llms file, and yearly index from 1991 through 2026.
 
@@ -10,9 +10,9 @@
 - [Circular Reference Map](index/agent_router/circular_ref_to_path.json): Official circular numbers mapped to Markdown paths.
 - [Causal Citation and Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl): Supersession, amendment, and penalty edges.
 - [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Dataset structured metadata.
+- [Manifest Shard Index (`SHARD_INDEX.json`)](manifest/SHARD_INDEX.json): Index of sharded `manifest/ledger/<YYYY>.csv`, `manifest/inventory/<YYYY>.jsonl`, and `manifest/catalog/<YYYY>.jsonl`.
 - [URL Lookup Master Map](index/url_to_path_map.json): Full direct-URL to Markdown path lookup table.
 - [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): Example prefix shard from the 256-shard `index/url_shards/<00..ff>.json` directory.
-- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master PDF and Markdown SHA-256 checksum ledger.
 - [Latest Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Example shard from `manifest/catalog/<YYYY>.jsonl` (`1992` through `2026`).
 
 ## Category Indexes

@@ -1,10 +1,10 @@
-# RBI Regulatory Archive (1991-2026): Model Context Protocol (MCP), Local CLI & Web Portal Guide
+# India RBI Regulatory Archive: Model Context Protocol (MCP), Local CLI & Web Portal Guide
 
 [![Public Web Portal](https://img.shields.io/badge/Web_Portal-https%3A%2F%2Frbi--archive.pages.dev-blue.svg)](https://rbi-archive.pages.dev)
 [![Official MCP Endpoint](https://img.shields.io/badge/MCP_Endpoint-https%3A%2F%2Frbi--archive.pages.dev%2Fmcp-green.svg)](https://rbi-archive.pages.dev/mcp)
 [![npm CLI Package](https://img.shields.io/npm/v/rbi-doc-mcp.svg?label=npx%20rbi-doc-mcp%20--local)](https://www.npmjs.com/package/rbi-doc-mcp)
 
-This guide explains how to connect AI assistants, code editors, compliance workflows, and local terminals to the **Reserve Bank of India (RBI) Regulatory Archive (1991-2026, 88,236 documents)** over the **Model Context Protocol (MCP)** or via the offline-capable **`npx rbi-doc-mcp --local`** CLI.
+This guide explains how to connect AI assistants, code editors, compliance workflows, and local terminals to the **India RBI Regulatory Archive** over the **Model Context Protocol (MCP)** or via the offline-capable **`npx rbi-doc-mcp --local`** CLI.
 
 ---
 
@@ -33,7 +33,7 @@ You can query the 88,236-document archive in two ways:
 2. **Local Stdio CLI (`npx rbi-doc-mcp --local`)**:
    - Runs locally on Node.js (`>= 18`) over `stdio` with **zero remote API rate limits**.
    - Downloads and caches compact static BM25F, metadata, alias, and validity DAG shards from `https://rbi-archive.pages.dev/idx/v2` into `~/.cache/rbi-doc-mcp/idx-v2`.
-   - Fetches full regulatory Markdown directly from `raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026` with automatic fallback to `huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026`.
+   - Fetches full regulatory Markdown directly from `raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive` with automatic fallback to `huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive`.
 
 ### Direct Terminal Commands (`npx rbi-doc-mcp`)
 
@@ -183,7 +183,7 @@ curl -sS -X POST https://rbi-archive.pages.dev/mcp \
 
 ## 4. Account & Access Tiers
 
-All users have access to the complete 1991-2026 regulatory corpus at zero cost.
+All users have access to the complete regulatory corpus at zero cost.
 
 | Capability | Continue Anonymously (`anonymous`) | Free Registered Account (`registered`) | Local Stdio CLI (`npx rbi-doc-mcp --local`) |
 | :--- | :--- | :--- | :--- |
@@ -201,7 +201,7 @@ All users have access to the complete 1991-2026 regulatory corpus at zero cost.
 
 ### 5.1 `search_rbi_regulations`
 
-Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,236 RBI Master Directions, Circulars, Notifications, Draft Guidelines, and Press Releases (1991-2026) with validity-prior modulation.
+Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all archived RBI Master Directions, Circulars, Notifications, Draft Guidelines, and Press Releases with validity-prior modulation.
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
@@ -319,7 +319,7 @@ return enriched;
 Connect your MCP client to `https://rbi-archive.pages.dev/mcp` over Streamable HTTP (`claude mcp add --transport http rbi-archive https://rbi-archive.pages.dev/mcp`), or run the local stdio server via `npx rbi-doc-mcp --local`. Both give instant access to BM25F search, circular reference resolution, point-in-time validity verification, and full Markdown retrieval.
 
 ### How does `npx rbi-doc-mcp --local` work offline or without hitting rate limits?
-When you run `npx rbi-doc-mcp --local`, the CLI downloads only the compact static index shards needed for your query from `https://rbi-archive.pages.dev/idx/v2` and caches them on disk under `~/.cache/rbi-doc-mcp/idx-v2`. Full Markdown documents are fetched directly from the public GitHub Raw (`raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026`) and Hugging Face dataset mirrors.
+When you run `npx rbi-doc-mcp --local`, the CLI downloads only the compact static index shards needed for your query from `https://rbi-archive.pages.dev/idx/v2` and caches them on disk under `~/.cache/rbi-doc-mcp/idx-v2`. Full Markdown documents are fetched directly from the public GitHub Raw (`raw.githubusercontent.com/imsovikde/india-rbi-regulatory-archive`) and Hugging Face dataset mirrors.
 
 ### What should I do if I receive HTTP `429 Too Many Requests`?
 Wait for the number of seconds indicated in the `Retry-After` response header, sign in with a free account at `https://rbi-archive.pages.dev/account` to quadruple your allowance from 30 to 120 requests/minute, batch multi-hop lookups into a single call using `rbi_doc_execute_code`, or switch to `npx rbi-doc-mcp --local` for unlimited local execution.

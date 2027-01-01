@@ -46,6 +46,7 @@ jobs:
           python -m src.rbi_pipeline.human_style_linter \
             AGENTS.md CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md \
             SECURITY.md SUPPORT.md ARCHITECTURE.md mcp-guide.md \
+            manifest/README.md metrics/TRAFFIC.md \
             .github/copilot-instructions.md .github/PULL_REQUEST_TEMPLATE.md
 
       - name: Validate YAML, CITATION.cff, JSON-LD, and XML sitemap
@@ -77,8 +78,16 @@ jobs:
               jsonld = json.load(fh)
           assert jsonld.get("@context") == "https://schema.org"
 
+          with open("manifest/SHARD_INDEX.json", "r", encoding="utf-8") as fh:
+              sidx = json.load(fh)
+          assert sidx.get("schema_version") == 1, "SHARD_INDEX schema_version must be 1"
+
+          with open("metrics/traffic_history.json", "r", encoding="utf-8") as fh:
+              traffic = json.load(fh)
+          assert "lifetime_totals" in traffic, "traffic_history.json missing lifetime_totals"
+
           ET.parse("seo/sitemap_index.xml")
-          print("Validated CITATION.cff, schema_org_dataset.jsonld, and sitemap_index.xml.")
+          print("Validated CITATION.cff, SHARD_INDEX.json, traffic_history.json, schema_org_dataset.jsonld, and sitemap_index.xml.")
           PY
 
       - name: Run secret, token, and file-size hygiene audit

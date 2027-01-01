@@ -2,7 +2,7 @@
 """Hugging Face dataset card README.md synchronizer.
 
 Generates and uploads the canonical dataset card to
-https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026
+https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive
 with live document counts, category breakdowns, and GitHub Markdown links.
 """
 
@@ -15,9 +15,10 @@ import sys
 SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, SCRIPTS_DIR)
 
+from src.rbi_pipeline.constants import DISPLAY_NAME, GITHUB_REPO_URL, HF_DATASET_REPO
 from src.rbi_pipeline.dynamic_meta import get_archive_metrics, HF_FOLDERS
 
-DATASET_REPO = "imsovikde/rbi-regulatory-archive-1991-2026"
+DATASET_REPO = HF_DATASET_REPO
 
 
 def build_hf_dataset_card_text(metrics: dict) -> str:
@@ -58,17 +59,17 @@ def build_hf_dataset_card_text(metrics: dict) -> str:
         "- question-answering",
         "task_ids:",
         "- document-retrieval",
-        f"pretty_name: Reserve Bank of India Regulatory Archive 1991-{year_max}",
+        f"pretty_name: {DISPLAY_NAME}",
         "---",
         "",
-        f"# Reserve Bank of India Regulatory Archive (1991-{year_max})",
+        f"# {DISPLAY_NAME}",
         "",
-        f"Untouched source PDF binaries for every Reserve Bank of India regulatory document from 1991 through {year_max}.",
+        f"Untouched source PDF binaries for every publicly available Reserve Bank of India regulatory document ({year_min} through {year_max}).",
         "",
         "## Converted Markdown Archive",
         "",
         "The converted GitHub-Flavored Markdown archive, statutory graph router, and llms.txt index live at:",
-        "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
+        GITHUB_REPO_URL,
         "",
         "## Live Document Census",
         "",
@@ -112,7 +113,7 @@ def sync_hf_card(repo_root: str, token: str | None = None, dry_run: bool = False
 
     if dry_run or not token:
         print(f"Hugging Face Card sync (dry-run={dry_run}, token_set={bool(token)}):")
-        print(f"Generated card text for {metrics['total_pdfs']} PDFs (1991-{metrics['year_max']})")
+        print(f"Generated card text for {metrics['total_pdfs']} PDFs ({metrics['year_min']}-{metrics['year_max']})")
         return True
 
     try:

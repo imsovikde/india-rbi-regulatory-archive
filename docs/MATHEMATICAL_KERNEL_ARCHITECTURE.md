@@ -3,7 +3,7 @@
 Author: Souvik Dey (imsovikde@gmail.com)  
 System Name: libRbiKernel Regulatory Kernel  
 Target Infrastructure: Cloudflare Workers, Cloudflare D1 (SQLite FTS5), Cloudflare R2  
-Upstream Archive: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026  
+Upstream Archive: https://github.com/imsovikde/india-rbi-regulatory-archive  
 Public Web Portal: https://rbi-archive.pages.dev  
 Canonical MCP Endpoint: https://rbi-archive.pages.dev/mcp  
 

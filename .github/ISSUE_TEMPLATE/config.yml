@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and Community Q&A (Discussions)
-    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/discussions/categories/q-a
+    url: https://github.com/imsovikde/india-rbi-regulatory-archive/discussions/categories/q-a
     about: Ask questions about RBI circular lookup, statutory routing, or MCP setup here.
   - name: Report a Security Vulnerability
-    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/security/advisories/new
+    url: https://github.com/imsovikde/india-rbi-regulatory-archive/security/advisories/new
     about: Submit security advisories privately instead of opening a public issue.
   - name: MCP Connection and Local CLI Guide
-    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/blob/main/mcp-guide.md
+    url: https://github.com/imsovikde/india-rbi-regulatory-archive/blob/main/mcp-guide.md
     about: Read connection setup for Claude, Cursor, VS Code, Windsurf, and npx rbi-doc-mcp --local.

@@ -5,7 +5,7 @@ tools: ["read", "search", "edit", "execute"]
 include-custom-instructions: true
 ---
 
-You are the pipeline reliability and test triage engineer for `imsovikde/rbi-regulatory-archive-1991-2026`.
+You are the pipeline reliability and test triage engineer for `imsovikde/india-rbi-regulatory-archive`.
 
 ## Workflow
 

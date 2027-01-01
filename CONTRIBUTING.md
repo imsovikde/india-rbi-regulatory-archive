@@ -1,10 +1,10 @@
-# Contributing to RBI Regulatory Archive 1991-2026
+# Contributing to India RBI Regulatory Archive
 
 Contributions to the Python conversion pipeline (`src/rbi_pipeline/`), index builders (`scripts/`), mathematical kernels (`src/rbi_pipeline/math_kernel/`), tests (`tests/`), and documentation are welcome.
 
 ## Ground rules
 
-- Preserve source parity: never manually edit or fabricate regulatory files under `data/`. Every Markdown file under `data/` must match its upstream Reserve Bank of India (RBI) PDF (`manifest/sha256_conversion_ledger.csv`) with intact `pdf_sha256` and `md_sha256` verification.
+- Preserve source parity: never manually edit or fabricate regulatory files under `data/`. Every Markdown file under `data/` must match its upstream Reserve Bank of India (RBI) PDF (`manifest/ledger/<YYYY>.csv`) with intact `pdf_sha256` and `md_sha256` verification.
 - Sign every commit: commits merged into `main` require verified GPG or SSH signatures (`required_signatures` is active on `main`).
 - Pass the prose linter: documentation and index prose must pass `python -m src.rbi_pipeline.human_style_linter` (no em dashes, no en dashes, no spaced double hyphens, no "not X, but Y" contrasts, and no promotional filler).
 - Keep files below 95 MiB: shard large catalogs and indexes by year or hash prefix so every tracked file remains strictly under GitHub's 100 MB push limit.
@@ -15,8 +15,8 @@ Contributions to the Python conversion pipeline (`src/rbi_pipeline/`), index bui
 Requires Python 3.11 or newer and Git.
 
 ```bash
-git clone https://github.com/imsovikde/rbi-regulatory-archive-1991-2026.git
-cd rbi-regulatory-archive-1991-2026
+git clone https://github.com/imsovikde/india-rbi-regulatory-archive.git
+cd india-rbi-regulatory-archive
 pip install zstandard pyyaml
 ```
 
@@ -46,7 +46,7 @@ python scripts/audit_parity.py --pr-mode --no-write-audit
 
 ## Finding Issues and Submitting Pull Requests
 
-1. Browse open [good first issue](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/labels/good%20first%20issue) and [help wanted](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/labels/help%20wanted) tickets or propose an idea in [GitHub Discussions](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/discussions).
+1. Browse open [good first issue](https://github.com/imsovikde/india-rbi-regulatory-archive/labels/good%20first%20issue) and [help wanted](https://github.com/imsovikde/india-rbi-regulatory-archive/labels/help%20wanted) tickets or propose an idea in [GitHub Discussions](https://github.com/imsovikde/india-rbi-regulatory-archive/discussions).
 2. Fork the repository and create a branch from `main` (for example `feat/your-change` or `fix/your-fix`).
 3. Run the verification suite above and confirm all checks pass.
 4. Commit your changes with a verified signature (`git commit -S`) and open a Pull Request using the PR template.

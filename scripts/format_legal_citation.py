@@ -13,6 +13,10 @@ import os
 import sys
 
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from src.rbi_pipeline.constants import GITHUB_REPO_URL
+
+
 def format_citation(repo_root: str, query: str) -> dict | None:
     catalog_files = sorted(glob.glob(os.path.join(repo_root, "manifest", "catalog", "*.jsonl")))
     clean_q = query.strip().lower()
@@ -58,7 +62,7 @@ def format_citation(repo_root: str, query: str) -> dict | None:
                             f"Title: {title}\n"
                             f"Issuance Date: {date}\n"
                             f"Cryptographic Digest: SHA256:{sha}\n"
-                            f"Verified Repository: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026\n"
+                            f"Verified Repository: {GITHUB_REPO_URL}\n"
                             f"Canonical Binary: {hf_url}\n"
                             f"--------------------------------------------------"
                         )

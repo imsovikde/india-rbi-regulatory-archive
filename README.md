@@ -1,17 +1,17 @@
-# RBI Regulatory Archive 1991-2026
+# India RBI Regulatory Archive
 
-RBI Regulatory Archive 1991-2026 is an agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of every publicly available Reserve Bank of India (RBI) regulatory PDF (1991-2026), built for AI agents, RAG pipelines, and legal compliance workflows.
+India RBI Regulatory Archive is an agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of every publicly available Reserve Bank of India (RBI) regulatory PDF (1992 onward), built for AI agents, RAG pipelines, and legal compliance workflows.
 
-[![Index Integrity](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/actions/workflows/verify_index_integrity.yml/badge.svg)](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/actions/workflows/verify_index_integrity.yml)
-[![CodeQL](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/actions/workflows/codeql.yml/badge.svg)](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/actions/workflows/codeql.yml)
+[![Index Integrity](https://github.com/imsovikde/india-rbi-regulatory-archive/actions/workflows/verify_index_integrity.yml/badge.svg)](https://github.com/imsovikde/india-rbi-regulatory-archive/actions/workflows/verify_index_integrity.yml)
+[![CodeQL](https://github.com/imsovikde/india-rbi-regulatory-archive/actions/workflows/codeql.yml/badge.svg)](https://github.com/imsovikde/india-rbi-regulatory-archive/actions/workflows/codeql.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/imsovikde/rbi-regulatory-archive-1991-2026?include_prereleases&label=Release)](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/releases)
+[![Latest Release](https://img.shields.io/github/v/release/imsovikde/india-rbi-regulatory-archive?include_prereleases&label=Release)](https://github.com/imsovikde/india-rbi-regulatory-archive/releases)
 [![npm CLI Package](https://img.shields.io/npm/v/rbi-doc-mcp.svg?label=npx%20rbi-doc-mcp%20--local)](https://www.npmjs.com/package/rbi-doc-mcp)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%40imsovikde-ea4aaa.svg?logo=github)](https://github.com/sponsors/imsovikde)
 
-[Quickstart](#how-do-i-install-and-run-the-archive-or-mcp-server) | [Docs (llms.txt)](llms.txt) | [Wiki](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/wiki) | [MCP Guide](mcp-guide.md) | [Discussions](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/discussions) | [Releases](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/releases) | [Sponsor](https://github.com/sponsors/imsovikde) | [Security](SECURITY.md)
+[Quickstart](#how-do-i-install-and-run-the-archive-or-mcp-server) | [Docs (llms.txt)](llms.txt) | [Traffic](metrics/TRAFFIC.md) | [Wiki](https://github.com/imsovikde/india-rbi-regulatory-archive/wiki) | [MCP Guide](mcp-guide.md) | [Discussions](https://github.com/imsovikde/india-rbi-regulatory-archive/discussions) | [Releases](https://github.com/imsovikde/india-rbi-regulatory-archive/releases) | [Sponsor](https://github.com/sponsors/imsovikde) | [Security](SECURITY.md)
 
-> **Authorized Scope and Intended Use:** This repository mirrors and indexes publicly accessible regulatory publications issued by the Reserve Bank of India (`rbi.org.in` and `rbidocs.rbi.org.in`) alongside the upstream Hugging Face dataset (`imsovikde/rbi-regulatory-archive-1991-2026`). Automated crawl scripts enforce strict host allowlists, backoff with jitter, and read-only public endpoint access. This project is independent and is not affiliated with or endorsed by the Reserve Bank of India.
+> **Authorized Scope and Intended Use:** This repository mirrors and indexes publicly accessible regulatory publications issued by the Reserve Bank of India (`rbi.org.in` and `rbidocs.rbi.org.in`) alongside the upstream Hugging Face dataset [imsovikde/india-rbi-regulatory-archive](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive). Automated crawl scripts enforce strict host allowlists, backoff with jitter, and read-only public endpoint access. This project is independent and is not affiliated with or endorsed by the Reserve Bank of India.
 
 ```mermaid
 flowchart LR
@@ -23,12 +23,12 @@ flowchart LR
   Idx --> MCP["Remote MCP (rbi-archive.pages.dev/mcp)\n& Local CLI (npx rbi-doc-mcp --local)"]
 ```
 
-## What does the RBI Regulatory Archive do?
+## What does the India RBI Regulatory Archive do?
 
-The RBI Regulatory Archive converts every publicly downloadable Reserve Bank of India regulatory document from 1991 through 2026 into structured GitHub-Flavored Markdown with deterministic indexes and cryptographic hash verification. Each Markdown file retains 1:1 path parity with the byte-identical upstream PDF on [Hugging Face](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026) and records both `pdf_sha256` and `md_sha256` inside its YAML frontmatter. AI assistants and compliance teams can resolve any circular by official reference number, URL hash shard, regulated entity, or causal citation graph without downloading thousands of PDFs.
+The India RBI Regulatory Archive converts every publicly downloadable Reserve Bank of India regulatory document (inventoried from 1992 onward) into structured GitHub-Flavored Markdown with deterministic indexes and cryptographic hash verification. Each Markdown file retains 1:1 path parity with the byte-identical upstream PDF on [Hugging Face](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive) and records both `pdf_sha256` and `md_sha256` inside its YAML frontmatter. AI assistants and compliance teams can resolve any circular by official reference number, URL hash shard, regulated entity, or causal citation graph without downloading thousands of PDFs.
 
-- **88,638 RBI PDFs** (1992-2026 inventoried; the archive spans 1991-2026 and 1991 has no inventoried PDFs) converted to Markdown, one `.md` file per PDF, at `data/<Category>/<Year>/<exact PDF stem>.md`, in the exact same folder and year hierarchy as the Hugging Face dataset. File stems are never renamed or truncated.
-- **92,502-entry census**: 88,638 PDFs plus 3,864 BLOCKED entries excluded during portal URL discovery (non-PDF HTML pages or empty links; `manifest/catalog/<YYYY>.jsonl` catalogs only the 88,368 converted documents without fabricating blocked stubs).
+- **88,638 RBI PDFs** (earliest inventoried documents start in 1992; `index/by_year/1991.md` is an empty stub) converted to Markdown, one `.md` file per PDF, at `data/<Category>/<Year>/<exact PDF stem>.md`, in the exact same folder and year hierarchy as the Hugging Face dataset. File stems are never renamed or truncated.
+- **92,502-entry census**: 88,638 PDFs plus 3,864 BLOCKED entries excluded during portal URL discovery (non-PDF HTML pages or empty links; `manifest/catalog/<YYYY>.jsonl` catalogs only the 88,638 converted documents without fabricating blocked stubs).
 - Agent-first indexing: [llms.txt](llms.txt), [llms-full.txt](llms-full.txt), [INDEX.md](INDEX.md), per-year and per-category indexes, `index/url_shards/<00..ff>.json`, and [index/url_to_path_map.json](index/url_to_path_map.json) for O(1) lookup from any RBI or Hugging Face URL to its Markdown file.
 - Verified provenance: automated pipeline commits on `main` are authored by Souvik Dey (`imsovikde@gmail.com`) and GPG-signed, while merged pull requests pass repository Ruleset signature checks.
 
@@ -64,7 +64,7 @@ Direct queries against RBI index pages require scraping legacy `.aspx` tables, p
 
 ## How do I install and run the archive or MCP server?
 
-You can query all 88,368 documents using the hosted Streamable HTTP MCP server (`https://rbi-archive.pages.dev/mcp`) or the standalone npm CLI (`npx rbi-doc-mcp --local`). Clone this repository when you need offline Markdown access or want to run the Python conversion, indexing, link verification, and parity audit scripts locally.
+You can query all 88,638 documents using the hosted Streamable HTTP MCP server ([https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp)) or the standalone npm CLI (`npx rbi-doc-mcp --local`). Clone this repository when you need offline Markdown access or want to run the Python conversion, indexing, link verification, and parity audit scripts locally.
 
 ```bash
 # Option A: Connect Claude Code to the hosted Streamable HTTP MCP endpoint
@@ -82,8 +82,8 @@ Ready-to-use companion Gists provide standalone helpers outside a full repositor
 For Python development and local verification on this repository (Python 3.11 or newer):
 
 ```bash
-git clone https://github.com/imsovikde/rbi-regulatory-archive-1991-2026.git
-cd rbi-regulatory-archive-1991-2026
+git clone https://github.com/imsovikde/india-rbi-regulatory-archive.git
+cd india-rbi-regulatory-archive
 pip install zstandard pyyaml
 python -m unittest discover -s tests -v
 python -m src.rbi_pipeline.human_style_linter
@@ -107,10 +107,14 @@ Autonomous agents follow the static routing files in `index/agent_router/` and `
 ```text
 README.md, PROGRESS.md, STATE.json, llms.txt, llms-full.txt, INDEX.md, ARCHITECTURE.md, CITATION.cff
 manifest/
+  SHARD_INDEX.json               Single entry point listing every yearly shard and SHA-256
   pdf_final_direct_urls.txt      82,230 direct RBI PDF URLs (canonical endpoint list)
-  hf_88236_inventory.jsonl       88,638-file inventory synced from Hugging Face
-  sha256_conversion_ledger.csv   PDF SHA-256, MD SHA-256, engine, pages, status per file
+  inventory/<YYYY>.jsonl         Yearly sharded source PDF inventory synced with Hugging Face
+  ledger/<YYYY>.csv              Yearly sharded PDF SHA-256, MD SHA-256, engine, and status ledger
   catalog/<YYYY>.jsonl           Machine-readable metadata catalog for agents, one shard per year
+metrics/
+  traffic_history.json           Daily lifetime GitHub views/clones and HF download snapshots
+  TRAFFIC.md                     Human-readable lifetime traffic ledger
 index/
   agent_router/                  Agent routing engine and statutory hierarchy
     TRIAGE_GUIDE.md              Statutory hierarchy and <= 3 tool call retrieval protocol
@@ -118,7 +122,7 @@ index/
     circular_ref_to_path.json    Circular reference number -> .md file mapping
     citation_and_consequence_graph.jsonl Causal citations, amendments, supersessions and penalties
   url_shards/                    256 compact URL shards (00.json..ff.json) for agent context safety
-  by_year/                       1991.md (stub), plus 1992-2026 Markdown and JSON year indexes
+  by_year/                       1991.md (stub), plus 1992-present Markdown and JSON year indexes
   by_category/                   One Markdown index per category (Master-Directions, Notifications, etc.)
   url_to_path_map.json           O(1) URL -> .md path master lookup
   url_collisions.json            RBI URLs that map to more than one document
@@ -133,7 +137,7 @@ tests/                           test_sync_pipeline.py unit suite
 
 | Layer | Component | Canonical link | Role |
 | --- | --- | --- | --- |
-| Upstream archive | RBI Regulatory Archive (HF) | https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026 | Source of truth: 88,638 untouched RBI PDFs |
+| Upstream archive | India RBI Regulatory Archive (HF) | https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive | Source of truth: 88,638 untouched RBI PDFs |
 | Stage 1: PDF repair | Ghostscript | https://github.com/ArtifexSoftware/ghostpdl | Repairs corrupted PDF streams to a temporary buffer before extraction |
 | Stage 1-2: PDF engine | PyMuPDF | https://github.com/pymupdf/PyMuPDF | Page count inspection, fallback text extraction, and 300 DPI page rasterization |
 | Stage 2: native PDF to Markdown | Firecrawl AnyDoc | https://github.com/firecrawl/anydoc | Primary structural converter per page (`ocr='reject'`); raises `NeedsOcrError` on scanned pages |
@@ -164,6 +168,7 @@ Every automated commit on `main` is authored by **Souvik Dey `<imsovikde@gmail.c
 | `codeql.yml` | Push / PR to `main` + weekly | Runs GitHub CodeQL static analysis across `actions` and `python` |
 | `dependency-review.yml` | Pull requests to `main` | Checks PR dependency diffs against known vulnerabilities |
 | `release.yml` / `quarterly_release.yml` | Tag push / Quarterly cron | Publishes signed Releases with `.github/release.yml` notes and `actions/attest@v4` provenance |
+| `04_traffic_snapshot.yml` | Daily 01:15 UTC + manual | Snapshots GitHub views/clones and HF downloads into `metrics/traffic_history.json` |
 | `copilot-setup-steps.yml` | Manual / workflow file push | Deterministic Python environment setup for Copilot Cloud Agent |
 
 ## Web portal, Model Context Protocol (MCP) server, and local CLI
@@ -173,18 +178,18 @@ AI agents, code editors (Claude, Cursor, VS Code, Windsurf), legal research pipe
 | Surface | Canonical Endpoint / Command | Description |
 | :--- | :--- | :--- |
 | Public Web Portal and Terminal | [https://rbi-archive.pages.dev](https://rbi-archive.pages.dev) | Browser BM25F search, statutory graph explorer, point-in-time validity checker, and court citation formatter |
-| Official Streamable HTTP MCP | `https://rbi-archive.pages.dev/mcp` | Remote MCP 2025-06-18 endpoint exposing all 8 tools, Code Mode (`rbi_doc_execute_code`), and OAuth 2.1 + PKCE |
+| Official Streamable HTTP MCP | [https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp) | Remote MCP 2025-06-18 endpoint exposing all 8 tools, Code Mode (`rbi_doc_execute_code`), and OAuth 2.1 + PKCE |
 | Local Stdio MCP and CLI (`npm`) | `npx rbi-doc-mcp --local` | Offline-capable local `stdio` MCP server and terminal CLI using cached static BM25F shards and GitHub/HF mirrors |
 | Account and Usage Dashboard | [https://rbi-archive.pages.dev/account](https://rbi-archive.pages.dev/account) | Usage analytics, active OAuth client sessions, and one-click revocation |
 | Complete MCP Setup Guide | [mcp-guide.md](mcp-guide.md) | Configuration examples for Claude, Cursor, VS Code, Windsurf, access tiers, and all 8 tool schemas |
 
 ### Public MCP tool suite
 
-Both the hosted Streamable HTTP server (`https://rbi-archive.pages.dev/mcp`) and the local CLI (`npx rbi-doc-mcp --local`) expose regulatory search, canonical lookup, validity checking, and judicial citation formatting. Registered accounts on the remote HTTP server also enable multi-tool sandboxed queries through `rbi_doc_execute_code`.
+Both the hosted Streamable HTTP server ([https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp)) and the local CLI (`npx rbi-doc-mcp --local`) expose regulatory search, canonical lookup, validity checking, and judicial citation formatting. Registered accounts on the remote HTTP server also enable multi-tool sandboxed queries through `rbi_doc_execute_code`.
 
 | Tool Name | Primary Regulatory Capability |
 | :--- | :--- |
-| `search_rbi_regulations` | Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,638 RBI documents (1991-2026) with category, year, and statute filters |
+| `search_rbi_regulations` | Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,638 RBI documents with category, year, and statute filters |
 | `fetch_rbi_markdown` | Full-text retrieval of SHA-256-verified GitHub-Flavored Markdown for any RBI Master Direction, Circular, or Notification |
 | `resolve_rbi_doc` | O(1) resolution of official RBI circular reference numbers (`RBI/2024-25/...`, `DOR.No...`, `DBOD.No...`), numeric IDs, or URLs into canonical metadata |
 | `trace_statutory_consequences` | Causal DAG traversal of `SUPERSEDES`, `AMENDS`, `REPEALS`, and `CITES` edges, linked statutory penalties, and compliance turnaround times (TATs) |
@@ -193,13 +198,13 @@ Both the hosted Streamable HTTP server (`https://rbi-archive.pages.dev/mcp`) and
 | `rag_query_rbi_provisions` | Clause-level RAG over Content-Defined Chunked (CDC) statutory provisions with exact section provenance |
 | `rbi_doc_execute_code` | Single-turn sandboxed JavaScript execution (`sdk.search`, `sdk.resolve`, `sdk.checkValidity`, `sdk.traceConsequences`, `sdk.cite`, `sdk.ragQuery`) |
 
-Query the 88,638-document archive through `https://rbi-archive.pages.dev/mcp` (`30 req/min` anonymous, `120 req/min` free registered account) or `npx rbi-doc-mcp --local` with zero remote rate limits.
+Query the 88,638-document archive through [https://rbi-archive.pages.dev/mcp](https://rbi-archive.pages.dev/mcp) (`30 req/min` anonymous, `120 req/min` free registered account) or `npx rbi-doc-mcp --local` with zero remote rate limits.
 
 ## Frequently asked questions
 
 ### Why are there zero PDFs listed for 1991?
 
-The Reserve Bank of India digital archive inventory contains no downloadable PDFs dated 1991; the earliest inventoried documents start in 1992. An empty 1991 Markdown stub (`index/by_year/1991.md`) exists intentionally so year-range lookups starting at 1991 resolve cleanly, while per-year JSON shards cover `1992.json` through `2026.json`.
+The Reserve Bank of India digital archive inventory contains no downloadable PDFs dated 1991; the earliest inventoried documents start in 1992. An empty 1991 Markdown stub (`index/by_year/1991.md`) exists intentionally so year-range lookups starting at 1991 resolve cleanly, while per-year JSON shards begin at `1992.json`.
 
 ### How does the archive handle duplicate RBI PDF URLs?
 
@@ -207,7 +212,7 @@ Exactly 5,951 direct RBI PDF URLs appear under multiple regulatory categories, s
 
 ### How can I verify that a Markdown document matches the original RBI PDF?
 
-Each file under `data/` stores `pdf_sha256`, `md_sha256`, `source_rbi_url`, and `source_hf_url` in its YAML frontmatter, matching the master ledger in [manifest/sha256_conversion_ledger.csv](manifest/sha256_conversion_ledger.csv). Computing SHA-256 on the Markdown body (normalized to LF line endings after the closing frontmatter delimiter) reproduces `md_sha256`, and running `python scripts/audit_parity.py --pr-mode --no-write-audit` verifies parity across all 12 audit gates.
+Each file under `data/` stores `pdf_sha256`, `md_sha256`, `source_rbi_url`, and `source_hf_url` in its YAML frontmatter, matching the sharded ledger listed in [manifest/SHARD_INDEX.json](manifest/SHARD_INDEX.json) (`manifest/ledger/<YYYY>.csv`). Computing SHA-256 on the Markdown body (normalized to LF line endings after the closing frontmatter delimiter) reproduces `md_sha256`, and running `python scripts/audit_parity.py --pr-mode --no-write-audit` verifies parity across all 12 audit gates.
 
 ### How often are new RBI circulars added?
 
@@ -226,10 +231,10 @@ Workflows `02_weekly_rbi_hf_github_sync.yml` (Mondays 02:30 UTC) and `02_hf_fall
 
 | Area | Guide or Endpoint |
 | :--- | :--- |
-| Contributing | Read [CONTRIBUTING.md](CONTRIBUTING.md) and browse [good first issue](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/labels/good%20first%20issue) or [help wanted](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/labels/help%20wanted) issues |
-| Community and support | Ask usage questions in [GitHub Discussions](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/discussions) or read [SUPPORT.md](SUPPORT.md) |
+| Contributing | Read [CONTRIBUTING.md](CONTRIBUTING.md) and browse [good first issue](https://github.com/imsovikde/india-rbi-regulatory-archive/labels/good%20first%20issue) or [help wanted](https://github.com/imsovikde/india-rbi-regulatory-archive/labels/help%20wanted) issues |
+| Community and support | Ask usage questions in [GitHub Discussions](https://github.com/imsovikde/india-rbi-regulatory-archive/discussions) or read [SUPPORT.md](SUPPORT.md) |
 | Sponsor | Support maintenance and open legal tooling via [GitHub Sponsors](https://github.com/sponsors/imsovikde) |
-| Security | Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/security/advisories/new) or follow [SECURITY.md](SECURITY.md) |
+| Security | Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/imsovikde/india-rbi-regulatory-archive/security/advisories/new) or follow [SECURITY.md](SECURITY.md) |
 | License and attribution | Pipeline source code, mathematical kernels, scripts, and generated index schemas are licensed under [Apache-2.0](LICENSE) (see [NOTICE](NOTICE)); regulatory texts under `data/` are public publications of the Reserve Bank of India over which no copyright is claimed |
 
 <!-- DYNAMIC_STATS_START -->

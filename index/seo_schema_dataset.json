@@ -1,12 +1,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Reserve Bank of India (RBI) Regulatory Archive 1991-2026",
+  "name": "India RBI Regulatory Archive",
   "alternateName": "RBI Regulatory Markdown Archive",
-  "description": "Agent-first Markdown index for Reserve Bank of India regulations (1991-2026) with SHA-256 verification, statutory graph routing, and llms.txt.",
-  "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
+  "description": "Agent-first Markdown index for Reserve Bank of India regulations (1992-2026) with SHA-256 verification, statutory graph routing, and llms.txt.",
+  "url": "https://github.com/imsovikde/india-rbi-regulatory-archive",
   "sameAs": [
-    "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+    "https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive",
     "https://rbi-archive.pages.dev/"
   ],
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
