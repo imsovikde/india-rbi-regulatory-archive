@@ -138,18 +138,20 @@ class EliasFano:
         return cls(u, n, l, lower_bytes, upper_bytes)
 
 
+from ..manifest_io import iter_ledger_rows
+
 def build_state_ef(repo_root: str) -> dict:
     """Encode done_paths from ledger into manifest/state_ef.bin."""
-    ledger_path = os.path.join(repo_root, "manifest", "sha256_conversion_ledger.csv")
+    ledger_path = os.path.join(repo_root, "manifest", "ledger")
+    if not os.path.exists(ledger_path):
+        ledger_path = os.path.join(repo_root, "manifest", "sha256_conversion_ledger.csv")
     done_ids: list[int] = []
     total_ledger = 0
 
-    with open(ledger_path, "r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for idx, row in enumerate(reader):
-            total_ledger += 1
-            if row.get("status") == "DONE":
-                done_ids.append(idx)
+    for idx, row in enumerate(iter_ledger_rows(ledger_path)):
+        total_ledger += 1
+        if row.get("status") == "DONE":
+            done_ids.append(idx)
 
     done_ids.sort()
     ef = EliasFano.encode(done_ids, universe=total_ledger)

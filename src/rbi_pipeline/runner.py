@@ -70,12 +70,16 @@ from datetime import datetime, timezone
 
 __all__ = ["main"]
 
-LEDGER_FIELDS = [
-    "file_path", "md_path", "category", "year", "listing_date",
-    "headline", "document_id", "pdf_url", "hf_url", "pdf_sha256",
-    "md_sha256", "status", "verification_status", "engine", "total_pages",
-    "native_pages", "ocr_pages", "source", "converted_at_utc", "error",
-]
+from .manifest_io import (
+    LEDGER_FIELDS as _SHARED_LEDGER_FIELDS,
+    manifest_exists,
+    read_inventory_rows,
+    read_ledger_rows,
+    write_ledger_rows,
+    write_shard_index,
+)
+
+LEDGER_FIELDS = list(_SHARED_LEDGER_FIELDS)
 
 _MIN_FREE_BYTES = 1024 ** 3  # 1 GiB
 _TIME_RESERVE_SECONDS = 600  # stop starting batches this long before the limit
@@ -98,28 +102,17 @@ def _atomic_write_json(path, data):
 
 
 def load_inventory(manifest_path):
-    """Load inventory rows from a .jsonl or .csv manifest, in file order.
-
-    JSONL rows must already carry the iter_inventory dict shape. CSV rows
-    are read through :func:`hf_enumerator.iter_inventory` (which sorts
-    deterministically and filters to DOWNLOADED rows).
-    """
-    if not os.path.exists(manifest_path):
+    """Load inventory rows from a shard directory, .jsonl, or .csv manifest."""
+    if not manifest_exists(manifest_path):
         raise FileNotFoundError(f"manifest not found: {manifest_path}")
-    if manifest_path.endswith(".jsonl"):
-        rows = []
-        with open(manifest_path, encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if line:
-                    rows.append(json.loads(line))
-        return rows
+    if os.path.isdir(manifest_path) or manifest_path.endswith(".jsonl"):
+        return read_inventory_rows(manifest_path)
     if manifest_path.endswith(".csv"):
         from .hf_enumerator import iter_inventory
 
         return list(iter_inventory(manifest_path))
     raise ValueError(
-        f"unsupported manifest format (need .jsonl or .csv): {manifest_path}"
+        f"unsupported manifest format (need shard dir, .jsonl, or .csv): {manifest_path}"
     )
 
 
@@ -152,53 +145,49 @@ def save_state(state_path, state):
 
 
 def load_ledger(ledger_path):
-    """Return (rows list, by_path dict) for the ledger CSV, empty if missing."""
+    """Return (rows list, by_path dict) for the ledger CSV or shard dir."""
     rows = []
     by_path = {}
-    if ledger_path and os.path.exists(ledger_path):
-        with open(ledger_path, newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                rows.append(row)
-                key = (row.get("file_path") or "").strip()
-                if key:
-                    by_path[key] = row
+    if ledger_path and manifest_exists(ledger_path):
+        for row in read_ledger_rows(ledger_path):
+            rows.append(row)
+            key = (row.get("file_path") or "").strip()
+            if key:
+                by_path[key] = row
     return rows, by_path
 
 
 def upsert_ledger_rows(ledger_path, all_rows, batch_rows):
-    """Update the ledger CSV in place: one row per file, forever.
-
-    The seed ledger holds one PENDING row per file. A converted file
-    must REPLACE its PENDING row, never append a second row for the
-    same file_path: appending would double the ledger (88,236 PENDING
-    + 88,236 DONE rows) and break the audit's row-count check, the
-    catalog, and STATE reconciliation. The whole file is rewritten
-    atomically (tmp + replace) so a crash cannot half-write it.
-    ``all_rows`` is mutated in place (updated rows replaced, new rows
-    appended) and stays the caller's single source of truth.
-    """
-    os.makedirs(os.path.dirname(ledger_path) or ".", exist_ok=True)
+    """Update the ledger in place (single CSV or yearly shards): one row per file."""
     by_path = {}
     for row in all_rows:
         key = (row.get("file_path") or "").strip()
         if key:
             by_path[key] = row
+    touched_years = set()
     for batch_row in batch_rows:
         key = (batch_row.get("file_path") or "").strip()
         if key and key in by_path:
+            old_year = str(by_path[key].get("year") or "").strip()
+            if old_year:
+                touched_years.add(old_year)
             by_path[key].clear()
             by_path[key].update(batch_row)
         else:
             all_rows.append(batch_row)
             if key:
                 by_path[key] = batch_row
-    tmp_path = ledger_path + ".tmp"
-    with open(tmp_path, "w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=LEDGER_FIELDS)
-        writer.writeheader()
-        for row in all_rows:
-            writer.writerow({k: row.get(k, "") for k in LEDGER_FIELDS})
-    os.replace(tmp_path, ledger_path)
+        new_year = str(batch_row.get("year") or "").strip()
+        if new_year:
+            touched_years.add(new_year)
+    if os.path.isdir(ledger_path) or not ledger_path.lower().endswith(".csv"):
+        subset = [r for r in all_rows if str(r.get("year") or "").strip() in touched_years] if touched_years else all_rows
+        write_ledger_rows(ledger_path, subset)
+        parent = os.path.dirname(os.path.abspath(ledger_path))
+        if os.path.basename(parent) == "manifest":
+            write_shard_index(os.path.dirname(parent))
+    else:
+        write_ledger_rows(ledger_path, all_rows)
 
 
 def _yaml_str(value):
@@ -576,11 +565,11 @@ def main(argv=None):
         description="Batch-convert RBI PDFs to Markdown, one signed "
                     "commit per batch."
     )
-    parser.add_argument("--manifest", default="manifest/hf_88236_inventory.jsonl")
+    parser.add_argument("--manifest", default="manifest/inventory")
     parser.add_argument("--batch-size", type=int, default=75)
     parser.add_argument("--max-runtime-seconds", type=int, default=17400)
     parser.add_argument("--state", default="STATE.json")
-    parser.add_argument("--ledger", default="manifest/sha256_conversion_ledger.csv")
+    parser.add_argument("--ledger", default="manifest/ledger")
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--workers", type=int, default=2,
                         help="parallel workers; used only when the "
@@ -753,12 +742,15 @@ def main(argv=None):
             update_readme_progress(repo_root, total, done,
                                    by_folder, by_folder_done)
             if not args.no_commit:
+                ledger_rel = os.path.relpath(ledger_path, repo_root)
                 commit_paths = (
                     md_files
                     + [os.path.relpath(state_path, repo_root),
-                       os.path.relpath(ledger_path, repo_root),
+                       ledger_rel,
                        "PROGRESS.md", "README.md"]
                 )
+                if os.path.exists(os.path.join(repo_root, "manifest", "SHARD_INDEX.json")):
+                    commit_paths.append("manifest/SHARD_INDEX.json")
                 pushed = commit_batch(commit_paths, message, cwd=repo_root)
                 if not pushed:
                     _log("batch produced no staged changes; nothing committed")

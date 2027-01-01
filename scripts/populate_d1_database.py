@@ -4,6 +4,10 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from src.rbi_pipeline.constants import HF_DATASET_URL, current_utc_year
+from src.rbi_pipeline.manifest_io import iter_inventory_rows, manifest_exists
+
 DB_ID = "d0bdac51-71a9-4630-a8ac-56af1407b59f"
 BATCH_FILE = "scripts/d1_batch.json"
 
@@ -44,7 +48,7 @@ def ingest_edges():
             tgt = escape_sql(r.get("target_doc"))
             rel = escape_sql(r.get("edge_type", "AMENDS"))
             prov = escape_sql("Statutory Amendment")
-            eff = escape_sql(f"{r.get('source_year', 2026)}-01-01")
+            eff = escape_sql(f"{r.get('source_year', current_utc_year())}-01-01")
             vals.append(f"({src}, {tgt}, {rel}, {prov}, {eff})")
         sql = f"INSERT INTO statutory_edges (source_doc_id, target_doc_id, relation_type, statutory_provision, effective_date) VALUES {', '.join(vals)};"
         if not run_d1_batch([{"sql": sql}]):
@@ -112,21 +116,12 @@ def ingest_tats():
     print("Ingested compliance TATs successfully.")
 
 def ingest_regulatory_documents():
-    path = "manifest/hf_88236_inventory.jsonl"
-    if not os.path.exists(path):
+    path = "manifest/inventory" if manifest_exists("manifest/inventory") else "manifest/hf_88236_inventory.jsonl"
+    if not manifest_exists(path):
         return
     print("Ingesting core regulatory documents (Master Directions, Master Circulars, Draft Notifications)...")
     reg_cats = {"Master-Directions", "Master-Circulars", "Draft-Notifications-Guidelines"}
-    rows = []
-    with open(path, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            item = json.loads(line)
-            cat = item.get("category")
-            if cat in reg_cats:
-                rows.append(item)
+    rows = [item for item in iter_inventory_rows(path) if item.get("category") in reg_cats]
     
     print(f"Total regulatory documents to ingest: {len(rows)}")
     batch_size = 40
@@ -138,7 +133,7 @@ def ingest_regulatory_documents():
             doc_id_val = r.get("document_id") or r.get("file_name")
             doc_id = escape_sql(doc_id_val)
             cat = escape_sql(r.get("category"))
-            yr = int(r.get("year", 2026))
+            yr = int(r.get("year", current_utc_year()))
             dt = escape_sql(r.get("listing_date", ""))
             title = escape_sql(r.get("headline", ""))
             doc_num = escape_sql(r.get("document_id", ""))
@@ -146,7 +141,7 @@ def ingest_regulatory_documents():
             sacts = escape_sql("banking_regulation_act_1949,rbi_act_1934")
             md_path = escape_sql(f"data/{r.get('category')}/{r.get('year')}/{r.get('file_name').replace('.pdf', '.md')}")
             pdf_url = escape_sql(r.get("pdf_url", ""))
-            hf_url = escape_sql(f"https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/{r.get('file_path')}")
+            hf_url = escape_sql(f"{HF_DATASET_URL}/resolve/main/{r.get('file_path')}")
             sha = escape_sql(r.get("sha256", ""))
             
             doc_vals.append(f"({doc_id}, {cat}, {yr}, {dt}, {title}, {doc_num}, {tent}, {sacts}, {md_path}, {pdf_url}, {hf_url}, {sha}, 1)")

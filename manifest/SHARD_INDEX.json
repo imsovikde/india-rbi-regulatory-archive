@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2027-01-01T12:53:43Z",
+  "ledger": {
+    "directory": "manifest/ledger",
+    "shard_count": 35,
+    "total_rows": 88638,
+    "total_bytes": 80155243,
+    "shards": [
+      {
+        "year": "1992",
+        "path": "manifest/ledger/1992.csv",
+        "rows": 100,
+        "bytes": 86835,
+        "sha256": "8044ed0490d2babe1194297ad9cf41816ba5bd26b2e40334fca47d883fb0e74b"
+      },
+      {
+        "year": "1993",
+        "path": "manifest/ledger/1993.csv",
+        "rows": 53,
+        "bytes": 45735,
+        "sha256": "1522d32c973b65f84ef5845a056472f2a2c89df119f66cdcf43113937c29f136"
+      },
+      {
+        "year": "1994",
+        "path": "manifest/ledger/1994.csv",
+        "rows": 36,
+        "bytes": 32476,
+        "sha256": "914fc64ba662d70cf41e94224675333a66a1a5fa5f990c305cac3e174db41094"
+      },
+      {
+        "year": "1995",
+        "path": "manifest/ledger/1995.csv",
+        "rows": 18,
+        "bytes": 15845,
+        "sha256": "141d28ae7c10231e61c2aa780a5cf5e00284c3f846e4d37793c9bee03b9aab2c"
+      },
+      {
+        "year": "1996",
+        "path": "manifest/ledger/1996.csv",
+        "rows": 4,
+        "bytes": 3293,
+        "sha256": "cd9619922392cd31914934534caf27582f2b542bdd2e4d12ce14d6c03f1576db"
+      },
+      {
+        "year": "1997",
+        "path": "manifest/ledger/1997.csv",
+        "rows": 132,
+        "bytes": 114124,
+        "sha256": "ee1b85cbadc87e02f13375a4452824ccf584c2bc1c1a8cc86fce09d2f772a3d5"
+      },
+      {
+        "year": "1998",
+        "path": "manifest/ledger/1998.csv",
+        "rows": 668,
+        "bytes": 537877,
+        "sha256": "96f9bb8592c99fe6236b83e393c6d7d9aa29333915b8ab6d295664aa532f98c4"
+      },
+      {
+        "year": "1999",
+        "path": "manifest/ledger/1999.csv",
+        "rows": 1772,
+        "bytes": 1376403,
+        "sha256": "82db0ecd077ebee4d4efc51239587aabc3f941951397ae5d1d516c280a57f74f"
+      },
+      {
+        "year": "2000",
+        "path": "manifest/ledger/2000.csv",
+        "rows": 2360,
+        "bytes": 1916449,
+        "sha256": "9e8cc749eac36a12529a16bc77197d49a5c93e589623baf42e5a9abdf43e0d3b"
+      },
+      {
+        "year": "2001",
+        "path": "manifest/ledger/2001.csv",
+        "rows": 2136,
+        "bytes": 1762707,
+        "sha256": "bab79897da03fab4ef3c271d94f8aa79f10009e05dd715ca539a57244d05b6d2"
+      },
+      {
+        "year": "2002",
+        "path": "manifest/ledger/2002.csv",
+        "rows": 2220,
+        "bytes": 1902924,
+        "sha256": "0c602deb890766d2c49135180dd6ac0f7441215b2bc97ab184eff735e90e41c1"
+      },
+      {
+        "year": "2003",
+        "path": "manifest/ledger/2003.csv",
+        "rows": 2124,
+        "bytes": 1816889,
+        "sha256": "d9ca834b7c1ef39bf0093876f1c43a04d5f68b7f27f9106494ab3ad90509b188"
+      },
+      {
+        "year": "2004",
+        "path": "manifest/ledger/2004.csv",
+        "rows": 2154,
+        "bytes": 1821509,
+        "sha256": "3a62b81e634bd9f1e38d9d926a9ef5e1faa4f492cede2f552be222e2666f3bf4"
+      },
+      {
+        "year": "2005",
+        "path": "manifest/ledger/2005.csv",
+        "rows": 2463,
+        "bytes": 2102645,
+        "sha256": "874b030d2ad06b0f86847613f19f83d1c031a8d3274ad30571bccc38449fc323"
+      },
+      {
+        "year": "2006",
+        "path": "manifest/ledger/2006.csv",
+        "rows": 2737,
+        "bytes": 2315377,
+        "sha256": "fe5fdf6edd8b149525b0d74ceee28049325035b5b378f4338cba7b7b85c4c356"
+      },
+      {
+        "year": "2007",
+        "path": "manifest/ledger/2007.csv",
+        "rows": 3081,
+        "bytes": 2641696,
+        "sha256": "af4e59ae42cacfde2210a29176fb456d216c68491d7dccd8d80ad0b226b856c7"
+      },
+      {
+        "year": "2008",
+        "path": "manifest/ledger/2008.csv",
+        "rows": 3158,
+        "bytes": 2796356,
+        "sha256": "064c8a926a4031284d8f23e4a1490b18dc46320fe97de86c084e8cb91e0f5ca3"
+      },
+      {
+        "year": "2009",
+        "path": "manifest/ledger/2009.csv",
+        "rows": 3295,
+        "bytes": 2953246,
+        "sha256": "9b7bff81e98e3714d10008c188ae8888b4cec2814fcb696ec968cac7a30b3cd8"
+      },
+      {
+        "year": "2010",
+        "path": "manifest/ledger/2010.csv",
+        "rows": 3271,
+        "bytes": 3019088,
+        "sha256": "d49316ba0a6cb32009d8546226bd89471bd94c1f931689e3b37e7fb7abcef1d0"
+      },
+      {
+        "year": "2011",
+        "path": "manifest/ledger/2011.csv",
+        "rows": 3423,
+        "bytes": 3093061,
+        "sha256": "ced164ed69ebae5dc41084c6f1af6859b7a6bf23bb2dd683866bd7e2523da129"
+      },
+      {
+        "year": "2012",
+        "path": "manifest/ledger/2012.csv",
+        "rows": 3788,
+        "bytes": 3431327,
+        "sha256": "b932ef8805cdd22334c85d74fbcc3d7cf4d1407897d166845185e047ed825db5"
+      },
+      {
+        "year": "2013",
+        "path": "manifest/ledger/2013.csv",
+        "rows": 4001,
+        "bytes": 3594993,
+        "sha256": "927e4d507a4fda4658288dac49fe89c109495f4d9ee078618093956b6cd10671"
+      },
+      {
+        "year": "2014",
+        "path": "manifest/ledger/2014.csv",
+        "rows": 4110,
+        "bytes": 3752133,
+        "sha256": "596fe715d32cd5a6d0950483609f1e00f3c7b4455affb0f8f5b9ca0fb0d360f8"
+      },
+      {
+        "year": "2015",
+        "path": "manifest/ledger/2015.csv",
+        "rows": 4405,
+        "bytes": 4100926,
+        "sha256": "0d43e46084c10d13a644f14c52d23223312577c8962184eb1d90fd32a0ff7b26"
+      },
+      {
+        "year": "2016",
+        "path": "manifest/ledger/2016.csv",
+        "rows": 4564,
+        "bytes": 4200174,
+        "sha256": "e3c08ea6c94daff5919e65e910782e298fdf8716cbe3c25c5c7f7decb15f0d81"
+      },
+      {
+        "year": "2017",
+        "path": "manifest/ledger/2017.csv",
+        "rows": 4548,
+        "bytes": 4177936,
+        "sha256": "018baa8a06bf18a598110aa333ec7248129240a21f938d54611ed84374a5215c"
+      },
+      {
+        "year": "2018",
+        "path": "manifest/ledger/2018.csv",
+        "rows": 3892,
+        "bytes": 3495120,
+        "sha256": "de5df46641db19eb0f14ecfcb053c4e98cbf01a001a27120bbc5292381373aa3"
+      },
+      {
+        "year": "2019",
+        "path": "manifest/ledger/2019.csv",
+        "rows": 3971,
+        "bytes": 3660279,
+        "sha256": "37529b5a133a8f613e82065a9efe79a3c9ad157adb1b622cfc5a8bff86137509"
+      },
+      {
+        "year": "2020",
+        "path": "manifest/ledger/2020.csv",
+        "rows": 2415,
+        "bytes": 2257024,
+        "sha256": "0997b3302a29301d6c7c93a854f8fe5b332db7518d85343280889064e83c4b80"
+      },
+      {
+        "year": "2021",
+        "path": "manifest/ledger/2021.csv",
+        "rows": 2375,
+        "bytes": 2245165,
+        "sha256": "c60fb207f4b728a8a2a65062ee88bda38386cb83bc5c7d3804d0947b3705d8c1"
+      },
+      {
+        "year": "2022",
+        "path": "manifest/ledger/2022.csv",
+        "rows": 2431,
+        "bytes": 2298726,
+        "sha256": "5a643546cc0b65310484b012d2e7247bd889f40f45b8aa700ecbbd541ad5eb63"
+      },
+      {
+        "year": "2023",
+        "path": "manifest/ledger/2023.csv",
+        "rows": 2510,
+        "bytes": 2390198,
+        "sha256": "27f2950b948bf18cb164a5aa77e376c253f03375c7495bdceda70164ff12fef9"
+      },
+      {
+        "year": "2024",
+        "path": "manifest/ledger/2024.csv",
+        "rows": 2880,
+        "bytes": 2747479,
+        "sha256": "a6f2ca9ae52cca72da819868606bd59a43dec7472ce55f773902fc52046a7c9b"
+      },
+      {
+        "year": "2025",
+        "path": "manifest/ledger/2025.csv",
+        "rows": 3913,
+        "bytes": 3839506,
+        "sha256": "9fb4b70986d1984c88b0cb78be8bef1e7fc9acd0f406ec5bd14d40e1c93bb3b3"
+      },
+      {
+        "year": "2026",
+        "path": "manifest/ledger/2026.csv",
+        "rows": 3630,
+        "bytes": 3609722,
+        "sha256": "06cf23a90bfc06712331fcbfff9fe591079350f59bae70905be97a08aa2cc053"
+      }
+    ]
+  },
+  "inventory": {
+    "directory": "manifest/inventory",
+    "shard_count": 35,
+    "total_rows": 88638,
+    "total_bytes": 64814040,
+    "shards": [
+      {
+        "year": "1992",
+        "path": "manifest/inventory/1992.jsonl",
+        "rows": 100,
+        "bytes": 72105,
+        "sha256": "066d23bff27ad137111f6eec68c15066cbca14804b5e387a179d3a6ad3f2db03"
+      },
+      {
+        "year": "1993",
+        "path": "manifest/inventory/1993.jsonl",
+        "rows": 53,
+        "bytes": 37726,
+        "sha256": "ea26525c9f5bb166eb496ae061a2dc63e672b3fdad3788fd18058a2f19a25697"
+      },
+      {
+        "year": "1994",
+        "path": "manifest/inventory/1994.jsonl",
+        "rows": 36,
+        "bytes": 26614,
+        "sha256": "54e19e2ba40045b10016ebc17c67a953b8a6abbde077273bcf638849f220dae4"
+      },
+      {
+        "year": "1995",
+        "path": "manifest/inventory/1995.jsonl",
+        "rows": 18,
+        "bytes": 13020,
+        "sha256": "f6323af0974f6ae19c7ff1744edc35c926f9d5bfce9e430a3f4fa9e57b1f53f2"
+      },
+      {
+        "year": "1996",
+        "path": "manifest/inventory/1996.jsonl",
+        "rows": 4,
+        "bytes": 2578,
+        "sha256": "37b05426b4895a0dc8792384a8ab64acbea2d195da1806b41e1b1820b16dee70"
+      },
+      {
+        "year": "1997",
+        "path": "manifest/inventory/1997.jsonl",
+        "rows": 132,
+        "bytes": 90126,
+        "sha256": "baba8245997af72ae5992d6260a8508e76628e055ca7578e0494fd367f95577b"
+      },
+      {
+        "year": "1998",
+        "path": "manifest/inventory/1998.jsonl",
+        "rows": 668,
+        "bytes": 435122,
+        "sha256": "d138b00382f914b348c83c592f05067b381b99770f26521ba2251da4d377f1fd"
+      },
+      {
+        "year": "1999",
+        "path": "manifest/inventory/1999.jsonl",
+        "rows": 1772,
+        "bytes": 1125154,
+        "sha256": "93bf01de78a79391b935a8d26a18f7e4572f0bcc0183bd342b0da97fe3a90841"
+      },
+      {
+        "year": "2000",
+        "path": "manifest/inventory/2000.jsonl",
+        "rows": 2360,
+        "bytes": 1557555,
+        "sha256": "f1eb7dc8d5875dc4923932d89e301c008c5c683401523ca22964a8e980afad3a"
+      },
+      {
+        "year": "2001",
+        "path": "manifest/inventory/2001.jsonl",
+        "rows": 2136,
+        "bytes": 1430450,
+        "sha256": "8b185bb1ae0fa8d84c4394f755d59702c51187aca934c3a442bf177a01640452"
+      },
+      {
+        "year": "2002",
+        "path": "manifest/inventory/2002.jsonl",
+        "rows": 2220,
+        "bytes": 1534885,
+        "sha256": "7c6e94c3396896482451bb9c5c5bf486b5321f86cd1b70f9cee929d00de8d450"
+      },
+      {
+        "year": "2003",
+        "path": "manifest/inventory/2003.jsonl",
+        "rows": 2124,
+        "bytes": 1465600,
+        "sha256": "e0372a7369b5b5e3f980d1532856cafd0a1220da1fa7d825909ed82cf8797cdb"
+      },
+      {
+        "year": "2004",
+        "path": "manifest/inventory/2004.jsonl",
+        "rows": 2154,
+        "bytes": 1474748,
+        "sha256": "eb6c0fb7f15c2f84634e3ed1093a43e58b149aea05090afd45d172af3efdd92d"
+      },
+      {
+        "year": "2005",
+        "path": "manifest/inventory/2005.jsonl",
+        "rows": 2463,
+        "bytes": 1704779,
+        "sha256": "14ee24e41d6c8cb6f7281bcf70f9687555227e2a1119e13b4a8c7e8949e5530e"
+      },
+      {
+        "year": "2006",
+        "path": "manifest/inventory/2006.jsonl",
+        "rows": 2737,
+        "bytes": 1880699,
+        "sha256": "ffe7cda412767dbbb7dd44a5f9ecfab2057cbde4fb040e4656439e0fd7547067"
+      },
+      {
+        "year": "2007",
+        "path": "manifest/inventory/2007.jsonl",
+        "rows": 3081,
+        "bytes": 2141728,
+        "sha256": "bc0a88070499b4b8a7eb14c0f4b5aead7b8abfcae67b7516a784ba5b4ad26628"
+      },
+      {
+        "year": "2008",
+        "path": "manifest/inventory/2008.jsonl",
+        "rows": 3158,
+        "bytes": 2230547,
+        "sha256": "ebd32781ec34bd1227bf63bb700f78a2293f4b55fad0bf7ac9925a30c7d2f557"
+      },
+      {
+        "year": "2009",
+        "path": "manifest/inventory/2009.jsonl",
+        "rows": 3295,
+        "bytes": 2374253,
+        "sha256": "c52c6617f997eb800e0652b22fb4517f9c2cc526258c023fa6d7b090f58224c5"
+      },
+      {
+        "year": "2010",
+        "path": "manifest/inventory/2010.jsonl",
+        "rows": 3271,
+        "bytes": 2424504,
+        "sha256": "f070de1b21a886822b10b6b5b2bc13946b35c6752f92962573ad34c0933ac5eb"
+      },
+      {
+        "year": "2011",
+        "path": "manifest/inventory/2011.jsonl",
+        "rows": 3423,
+        "bytes": 2493533,
+        "sha256": "5a32723c91ce31c7a56fffcb1705c57d37accd2049e7d0b35c0da10b73d8505a"
+      },
+      {
+        "year": "2012",
+        "path": "manifest/inventory/2012.jsonl",
+        "rows": 3788,
+        "bytes": 2766238,
+        "sha256": "49b3b0f94951ec2be915d99d8f4e20e7ac75368ef0211bc4705091ab6f59ed6f"
+      },
+      {
+        "year": "2013",
+        "path": "manifest/inventory/2013.jsonl",
+        "rows": 4001,
+        "bytes": 2907471,
+        "sha256": "37a034502b5461a9803d4352d2f0c1e1c6c0c5015bf6167dbf6110cf7b898fc4"
+      },
+      {
+        "year": "2014",
+        "path": "manifest/inventory/2014.jsonl",
+        "rows": 4110,
+        "bytes": 3029132,
+        "sha256": "f726215e9430688b49684b20ae4fcf5db0d5893106af764182d1c5069f2cef5c"
+      },
+      {
+        "year": "2015",
+        "path": "manifest/inventory/2015.jsonl",
+        "rows": 4405,
+        "bytes": 3320420,
+        "sha256": "cb7b17e6eee5ad102cc3930171d745f96a3a871827228584b102514a36105938"
+      },
+      {
+        "year": "2016",
+        "path": "manifest/inventory/2016.jsonl",
+        "rows": 4564,
+        "bytes": 3416199,
+        "sha256": "01acd1de05b99414b1ab76c0d9a01d2f3ae3ad1bfca0662e7c8b15f2430c9473"
+      },
+      {
+        "year": "2017",
+        "path": "manifest/inventory/2017.jsonl",
+        "rows": 4548,
+        "bytes": 3394683,
+        "sha256": "6183833ae48bde217ad9100e4cd22afabe43f6b8169038131861cfa1d8c28240"
+      },
+      {
+        "year": "2018",
+        "path": "manifest/inventory/2018.jsonl",
+        "rows": 3892,
+        "bytes": 2853130,
+        "sha256": "741fd2ff0a57219bc1dbc8e840fef2af338bf6eb14159c721b75392928da6e4e"
+      },
+      {
+        "year": "2019",
+        "path": "manifest/inventory/2019.jsonl",
+        "rows": 3971,
+        "bytes": 2976410,
+        "sha256": "6eae1e0e6357f0b4383668a3f5803732f6282d13c268338591bdc5ddb3f231ce"
+      },
+      {
+        "year": "2020",
+        "path": "manifest/inventory/2020.jsonl",
+        "rows": 2415,
+        "bytes": 1830468,
+        "sha256": "6418264eaa4890b01854098f6ac805325723ea1b3f33cccf26a68eb8a28efc79"
+      },
+      {
+        "year": "2021",
+        "path": "manifest/inventory/2021.jsonl",
+        "rows": 2375,
+        "bytes": 1817072,
+        "sha256": "70370c0b0a921688e6bc9a527a694151f0ada847c14c5265c1d70b9a22d12efc"
+      },
+      {
+        "year": "2022",
+        "path": "manifest/inventory/2022.jsonl",
+        "rows": 2431,
+        "bytes": 1860994,
+        "sha256": "3663a1d60edc6d5559b889aa2eeadd884762c20120127c583358cd28fcdbde7e"
+      },
+      {
+        "year": "2023",
+        "path": "manifest/inventory/2023.jsonl",
+        "rows": 2510,
+        "bytes": 1933493,
+        "sha256": "a396c2b61102e6a818b4b186c794a9037a23e4860a4072728741db0a7f6ddb99"
+      },
+      {
+        "year": "2024",
+        "path": "manifest/inventory/2024.jsonl",
+        "rows": 2880,
+        "bytes": 2220443,
+        "sha256": "9f1469832fccf1619d91fe105fabe8b008fa67fd18409d56fbd6619ed6c19edd"
+      },
+      {
+        "year": "2025",
+        "path": "manifest/inventory/2025.jsonl",
+        "rows": 3913,
+        "bytes": 3077040,
+        "sha256": "cb95275a51822c37973baa9cb86c0f71cb1e55dcbe916041689b7bd0bac13b7a"
+      },
+      {
+        "year": "2026",
+        "path": "manifest/inventory/2026.jsonl",
+        "rows": 3630,
+        "bytes": 2895121,
+        "sha256": "280f96900a4e21a21601887e9aa9f4e40dea24e95bde25d781fab01e58c9c2a0"
+      }
+    ]
+  },
+  "catalog": {
+    "directory": "manifest/catalog",
+    "shard_count": 35,
+    "total_rows": 88638,
+    "total_bytes": 111713548,
+    "shards": [
+      {
+        "year": "1992",
+        "path": "manifest/catalog/1992.jsonl",
+        "rows": 100,
+        "bytes": 122512,
+        "sha256": "3c147eb59a0f1815b9c4495bc6641b50a8427d1feb9261ead063045834b5f5e6"
+      },
+      {
+        "year": "1993",
+        "path": "manifest/catalog/1993.jsonl",
+        "rows": 53,
+        "bytes": 64556,
+        "sha256": "f62102b7378bd4ed7cf6371c5087000d11aedbe561f7c2891c929bba05e5b8f7"
+      },
+      {
+        "year": "1994",
+        "path": "manifest/catalog/1994.jsonl",
+        "rows": 36,
+        "bytes": 45205,
+        "sha256": "704fb626faa6bcdda8806c03ee6ad36105531c764e447e228a5b43d08f381c23"
+      },
+      {
+        "year": "1995",
+        "path": "manifest/catalog/1995.jsonl",
+        "rows": 18,
+        "bytes": 22105,
+        "sha256": "0410d33040f2cd5c86893156f6322bf3f6ceadf6f5e40900e9fab3907f6da693"
+      },
+      {
+        "year": "1996",
+        "path": "manifest/catalog/1996.jsonl",
+        "rows": 4,
+        "bytes": 4527,
+        "sha256": "25d16721ed2e8371d431ff2c9ab0d6f6e935e0ea70949d56da4fd9933891f7a3"
+      },
+      {
+        "year": "1997",
+        "path": "manifest/catalog/1997.jsonl",
+        "rows": 132,
+        "bytes": 161188,
+        "sha256": "3a977939b29a66a9407f326d770bf5bc9458e5032de9959cd47a1b7ee1f0f312"
+      },
+      {
+        "year": "1998",
+        "path": "manifest/catalog/1998.jsonl",
+        "rows": 668,
+        "bytes": 775921,
+        "sha256": "10a37d3cafbb7d1c552893730a9d78697903c963864a1b89e5dbad8d1c822adb"
+      },
+      {
+        "year": "1999",
+        "path": "manifest/catalog/1999.jsonl",
+        "rows": 1772,
+        "bytes": 2008906,
+        "sha256": "f2d3219c1cd4087ae1f33ff8ea616373e22ceec622746c8a6190ee9542746d0e"
+      },
+      {
+        "year": "2000",
+        "path": "manifest/catalog/2000.jsonl",
+        "rows": 2360,
+        "bytes": 2756272,
+        "sha256": "1f399f150f24e2e12342734356eab18c283cfceef34410484ab76bd228c08243"
+      },
+      {
+        "year": "2001",
+        "path": "manifest/catalog/2001.jsonl",
+        "rows": 2136,
+        "bytes": 2522059,
+        "sha256": "c16ac14342f2c45403063d82bea55472ef1b97485d2ae25d73efcf9d80beba1a"
+      },
+      {
+        "year": "2002",
+        "path": "manifest/catalog/2002.jsonl",
+        "rows": 2220,
+        "bytes": 2690712,
+        "sha256": "2b04d69c80fc1c9ca564f8b989b05ee6638faead0239018bf34b75ed6e0dab48"
+      },
+      {
+        "year": "2003",
+        "path": "manifest/catalog/2003.jsonl",
+        "rows": 2124,
+        "bytes": 2571152,
+        "sha256": "5ad3e7848b14d648dd78eed276f09c8902d8695001018f82ddf401549d79046d"
+      },
+      {
+        "year": "2004",
+        "path": "manifest/catalog/2004.jsonl",
+        "rows": 2154,
+        "bytes": 2588429,
+        "sha256": "2d95a9c91f3bd4969b68857ae53d43d1b39068a505a962b021a8eb03a2e1fd3f"
+      },
+      {
+        "year": "2005",
+        "path": "manifest/catalog/2005.jsonl",
+        "rows": 2463,
+        "bytes": 2979464,
+        "sha256": "313be2cd9687dc3a688d8521d41db699931948d71e6b89540c222e64ad4e13b6"
+      },
+      {
+        "year": "2006",
+        "path": "manifest/catalog/2006.jsonl",
+        "rows": 2737,
+        "bytes": 3290712,
+        "sha256": "f7459fa7cbe75471992d7f092cc9a95e366528644927bc9deece6c9b474a67c1"
+      },
+      {
+        "year": "2007",
+        "path": "manifest/catalog/2007.jsonl",
+        "rows": 3081,
+        "bytes": 3738975,
+        "sha256": "d1803bef98292e6e86993883037e066800d585e404f9997307c74b74e1cf0dcd"
+      },
+      {
+        "year": "2008",
+        "path": "manifest/catalog/2008.jsonl",
+        "rows": 3158,
+        "bytes": 3920246,
+        "sha256": "19d199f1e12846f45f40b7877d3d210edc0e8cffb7967bb8c956815696ef425b"
+      },
+      {
+        "year": "2009",
+        "path": "manifest/catalog/2009.jsonl",
+        "rows": 3295,
+        "bytes": 4125687,
+        "sha256": "5223c42ff56219cc984180a747897e4ba1c7c45700cca2db963d0a1a8bd0cb85"
+      },
+      {
+        "year": "2010",
+        "path": "manifest/catalog/2010.jsonl",
+        "rows": 3271,
+        "bytes": 4182507,
+        "sha256": "979b1a1f2f5b50a7199d01e6443e183b806e8308805f8f9fbb79c16e3811eeef"
+      },
+      {
+        "year": "2011",
+        "path": "manifest/catalog/2011.jsonl",
+        "rows": 3423,
+        "bytes": 4311449,
+        "sha256": "9d38e7afaabe4e45213ec4706e54936a24d6433700a597c942802b4fa2312fb2"
+      },
+      {
+        "year": "2012",
+        "path": "manifest/catalog/2012.jsonl",
+        "rows": 3788,
+        "bytes": 4778758,
+        "sha256": "8d7840717f22b2a042520566a02abf558bd85062aeea72a1a692a02a42538be2"
+      },
+      {
+        "year": "2013",
+        "path": "manifest/catalog/2013.jsonl",
+        "rows": 4001,
+        "bytes": 5020041,
+        "sha256": "ef898007f89d4724574e3d99985cd5439f8f021b39ecfce999b046bc69babc53"
+      },
+      {
+        "year": "2014",
+        "path": "manifest/catalog/2014.jsonl",
+        "rows": 4110,
+        "bytes": 5215752,
+        "sha256": "74ddc8c68ee6b5c40ebf08d4b2653269a40642e4e0b8a7feba8b7be204c95d1b"
+      },
+      {
+        "year": "2015",
+        "path": "manifest/catalog/2015.jsonl",
+        "rows": 4405,
+        "bytes": 5668711,
+        "sha256": "7ffba43a9a7e6fb3110445387fb442b3a76cc29652d9308bf71af613bd62713c"
+      },
+      {
+        "year": "2016",
+        "path": "manifest/catalog/2016.jsonl",
+        "rows": 4564,
+        "bytes": 5830616,
+        "sha256": "deb413bc2f4fe3e7feca3e2a41b082a3666c46717f0d4f7d185ab61ff896d729"
+      },
+      {
+        "year": "2017",
+        "path": "manifest/catalog/2017.jsonl",
+        "rows": 4548,
+        "bytes": 5800042,
+        "sha256": "408ef3a28ac554df795f23e38abc03f103489e3a1ddc9c973ad4efec0f1132da"
+      },
+      {
+        "year": "2018",
+        "path": "manifest/catalog/2018.jsonl",
+        "rows": 3892,
+        "bytes": 4884486,
+        "sha256": "806dbd7494e776a66f8464f1b6504dfe3249e40bd6be99da845af95bf894185d"
+      },
+      {
+        "year": "2019",
+        "path": "manifest/catalog/2019.jsonl",
+        "rows": 3971,
+        "bytes": 5076139,
+        "sha256": "10dca4e78c7ac5c0c0a9e2d9784c3e81d68ee9d0ff315a0de79e556ba2c11798"
+      },
+      {
+        "year": "2020",
+        "path": "manifest/catalog/2020.jsonl",
+        "rows": 2415,
+        "bytes": 3116716,
+        "sha256": "6218a831795d9c207236d73c45dfff251df3801453dba5a4577640cf0f5803c2"
+      },
+      {
+        "year": "2021",
+        "path": "manifest/catalog/2021.jsonl",
+        "rows": 2375,
+        "bytes": 3089776,
+        "sha256": "00a9652a6a3a1fd73152cb551c1e9ecd53735ce3777f5afb9b8f1d3e46c831f7"
+      },
+      {
+        "year": "2022",
+        "path": "manifest/catalog/2022.jsonl",
+        "rows": 2431,
+        "bytes": 3162660,
+        "sha256": "e84b69aee73dd22f9392565cd910c45565f00cc76526c4e1e6392eccd8e82650"
+      },
+      {
+        "year": "2023",
+        "path": "manifest/catalog/2023.jsonl",
+        "rows": 2510,
+        "bytes": 3282929,
+        "sha256": "db383fb5e23951cdd292f540b102edfc0c05296d801e44296f5048103ce71c5f"
+      },
+      {
+        "year": "2024",
+        "path": "manifest/catalog/2024.jsonl",
+        "rows": 2880,
+        "bytes": 3771103,
+        "sha256": "c24f0f0d8afeae053095b824e66750da595cbcc95300045bfbb6df8df796fb92"
+      },
+      {
+        "year": "2025",
+        "path": "manifest/catalog/2025.jsonl",
+        "rows": 3913,
+        "bytes": 5234237,
+        "sha256": "19249fcf6c3432ebcaffddd5e09b650e34c862be768f471f432230acb6cb6732"
+      },
+      {
+        "year": "2026",
+        "path": "manifest/catalog/2026.jsonl",
+        "rows": 3630,
+        "bytes": 4898998,
+        "sha256": "efd1aea5ff2e0b2370e3cb9356ffcec06dc39aabbd3d41ed2b5c61ec4e468fef"
+      }
+    ]
+  }
+}
