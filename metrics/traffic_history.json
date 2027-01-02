@@ -124,6 +124,13 @@
       "last_modified": "2026-12-31T09:54:58.000Z",
       "likes": 2,
       "pdf_count": 88638
+    },
+    "2027-01-02": {
+      "downloads_30d": 58938,
+      "gated": "auto",
+      "last_modified": "2027-01-01T13:48:15.000Z",
+      "likes": 2,
+      "pdf_count": 88638
     }
   },
   "last_github_status": "OK",
@@ -131,15 +138,15 @@
   "lifetime_totals": {
     "first_date": "2026-12-18",
     "github_days_recorded": 14,
-    "hf_days_recorded": 1,
+    "hf_days_recorded": 2,
     "hf_latest_downloads_30d": 58938,
     "hf_peak_downloads_30d": 58938,
-    "last_date": "2027-01-01",
+    "last_date": "2027-01-02",
     "sum_daily_unique_clones": 344,
     "sum_daily_unique_views": 14,
     "total_clones": 4765,
     "total_views": 41
   },
   "schema_version": 1,
-  "updated_at_utc": "2027-01-01T13:38:47Z"
+  "updated_at_utc": "2027-01-02T07:45:27Z"
 }

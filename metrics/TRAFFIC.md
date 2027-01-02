@@ -4,8 +4,8 @@ GitHub retains repository traffic for 14 days and Hugging Face reports a rolling
 
 - **GitHub Repository:** [imsovikde/india-rbi-regulatory-archive](https://github.com/imsovikde/india-rbi-regulatory-archive)
 - **Hugging Face Dataset:** [imsovikde/india-rbi-regulatory-archive](https://huggingface.co/datasets/imsovikde/india-rbi-regulatory-archive)
-- **Tracking Window:** 2026-12-18 to 2027-01-01
-- **Updated (UTC):** 2027-01-01T13:38:47Z
+- **Tracking Window:** 2026-12-18 to 2027-01-02
+- **Updated (UTC):** 2027-01-02T07:45:27Z
 - **Last GitHub API Status:** `OK`
 - **Last Hugging Face API Status:** `OK`
 
@@ -18,7 +18,7 @@ GitHub retains repository traffic for 14 days and Hugging Face reports a rolling
 | Total GitHub views | 41 | Exact sum of daily view counts across 14 recorded day(s) |
 | Sum of daily unique viewers | 14 | GitHub returns daily uniques only (cross-day overlap cannot be deduplicated) |
 | Latest Hugging Face downloads (30d rolling) | 58,938 | Rolling 30-day counter returned by the HF Hub API |
-| Peak Hugging Face downloads (30d rolling) | 58,938 | Highest 30-day rolling reading recorded across 1 snapshot(s) |
+| Peak Hugging Face downloads (30d rolling) | 58,938 | Highest 30-day rolling reading recorded across 2 snapshot(s) |
 
 ## Recent daily GitHub traffic
 
@@ -43,4 +43,5 @@ GitHub retains repository traffic for 14 days and Hugging Face reports a rolling
 
 | Date (UTC) | Downloads (30d) | Likes | PDFs | Gated |
 | --- | ---: | ---: | ---: | --- |
+| 2027-01-02 | 58,938 | 2 | 88,638 | auto |
 | 2027-01-01 | 58,938 | 2 | 88,638 | auto |
